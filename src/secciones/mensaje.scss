@@ -1,0 +1,67 @@
+/**
+ * Grupo "Mensaje" (styles/blocks/grupo-mensaje.json): un título centrado con
+ * uno o más párrafos centrados debajo y, al final, un párrafo "Cierre", como
+ * "Nuestro negocio" (07/12/2026). La variación solo trae el espacio entre
+ * bloques (spacing-40), porque WordPress no registra una variación sin
+ * estilos. En mobile no hace nada más. Si el editor le elige un tamaño al
+ * título o a un párrafo, manda el del editor.
+ */
+
+// Tablet, las dos orientaciones (07/12/2026, elegido por el usuario:
+// "columna pareja"). Con el ancho de lectura (760 px), el primer párrafo iba en
+// 2 renglones largos y el cierre, equilibrado, en 2 cortos (en inglés, 717 y
+// 418 px en 820): se veían de anchos muy distintos. Los párrafos miden como
+// mucho mensaje.medidaTablet (50ch, ~540 px): el primero pasa a 3 renglones y
+// el cierre queda en 2, de ancho parecido. Siguen centrados por el layout del
+// grupo. El título no cambia.
+@media (--tablet) and (not (--desktop)) {
+
+	.wp-block-group.is-style-mensaje > p {
+		max-inline-size: var(--wp--custom--mensaje--medida-tablet);
+	}
+}
+
+// Laptop y desktop (07/12/2026, elegido por el usuario: "como el Figma", para
+// el título y para los párrafos).
+// - Título: mensaje.titulo, la escala de los otros títulos (escritorio.titulo:
+//   36 px en 1280, 41 en 1440) con tope en el tamaño xx-large del sitio (48
+//   px), que alcanza en ~1700 px: en el Figma de 1920 mide 48, no 54 como los
+//   otros títulos (elegido por el usuario el 07/12/2026). Con el interlineado y
+//   el interletrado del Encabezado. Corta como el Figma, después de "tuyo":
+//   mensaje.medidaTitulo (15,5em) va en unidades del propio título, así el
+//   corte es el mismo en cualquier tamaño ("Nuestro negocio es que el tuyo"
+//   mide 14,7em; con "siga", 16,9). text-wrap: pretty evita una palabra sola
+//   abajo: en inglés "Our business is keeping yours" (14,2em) entraría y
+//   dejaría "running." sola; así queda "Our business is keeping / yours
+//   running.". Un navegador sin pretty corta como siempre.
+// - Párrafos: escritorio.texto, como las otras secciones (16 px en 1280, 18 en
+//   1920). Miden como mucho mensaje.medidaTexto (46,5em, en unidades del
+//   párrafo): en el Figma el primero corta después de "tratamiento de" (45,3em)
+//   y antes de "agua," (47,9em).
+// - Cierre: sin tope de ancho, en un solo renglón si entra (en el Figma, 1,23
+//   veces el primer renglón del párrafo de arriba): 890 px en 1280 en español.
+@media (--desktop) {
+
+	.wp-block-group.is-style-mensaje > h2 {
+		max-inline-size: var(--wp--custom--mensaje--medida-titulo);
+		text-wrap: pretty;
+	}
+
+	.wp-block-group.is-style-mensaje > h2:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--mensaje--titulo);
+		line-height: var(--wp--custom--mensaje--altura-linea);
+		letter-spacing: var(--wp--custom--mensaje--interletrado);
+	}
+
+	.wp-block-group.is-style-mensaje > p {
+		max-inline-size: var(--wp--custom--mensaje--medida-texto);
+	}
+
+	.wp-block-group.is-style-mensaje > p.is-style-cierre {
+		max-inline-size: none;
+	}
+
+	.wp-block-group.is-style-mensaje > p:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--escritorio--texto);
+	}
+}

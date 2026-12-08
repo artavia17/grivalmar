@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Grivalmar 0.9.4\n"
+"Project-Id-Version: Grivalmar 0.9.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/grivalmar\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T02:05:26+00:00\n"
+"POT-Creation-Date: 2026-12-08T02:17:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: grivalmar\n"
@@ -1289,6 +1289,11 @@ msgstr ""
 #: styles/blocks/grupo-frases.json
 msgctxt "Style variation name"
 msgid "Frases"
+msgstr ""
+
+#: styles/blocks/grupo-mensaje.json
+msgctxt "Style variation name"
+msgid "Mensaje"
 msgstr ""
 
 #: styles/blocks/grupo-tarjeta.json

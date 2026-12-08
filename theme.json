@@ -389,8 +389,15 @@
 				"relleno": "var(--wp--preset--spacing--30)"
 			},
 			"cierre": {
-				"separacion": "calc(1.5 * var(--wp--preset--spacing--40))",
-				"medida": "50ch"
+				"separacion": "calc(1.5 * var(--wp--preset--spacing--40))"
+			},
+			"mensaje": {
+				"titulo": "min(var(--wp--custom--escritorio--titulo), var(--wp--preset--font-size--xx-large))",
+				"alturaLinea": "var(--wp--custom--encabezado--altura-linea)",
+				"interletrado": "var(--wp--custom--encabezado--interletrado)",
+				"medidaTitulo": "15.5em",
+				"medidaTexto": "46.5em",
+				"medidaTablet": "50ch"
 			},
 			"encabezado": {
 				"titulo": "var(--wp--custom--escritorio--titulo)",

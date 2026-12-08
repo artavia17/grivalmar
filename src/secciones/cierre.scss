@@ -14,17 +14,3 @@ p.is-style-cierre:not(:first-child) {
 	margin-block-start: var(--wp--custom--cierre--separacion);
 }
 
-// Tablet, las dos orientaciones (07/12/2026, elegido por el usuario:
-// "columna pareja"). Con el ancho de lectura (760 px), el párrafo de arriba iba
-// en 2 renglones largos y el cierre, equilibrado, en 2 cortos (en inglés, 717 y
-// 418 px en 820): se veían de anchos muy distintos. Los párrafos del grupo que
-// tiene un cierre miden como mucho cierre.medida (50ch, ~540 px): el de arriba
-// pasa a 3 renglones y el cierre queda en 2, de un ancho parecido. Siguen
-// centrados por el layout del grupo. El título no cambia. En mobile no hace
-// falta (el ancho ya es menor) y desktop sigue el Figma.
-@media (--tablet) and (not (--desktop)) {
-
-	.wp-block-group:has(> p.is-style-cierre) > p {
-		max-inline-size: var(--wp--custom--cierre--medida);
-	}
-}

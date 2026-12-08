@@ -8,9 +8,9 @@
  * Description: Título en azul y dos párrafos centrados. El último lleva el estilo "Cierre": va más separado, como frase de cierre.
  *
  * Contenido de ejemplo tomado del diseño. Al insertarlo, todo se edita en la
- * página. La sección usa el estilo "Encabezado" del Grupo
- * (styles/blocks/grupo-encabezado.json y src/secciones/encabezado.scss) y el
- * último párrafo el estilo "Cierre" (styles/blocks/parrafo-cierre.json y
+ * página. La sección usa el estilo "Mensaje" del Grupo
+ * (styles/blocks/grupo-mensaje.json y src/secciones/mensaje.scss) y el último
+ * párrafo el estilo "Cierre" (styles/blocks/parrafo-cierre.json y
  * src/secciones/cierre.scss). Sin relleno arriba: va después de "Producto
  * estrella", que ya deja su aire abajo.
  *
@@ -19,8 +19,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_attr__( 'Nuestro negocio', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-encabezado","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignwide is-style-encabezado" style="padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"textColor":"acento-claro"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_attr__( 'Nuestro negocio', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-mensaje","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignwide is-style-mensaje" style="padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"textColor":"acento-claro"} -->
 <h2 class="wp-block-heading has-text-align-center has-acento-claro-color has-text-color"><?php echo esc_html__( 'Nuestro negocio es que el tuyo siga en marcha.', 'grivalmar' ); ?></h2>
 <!-- /wp:heading -->
 

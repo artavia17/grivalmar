@@ -11,3 +11,4 @@ import './encabezado.scss';
 import './vitrina.scss';
 import './tabla.scss';
 import './cierre.scss';
+import './mensaje.scss';

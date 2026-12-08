@@ -1324,3 +1324,8 @@ msgstr "We move quickly to help you, even when something urgent comes up, becaus
 msgctxt "Style variation name"
 msgid "Cierre"
 msgstr "Closing"
+
+#: styles/blocks/grupo-mensaje.json
+msgctxt "Style variation name"
+msgid "Mensaje"
+msgstr "Message"
