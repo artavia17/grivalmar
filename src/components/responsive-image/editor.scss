@@ -1,0 +1,94 @@
+// Estilos del editor para el panel y la vista previa de imágenes
+// por dispositivo. Se incluyen en el CSS de editor de cada bloque
+// que use el componente.
+// Es interfaz de WordPress, no del sitio: usa los colores, espaciados y
+// tamaños de letra de la interfaz de WordPress (@wordpress/base-styles).
+
+@use "@wordpress/base-styles/colors" as wp-colores;
+@use "@wordpress/base-styles/variables" as wp;
+
+.grivalmar-imagen-panel__pestana {
+	padding-top: wp.$grid-unit-15;
+	padding-bottom: wp.$grid-unit-20;
+}
+
+.grivalmar-imagen-panel__ayuda {
+	margin: 0 0 wp.$grid-unit-10;
+	color: wp-colores.$gray-700;
+	font-size: wp.$helptext-font-size;
+}
+
+.grivalmar-imagen-panel__selector {
+	display: grid;
+	gap: wp.$grid-unit-10;
+}
+
+.grivalmar-imagen-panel__miniatura {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: wp.$border-width solid wp-colores.$gray-300;
+	border-radius: wp.$radius-small;
+	background: wp-colores.$gray-100;
+	cursor: pointer;
+
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: contain;
+	}
+}
+
+.grivalmar-imagen-panel__acciones {
+	display: flex;
+	gap: wp.$grid-unit-10;
+}
+
+.grivalmar-imagen-preview {
+	position: relative;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+// Como fondo de un bloque (por ejemplo, el hero): cubre el contenedor.
+.grivalmar-imagen-preview--fondo {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+
+	img {
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.grivalmar-imagen-preview__etiquetas {
+	position: absolute;
+	top: wp.$grid-unit-10;
+	left: wp.$grid-unit-10;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	gap: wp.$grid-unit-05;
+	font-family: wp.$default-font;
+	font-size: wp.$font-size-x-small;
+	line-height: wp.$default-line-height;
+	pointer-events: none;
+
+	span {
+		padding: wp.$grid-unit-05 wp.$grid-unit-10;
+		border-radius: wp.$radius-small;
+		background: wp-colores.$gray-900;
+		color: wp-colores.$white;
+	}
+
+	.is-aviso {
+		background: wp-colores.$alert-red;
+	}
+}

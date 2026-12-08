@@ -1,0 +1,207 @@
+/**
+ * Estilos complementarios del tema (frontend y editor).
+ *
+ * Solo lo que theme.json no puede expresar. Regla: acá no hay valores fijos.
+ * Todo sale de variables de WordPress, cuyos valores por defecto están en
+ * theme.json y se cambian en Apariencia → Editor → Estilos:
+ *   --wp--preset--color--*        paleta
+ *   --wp--preset--spacing--*      escala de espaciados
+ *   --wp--preset--font-size--*    escala tipográfica
+ *   --wp--preset--shadow--*       sombras
+ *   --wp--custom--*               settings.custom de theme.json
+ */
+
+/* ----------------------------------------------------------------------------
+ * Base: nada se desborda
+ * ------------------------------------------------------------------------- */
+
+img,
+picture,
+video,
+svg {
+	max-width: 100%;
+}
+
+/* ----------------------------------------------------------------------------
+ * Texto centrado: renglones parejos
+ *
+ * Un título o párrafo centrado reparte sus renglones (text-wrap: balance), así
+ * no queda una palabra sola en el último. Por ejemplo, en 324 px "antes,
+ * durante y después de la / entrega" pasa a "antes, durante y después / de la
+ * entrega". Con :where() no pisa nada que se elija en el editor.
+ * ------------------------------------------------------------------------- */
+:where(h1, h2, h3, h4, h5, h6, p).has-text-align-center {
+	text-wrap: balance;
+}
+
+/* ----------------------------------------------------------------------------
+ * <picture> por dispositivo (grivalmar_responsive_picture)
+ * ------------------------------------------------------------------------- */
+
+.grivalmar-picture {
+	display: block;
+}
+
+.grivalmar-picture__img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Como fondo de sección: cubre el contenedor, que debe tener position: relative. */
+.grivalmar-picture--fondo {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.grivalmar-picture--fondo .grivalmar-picture__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ----------------------------------------------------------------------------
+ * Contexto oscuro
+ *
+ * Todo contenedor con fondo oscuro (el hero, y en el futuro las secciones
+ * oscuras) lleva la clase .is-contexto-oscuro. Adentro, los colores que
+ * dependen del fondo se cambian solos por su versión para fondo oscuro:
+ * - el acento de los títulos pasa de acento-claro a acento-oscuro;
+ * - "Texto suave" pasa a "Texto suave sobre oscuro".
+ * Los colores siguen saliendo de la paleta: cambiar cualquiera de los cuatro
+ * en Estilos se refleja en todo el sitio.
+ * ------------------------------------------------------------------------- */
+
+.is-contexto-oscuro {
+	--wp--custom--color--acento: var(--wp--preset--color--acento-oscuro);
+	--wp--preset--color--texto-suave: var(--wp--preset--color--texto-suave-oscuro);
+}
+
+/* ----------------------------------------------------------------------------
+ * Acento en títulos (formato de texto grivalmar/acento)
+ *
+ * Se aplica desde la barra de herramientas del bloque Título. El color es
+ * --wp--custom--color--acento: acento-claro por defecto (theme.json) y
+ * acento-oscuro dentro de .is-contexto-oscuro.
+ * ------------------------------------------------------------------------- */
+
+.grivalmar-acento {
+	color: var(--wp--custom--color--acento);
+}
+
+/* ----------------------------------------------------------------------------
+ * Íconos
+ *
+ * Cada ícono es un SVG de assets/icons/ usado como máscara: toma el color
+ * del texto (currentColor) y escala con el tamaño de letra.
+ * Para agregar uno: el SVG en assets/icons/, su clase acá (para insignias y
+ * botones) y su nombre en src/components/iconos/index.js.
+ * ------------------------------------------------------------------------- */
+
+.grivalmar-icono,
+.wp-block-button[class*="has-icono-"] .wp-block-button__link::before {
+	display: inline-block;
+	flex-shrink: 0;
+	width: var(--wp--custom--icono--tamano);
+	height: var(--wp--custom--icono--tamano);
+	background-color: currentColor;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.grivalmar-icono--escudo-check,
+.wp-block-button.has-icono-escudo-check .wp-block-button__link::before {
+	-webkit-mask-image: url(../icons/escudo-check.svg);
+	mask-image: url(../icons/escudo-check.svg);
+}
+
+.grivalmar-icono--mensaje,
+.wp-block-button.has-icono-mensaje .wp-block-button__link::before {
+	-webkit-mask-image: url(../icons/mensaje.svg);
+	mask-image: url(../icons/mensaje.svg);
+}
+
+/* Ícono opcional de los botones (panel "Ícono" del bloque Botón). */
+.wp-block-button[class*="has-icono-"] .wp-block-button__link::before {
+	content: "";
+	margin-inline-end: var(--wp--preset--spacing--20);
+	vertical-align: -0.25em;
+}
+
+/* ----------------------------------------------------------------------------
+ * Botones: interacción
+ *
+ * Barrido de color (elegido por el usuario el 06/12/2026 para todos los
+ * botones; antes el botón subía un píxel y proyectaba una sombra): al pasar
+ * el cursor, un relleno entra por la izquierda y llena el botón; al quitar
+ * el cursor sigue de largo y sale por la derecha (pedido del usuario).
+ * Cómo: en reposo el relleno está anclado a la derecha y en hover a la
+ * izquierda. Solo se anima el ancho (background-size); el anclaje cambia en
+ * el acto, cuando el relleno mide 0 % o 100 % y el cambio no se ve.
+ * El botón no se mueve y el texto queda quieto. Es un degradado de un solo
+ * color en background-image que crece de 0 % a 100 % de ancho, así no usa
+ * ::before (que es el ícono) y respeta el redondeado.
+ * - Relleno (Predeterminado y Primario): se oscurece con
+ *   interaccion.tinte, así funciona con cualquier color de la paleta.
+ * - Oscuro (Contacto): azul marino (interaccion.barridoContraste).
+ * - Secundario (contorno): se rellena apenas con su propio color.
+ * Tiempos y curva: theme.json → settings.custom.interaccion (recorrido).
+ * Con "reducir movimiento" el relleno aparece sin barrido.
+ * ------------------------------------------------------------------------- */
+
+.wp-block-button__link,
+.wp-element-button {
+	--grivalmar-barrido: var(--wp--custom--interaccion--tinte);
+	background-image: linear-gradient(var(--grivalmar-barrido), var(--grivalmar-barrido));
+	background-repeat: no-repeat;
+	background-position: 100% 0;
+	background-size: 0% 100%;
+	background-origin: border-box;
+	transition-property: background-size, background-color, border-color, color;
+	transition-duration: var(--wp--custom--interaccion--recorrido);
+	transition-timing-function: var(--wp--custom--interaccion--curva);
+}
+
+.wp-block-button.is-style-contraste .wp-block-button__link {
+	--grivalmar-barrido: var(--wp--custom--interaccion--barrido-contraste);
+}
+
+.wp-block-button.is-style-secundario .wp-block-button__link {
+	--grivalmar-barrido: var(--wp--custom--interaccion--tinte-contorno);
+}
+
+.wp-block-button__link:hover,
+.wp-element-button:hover {
+	background-position: 0 0;
+	background-size: 100% 100%;
+}
+
+/*
+ * En los botones con relleno el borde es del mismo color que el fondo: al
+ * pasar el cursor se vuelve transparente, así el relleno llega hasta el
+ * borde sin dejar un aro del color anterior. El de contorno lo conserva.
+ */
+.wp-block-button:not(.is-style-secundario) .wp-block-button__link:hover,
+.wp-element-button:not(.wp-block-button__link):hover {
+	border-color: transparent;
+}
+
+.wp-block-button__link:focus-visible,
+.wp-element-button:focus-visible {
+	outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+	outline-offset: var(--wp--custom--foco--separacion);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-button__link,
+	.wp-element-button {
+		transition-property: background-color, border-color, color;
+	}
+}

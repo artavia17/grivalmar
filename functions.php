@@ -1,0 +1,30 @@
+<?php
+/**
+ * Funciones del tema Grivalmar.
+ *
+ * Este archivo solo carga los módulos de /inc. Cada módulo agrupa una
+ * responsabilidad para que sea fácil encontrar y mantener cada cosa:
+ *
+ * - config.php       Datos de la empresa y opciones editables (un solo lugar).
+ * - idiomas.php      Sitio multilingüe sin plugins: idiomas, traducciones, URLs y hreflang.
+ * - setup.php        Soportes del tema.
+ * - enqueue.php      Estilos y scripts del frontend y del editor.
+ * - blocks.php       Registro automático de los bloques compilados en /build.
+ * - images.php       Formatos, calidad, tamaños y <picture> por dispositivo.
+ * - svg.php          Subida segura de SVG (logos e íconos) a la Biblioteca de medios.
+ * - seo.php          Título, meta descripción, Open Graph, canonical, JSON-LD y sitemap.
+ * - performance.php  Limpieza del <head>, precarga de fuentes y carga de assets.
+ * - security.php     Versión de WordPress oculta y XML-RPC desactivado.
+ *
+ * @package Grivalmar
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'GRIVALMAR_DIR', get_template_directory() );
+define( 'GRIVALMAR_URI', get_template_directory_uri() );
+
+foreach ( array( 'config', 'idiomas', 'setup', 'enqueue', 'blocks', 'images', 'svg', 'iconos', 'seo', 'performance', 'security' ) as $grivalmar_modulo ) {
+	require_once GRIVALMAR_DIR . '/inc/' . $grivalmar_modulo . '.php';
+}
+unset( $grivalmar_modulo );

@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "grivalmar/selector-idioma",
+	"version": "0.1.0",
+	"title": "Selector de idioma",
+	"category": "grivalmar",
+	"icon": "translation",
+	"description": "Enlaces a la página actual en cada idioma del sitio (Ajustes → Idiomas). Si una página no está traducida, lleva a la portada de ese idioma.",
+	"keywords": [ "idioma", "language", "traducción", "inglés", "español" ],
+	"textdomain": "grivalmar",
+	"attributes": {
+		"mostrar": {
+			"type": "string",
+			"enum": [ "codigo", "nombre" ],
+			"default": "codigo"
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true
+		},
+		"typography": {
+			"fontSize": true,
+			"__experimentalFontWeight": true,
+			"__experimentalTextTransform": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,136 @@
+// Grupo "Filas" (styles/blocks/grupo-filas.json): lista de puntos separados
+// por líneas finas, como "Cómo trabajamos" (patterns/como-trabajamos.php).
+// Cada punto es un Grupo con un bloque Ícono, un título H3 y un párrafo. La
+// variación pone el tamaño y el peso de los títulos y el color de los textos
+// (se cambian en Estilos → Bloques → Grupo → Filas); acá va la estructura.
+
+// Mobile y tablet vertical (07/12/2026, elegido por el usuario): el ícono en
+// su propia columna, a la izquierda; el título y el texto a su derecha,
+// alineados entre sí. El ícono se centra en el primer renglón del título
+// (filas.titulo por filas.alturaLineaTitulo), aunque el título ocupe dos.
+// filas.relleno (32 px) arriba y abajo de cada línea: fijo, para que en
+// tablet vertical los puntos no se estiren (con spacing-60 eran 45 px).
+
+.wp-block-group.is-style-filas {
+
+	// Los puntos se tocan: los separan las líneas, no el espacio entre bloques.
+	> * + * {
+		margin-block-start: 0;
+	}
+
+	> .wp-block-group {
+		display: grid;
+		grid-template-columns: var(--wp--custom--filas--icono) minmax(0, 1fr);
+		column-gap: var(--wp--custom--filas--separacion-icono);
+		row-gap: var(--wp--custom--filas--separacion-texto);
+		align-items: start;
+		padding-block: var(--wp--custom--filas--relleno);
+		border-block-start: var(--wp--custom--filas--linea);
+
+		&:last-child {
+			border-block-end: var(--wp--custom--filas--linea);
+		}
+
+		> * {
+			grid-column: 2;
+			margin: 0;
+		}
+
+		> .wp-block-icon {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			align-self: start;
+			margin-block-start: calc((var(--wp--custom--filas--titulo) * var(--wp--custom--filas--altura-linea-titulo) - var(--wp--custom--filas--icono)) / 2);
+
+			svg {
+				inline-size: var(--wp--custom--filas--icono);
+				block-size: var(--wp--custom--filas--icono);
+			}
+		}
+	}
+}
+
+// Tablet horizontal, laptop y desktop (07/12/2026, elegido por el usuario
+// para el iPad acostado): tres columnas, como el Figma de escritorio. Ícono,
+// título y texto en la misma fila, alineados arriba (los cortes de mayúscula
+// del título y del texto quedan a ~1 px). filas.columnas.plantilla: ícono |
+// título 1fr | texto 2,75fr, la proporción del Figma (título desde x+83 y
+// texto desde x+461 en una lista de 1378 con huecos de 48). Si un punto tiene
+// más de un párrafo, van todos en la columna del texto.
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-group.is-style-filas > .wp-block-group {
+		grid-template-columns: var(--wp--custom--filas--columnas--plantilla);
+		column-gap: var(--wp--custom--filas--columnas--separacion);
+		padding-block: var(--wp--custom--filas--columnas--relleno);
+
+		> * {
+			grid-column: 3;
+		}
+
+		> .wp-block-icon {
+			grid-column: 1;
+			grid-row: 1;
+		}
+
+		> .wp-block-heading {
+			grid-column: 2;
+			grid-row: 1;
+		}
+	}
+}
+
+// Laptop y desktop (07/12/2026, elegido por el usuario):
+// - Textos en la escala de laptop del sitio ("todo, como las otras
+//   secciones"): títulos en filas.escritorio.titulo (20 px en 1280, 22 en
+//   1920, el tamaño del Figma) y textos en escritorio.texto (16 → 18), como
+//   los párrafos de "Quiénes somos" y las frases de Diferenciales. El ícono se
+//   vuelve a centrar en el primer renglón del título con ese tamaño. Si el
+//   editor les elige un tamaño, manda el del editor.
+// - Títulos en un renglón: entre 1200 y 1366 la columna del título (1fr)
+//   quedaba más angosta que "Asesoría técnica de producto" (308 px a 22 px).
+//   filas.columnas.plantillaEscritorio le pone un mínimo,
+//   filas.columnas.anchoTitulo (14,5 veces filas.escritorio.titulo: 290 px
+//   en 1280); donde la proporción del Figma ya da más, manda ella.
+// - Renglones del texto cómodos de leer: como mucho lectura.medida (65ch,
+//   ~738 px a 18 px). El texto va pegado al borde derecho de la lista
+//   (elegido por el usuario el 07/12/2026): termina donde terminan las líneas
+//   y lo que sobra queda entre el título y el texto. Mide siempre lo mismo
+//   (inline-size 100 % con el tope), así el borde izquierdo de los textos
+//   coincide en todos los puntos aunque alguno sea corto.
+// - Ancho de la lista: como mucho escritorio.ancho (1424 px, el de la fila de
+//   Diferenciales: 56 px más adentro que la tarjeta de cada lado; en el Figma
+//   la lista mide 1378). Solo se nota desde unos 1520 px. El segundo selector
+//   le gana a la regla de WordPress para el ancho amplio
+//   (.is-layout-constrained > .alignwide), que tiene la misma especificidad
+//   que el primero y se imprime después.
+@media (--desktop) {
+
+	.wp-block-group.is-style-filas,
+	.is-layout-constrained > .wp-block-group.is-style-filas {
+		max-inline-size: var(--wp--custom--escritorio--ancho);
+		margin-inline: auto;
+	}
+
+	.wp-block-group.is-style-filas > .wp-block-group {
+		grid-template-columns: var(--wp--custom--filas--columnas--plantilla-escritorio);
+
+		> :not(.wp-block-icon, .wp-block-heading) {
+			inline-size: 100%;
+			max-inline-size: var(--wp--custom--lectura--medida);
+			margin-inline-start: auto;
+		}
+
+		> .wp-block-heading:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--filas--escritorio--titulo);
+		}
+
+		> p:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--escritorio--texto);
+		}
+
+		> .wp-block-icon {
+			margin-block-start: calc((var(--wp--custom--filas--escritorio--titulo) * var(--wp--custom--filas--altura-linea-titulo) - var(--wp--custom--filas--icono)) / 2);
+		}
+	}
+}

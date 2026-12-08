@@ -1,0 +1,12 @@
+// Insignia (frontend y editor): píldora con ícono opcional.
+// Borde, radio, espaciado interno y tipografía vienen de theme.json
+// (styles.blocks["grivalmar/badge"]) y se cambian en Estilos.
+
+.wp-block-grivalmar-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: 100%;
+}

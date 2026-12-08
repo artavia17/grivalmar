@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Datos",
+	"slug": "datos",
+	"blockTypes": [ "core/table" ],
+	"styles": {
+		"typography": {
+			"fontSize": "var:preset|font-size|small",
+			"lineHeight": "1.4"
+		}
+	}
+}

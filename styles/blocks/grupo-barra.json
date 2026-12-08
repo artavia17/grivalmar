@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Barra",
+	"slug": "barra",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|primario"
+		},
+		"border": {
+			"radius": "var(--wp--custom--radio--pildora)"
+		},
+		"dimensions": {
+			"minHeight": "var(--wp--custom--cabecera--alto)"
+		},
+		"shadow": "var:preset|shadow|elevada",
+		"spacing": {
+			"padding": {
+				"top": "0",
+				"right": "var:preset|spacing|20",
+				"bottom": "0",
+				"left": "var:preset|spacing|40"
+			}
+		}
+	}
+}

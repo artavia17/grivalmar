@@ -1,0 +1,11 @@
+# Dependencias (se instalan con `npm install`).
+node_modules/
+
+# build/ y assets/img/dist/ SÍ se versionan: el sitio los necesita sin compilar.
+
+# Sistema y editores.
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

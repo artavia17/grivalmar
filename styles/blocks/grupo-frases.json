@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Frases",
+	"slug": "frases",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|70",
+				"bottom": "var:preset|spacing|70"
+			}
+		}
+	}
+}

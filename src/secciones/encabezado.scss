@@ -1,0 +1,37 @@
+/**
+ * Grupo "Encabezado" (styles/blocks/grupo-encabezado.json): el encabezado
+ * centrado de una sección (antetítulo, título H2 y párrafo), como el de
+ * "Cómo trabajamos". La variación solo trae el espacio entre bloques
+ * (spacing-40), porque WordPress no registra una variación sin estilos.
+ */
+
+// Laptop y desktop (07/12/2026, elegido por el usuario: "título como el
+// Figma", y después "todo, como las otras secciones", porque en laptop se veía
+// muy grande). En el Figma el H2 mide 54 px, con interletrado de -0,01em (así
+// coinciden los anchos medidos: 510, 711 y 318 px por renglón) e interlineado
+// de 60 px. encabezado.titulo usa la escala de laptop del sitio,
+// escritorio.titulo (la de los títulos de Diferenciales): 36 px en 1280, 40,5
+// en 1440 y 54 en 1920. encabezado.medidaTitulo (13,5em) va en unidades del
+// propio título, así corta siempre en los mismos renglones del Figma ("Un solo
+// equipo para / especificar, abastecer y dar / seguimiento"), sea cual sea el
+// tamaño. Para eso el reparto de renglones es el normal (text-wrap: wrap): con
+// el equilibrado de los títulos del sitio (balance) cortaba "especificar,
+// abastecer / y dar seguimiento". Mobile y tablet no cambian. Si el editor le
+// elige un tamaño al título, manda el del editor.
+@media (--desktop) {
+
+	.wp-block-group.is-style-encabezado > h2:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--encabezado--titulo);
+		line-height: var(--wp--custom--encabezado--altura-linea);
+		letter-spacing: var(--wp--custom--encabezado--interletrado);
+		max-inline-size: var(--wp--custom--encabezado--medida-titulo);
+		margin-inline: auto;
+		text-wrap: wrap;
+	}
+
+	// Introducción: escritorio.texto, como los párrafos de las otras secciones
+	// (16 px en 1280, 18 en 1920). El antetítulo no cambia.
+	.wp-block-group.is-style-encabezado > p:not(.is-style-eyebrow, [class*="-font-size"]) {
+		font-size: var(--wp--custom--escritorio--texto);
+	}
+}

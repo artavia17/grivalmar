@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Filas",
+	"slug": "filas",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"elements": {
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--custom--filas--titulo)",
+					"fontWeight": "500",
+					"lineHeight": "var(--wp--custom--filas--altura-linea-titulo)"
+				}
+			}
+		},
+		"blocks": {
+			"core/paragraph": {
+				"color": {
+					"text": "var:preset|color|texto-secundario"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Vitrina",
+	"slug": "vitrina",
+	"blockTypes": [
+		"core/tabs"
+	],
+	"styles": {
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|base"
+				}
+			}
+		},
+		"blocks": {
+			"core/tab-list": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-small",
+					"fontWeight": "600",
+					"lineHeight": "1.2"
+				}
+			},
+			"core/tab-panels": {
+				"color": {
+					"background": "var(--wp--custom--vitrina--fondo)",
+					"text": "var:preset|color|base"
+				},
+				"border": {
+					"radius": "var(--wp--custom--tarjeta--radio)"
+				}
+			},
+			"core/paragraph": {
+				"color": {
+					"text": "var:preset|color|texto-suave-oscuro"
+				}
+			},
+			"core/button": {
+				"border": {
+					"radius": "var(--wp--custom--radio--pildora)"
+				}
+			}
+		}
+	}
+}

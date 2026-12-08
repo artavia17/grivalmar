@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta",
+	"slug": "tarjeta",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|texto"
+		},
+		"border": {
+			"radius": "var(--wp--custom--tarjeta--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta--relleno)",
+				"right": "var(--wp--custom--tarjeta--relleno)",
+				"bottom": "var(--wp--custom--tarjeta--relleno)",
+				"left": "var(--wp--custom--tarjeta--relleno)"
+			}
+		},
+		"shadow": "var:preset|shadow|suave"
+	}
+}

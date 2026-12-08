@@ -1,0 +1,62 @@
+// Estilo "Datos" del bloque Tabla (styles/blocks/tabla-datos.json): pares
+// etiqueta y valor separados por líneas finas, sin bordes de celda. La
+// etiqueta (primera columna) va en un color suave a la izquierda y el valor a
+// la derecha. Los colores salen del color del texto (currentColor), así
+// funciona sobre fondos claros y oscuros. Línea, color de la etiqueta y aire
+// de cada fila: theme.json → settings.custom.tabla. Tamaño de letra: Estilos
+// → Bloques → Tabla → Datos.
+// Para que la etiqueta se lea como encabezado de su fila, la primera celda es
+// <th scope="row"> (así viene en el pattern).
+
+.wp-block-table.is-style-datos {
+	margin-inline: 0;
+	margin-block-end: 0;
+
+	table {
+		inline-size: 100%;
+		border-collapse: collapse;
+	}
+
+	// Las líneas van en la fila y no en cada celda: así toman el color del
+	// texto de la tabla y no el más suave de la etiqueta.
+	tr {
+		border-block-end: var(--wp--custom--tabla--linea);
+	}
+
+	tr:first-child {
+		border-block-start: var(--wp--custom--tabla--linea);
+	}
+
+	th,
+	td {
+		padding-block: var(--wp--custom--tabla--relleno);
+		padding-inline: 0;
+		border: 0;
+		vertical-align: top;
+	}
+
+	// Etiqueta: lo justo para su texto; el resto del ancho es del valor.
+	th,
+	td:first-child {
+		inline-size: 1%;
+		padding-inline-end: var(--wp--preset--spacing--40);
+		font-weight: inherit;
+		text-align: start;
+		white-space: nowrap;
+		color: var(--wp--custom--tabla--etiqueta);
+	}
+
+	// Valor: en mobile, alineado a la izquierda de su columna, porque los
+	// largos ocupan dos renglones y alineados a la derecha quedan desparejos.
+	// Desde tablet, a la derecha, como en el diseño.
+	td:last-child:not(:first-child) {
+		text-align: start;
+	}
+
+	@media (--tablet) {
+
+		td:last-child:not(:first-child) {
+			text-align: end;
+		}
+	}
+}

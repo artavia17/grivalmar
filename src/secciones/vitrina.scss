@@ -1,0 +1,516 @@
+// Estilo "Vitrina" del bloque Pestañas (styles/blocks/pestanas-vitrina.json).
+// Mobile first. Lo usa "Producto estrella" (patterns/producto-estrella.php).
+// - Fondo y radio de la tarjeta, color de los títulos y de los párrafos, letra
+//   de las pestañas y radio de los botones son de la variación: se editan en
+//   Estilos → Bloques → Pestañas → Vitrina. Valores por defecto en
+//   theme.json → settings.custom.vitrina.
+// - Acá va lo que la variación no puede expresar: las pestañas montadas
+//   sobre el borde de la tarjeta, su desplazamiento lateral, la píldora que
+//   se traslada, la animación del cambio de pestaña (con
+//   src/secciones/vitrina.js), la foto con el fundido y los botones en mobile.
+// - Las pestañas son las del bloque de WordPress: se agregan desde el
+//   editor ("Añadir pestaña") y el cambio, el teclado y los atributos ARIA
+//   los resuelve core. Nada acá depende de cuántas haya.
+
+// Cambio de pestaña (ver "Cambio de pestaña" más abajo).
+@keyframes grivalmar-vitrina-aparecer {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes grivalmar-vitrina-zoom {
+
+	from {
+		transform: scale(var(--wp--custom--vitrina--cambio--zoom));
+	}
+}
+
+@keyframes grivalmar-vitrina-subir {
+
+	from {
+		opacity: 0;
+		transform: translateY(var(--wp--custom--vitrina--cambio--subida));
+	}
+}
+
+.wp-block-tabs.is-style-vitrina {
+	// Pestañas: montadas sobre el borde de arriba de la tarjeta, la mitad
+	// afuera y la mitad adentro (como en el diseño).
+	> .wp-block-tab-list {
+		position: relative;
+		z-index: 1;
+		flex-wrap: nowrap;
+		gap: var(--wp--custom--vitrina--pestana--separacion);
+		margin-block: calc(-1 * var(--wp--custom--vitrina--pestana--aire-sombra)) calc(var(--wp--custom--vitrina--pestana--alto) / -2 - var(--wp--custom--vitrina--pestana--aire-sombra));
+
+		// De borde a borde de la pantalla (pedido el 07/12/2026): al
+		// deslizarlas, las pestañas no se cortan en el borde de la tarjeta sino
+		// en el de la pantalla. La lista ocupa también el margen lateral de la
+		// página y su relleno lo devuelve: quieta, la primera pestaña sigue
+		// alineada con el contenido de la tarjeta. Llega justo al borde
+		// mientras la tarjeta ocupa todo el ancho (hasta el ancho amplio más
+		// los márgenes); más ancho, las pestañas entran sin deslizarse.
+		margin-inline: calc(-1 * var(--wp--style--root--padding-left)) calc(-1 * var(--wp--style--root--padding-right));
+		padding-inline: calc(var(--wp--style--root--padding-left) + var(--wp--custom--vitrina--relleno)) calc(var(--wp--style--root--padding-right) + var(--wp--custom--vitrina--relleno));
+
+		// Lugar para la sombra de las pestañas: la lista se desliza, así que
+		// recorta todo lo que sobresale, y la sombra (que cae hacia abajo)
+		// quedaba cortada en seco en el borde de las pestañas, como una línea
+		// oscura (07/12/2026). El relleno arriba y abajo le da lugar, y los
+		// márgenes negativos lo compensan: las pestañas no se mueven.
+		// vitrina.pestana.aireSombra tiene que ser al menos lo que la sombra
+		// baja (elevada: 6 + 16 − 8 = 14 px).
+		padding-block: var(--wp--custom--vitrina--pestana--aire-sombra);
+
+		// Si no entran, se deslizan hacia el costado (elegido por el usuario
+		// el 07/12/2026): la última queda cortada en el borde y se nota que hay
+		// más. Sin barra visible; con el teclado, el foco las trae a la vista.
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+	}
+
+	// Cada pestaña: una píldora (pedido del usuario el 07/12/2026: las dos
+	// con el mismo redondeado; antes la sin seleccionar era una muesca
+	// recortada en la tarjeta, como en el Figma). [role="tab"] y no button:
+	// en el editor no son botones.
+	> .wp-block-tab-list > [role="tab"] {
+		position: relative;
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		block-size: var(--wp--custom--vitrina--pestana--alto);
+		padding-block: 0;
+		padding-inline: var(--wp--custom--vitrina--pestana--relleno);
+		border-radius: var(--wp--custom--radio--pildora);
+		background: none;
+		color: var(--wp--preset--color--contraste);
+		white-space: nowrap;
+		cursor: pointer;
+		transition-property: color;
+		transition-duration: var(--wp--custom--interaccion--duracion);
+		transition-timing-function: var(--wp--custom--interaccion--curva);
+
+		// El fondo va en ::before, por debajo de todo (z-index -1 dentro de la
+		// lista): así la píldora azul que se desliza (vitrina.js) pasa por
+		// encima del fondo blanco y por debajo del texto. Reemplaza la raya de
+		// la pestaña activa de WordPress, que también es un ::before.
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			inline-size: auto;
+			z-index: -1;
+			border: 0;
+			border-radius: inherit;
+			background-color: var(--wp--custom--vitrina--fondo-pagina);
+
+			// Sombra (pedido del usuario el 07/12/2026: la blanca casi no se veía
+			// sobre la foto clara). La misma de la barra de la cabecera, que
+			// también es una píldora blanca: vitrina.pestana.sombra = elevada.
+			box-shadow: var(--wp--custom--vitrina--pestana--sombra);
+		}
+
+		&:hover {
+			color: var(--wp--custom--vitrina--pestana--activa);
+		}
+
+		// Seleccionada. Sin el script, su fondo es el azul; con el script, el
+		// azul es la píldora que se desliza.
+		&[aria-selected="true"] {
+			color: var(--wp--preset--color--base);
+
+			&::before {
+				background-color: var(--wp--custom--vitrina--pestana--activa);
+			}
+		}
+
+		// Foco por dentro: la lista se desliza y recortaría un contorno de afuera.
+		&:focus-visible {
+			outline: var(--wp--custom--foco--ancho) solid currentcolor;
+			outline-offset: calc(-2 * var(--wp--custom--foco--ancho));
+		}
+	}
+
+	// Píldora que se traslada (vitrina.js): pedido del usuario el 07/12/2026,
+	// "como en el nav, que no se estire sino que se traslade" (antes se
+	// estiraba: un borde salía antes que el otro). El script la agrega a la
+	// lista y le pone la posición y el ancho de la pestaña seleccionada
+	// (--grivalmar-pildora-x y --grivalmar-pildora-ancho, desde el borde de la
+	// lista). Al cambiar de pestaña se desliza entera hasta la nueva y toma su
+	// ancho en vitrina.pestana.recorrido, con la misma curva que la píldora de
+	// la cabecera. El texto cambia de color mientras pasa.
+	> .wp-block-tab-list.has-pildora > [role="tab"][aria-selected="true"]::before {
+		background-color: var(--wp--custom--vitrina--fondo-pagina);
+	}
+
+	.wp-block-tab-list__pildora {
+		position: absolute;
+		inset-block: var(--wp--custom--vitrina--pestana--aire-sombra);
+		left: 0;
+		inline-size: var(--grivalmar-pildora-ancho, 0);
+		border-radius: var(--wp--custom--radio--pildora);
+		background-color: var(--wp--custom--vitrina--pestana--activa);
+		pointer-events: none;
+		transform: translateX(var(--grivalmar-pildora-x, 0));
+
+		&.is-animada {
+			transition-property: transform, inline-size;
+			transition-duration: var(--wp--custom--vitrina--pestana--recorrido);
+			transition-timing-function: var(--wp--custom--interaccion--curva);
+		}
+	}
+
+	// La tarjeta: fondo y radio vienen de la variación. Recorta la foto a sus
+	// esquinas redondeadas. Sin el espacio entre bloques de WordPress: si no,
+	// las pestañas quedan separadas de la tarjeta en vez de montadas sobre ella.
+	> .wp-block-tab-panels {
+		margin-block-start: 0;
+		overflow: hidden;
+	}
+
+	.wp-block-tab-panel {
+		position: relative;
+
+		// Foto y contenido van pegados: el aire lo da el relleno del contenido.
+		> * {
+			margin-block: 0;
+		}
+
+		// Bloques sueltos en la pestaña, fuera del grupo de contenido: por
+		// ejemplo el párrafo que crea "Añadir pestaña" (para tener la foto, la
+		// tabla y los botones, conviene duplicar una pestaña). Toman el mismo
+		// aire que el contenido: el relleno a los costados, el espacio entre
+		// bloques, y arriba lo que tapan las pestañas montadas sobre el borde.
+		> :not(.wp-block-grivalmar-imagen-responsive, .wp-block-group, .wp-block-tab-panel__foto-anterior) {
+			margin: var(--wp--style--block-gap) var(--wp--custom--vitrina--relleno) 0;
+
+			&:first-child {
+				margin-block-start: calc(var(--wp--custom--vitrina--relleno) + var(--wp--custom--vitrina--pestana--alto) / 2);
+			}
+
+			&:last-child {
+				margin-block-end: var(--wp--custom--vitrina--relleno);
+			}
+		}
+
+		&:focus-visible {
+			outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+			outline-offset: calc(-1 * var(--wp--custom--foco--ancho));
+		}
+	}
+
+	// Alto de la tarjeta al cambiar de pestaña (elegido por el usuario el
+	// 07/12/2026): las pestañas pueden tener textos de distinto largo. El
+	// script fija el alto anterior y lo lleva al nuevo con .is-ajustando, en
+	// vitrina.pestana.recorrido: lo de abajo se desliza en vez de saltar. Al
+	// terminar, el alto vuelve a ser libre.
+	> .wp-block-tab-panels.is-ajustando {
+		transition: height var(--wp--custom--vitrina--pestana--recorrido) var(--wp--custom--interaccion--curva);
+	}
+
+	// Foto: en mobile va arriba, a todo el ancho de la tarjeta (elegido por el
+	// usuario el 07/12/2026), y se funde hacia abajo en el fondo de la tarjeta
+	// (theme.json → settings.custom.vitrina.fundido). También la copia de la
+	// foto anterior que deja el script durante el cambio (ver abajo).
+	:is(.wp-block-tab-panel, .wp-block-tab-panel__foto-anterior) > .wp-block-grivalmar-imagen-responsive {
+		position: relative;
+		max-inline-size: none;
+
+		img {
+			display: block;
+			inline-size: 100%;
+			block-size: auto;
+		}
+
+		// Un píxel más abajo que la foto: si la foto termina en medio píxel,
+		// su última fila no se asoma bajo el fundido como una línea clara.
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0 0 -1px;
+			background: var(--wp--custom--vitrina--fundido);
+			pointer-events: none;
+		}
+	}
+
+	// Foto de la pestaña anterior (vitrina.js): al cambiar de pestaña, core
+	// oculta el panel anterior de golpe. Para que las fotos se fundan una en
+	// otra en vez de pasar por el fondo oscuro (pedido del usuario el
+	// 07/12/2026), el script pone una copia de la foto anterior debajo de la
+	// nueva mientras esta aparece, y la saca cuando termina. Es decorativa
+	// (aria-hidden e inert) y mide lo mismo que la foto nueva.
+	.wp-block-tab-panel__foto-anterior {
+		position: absolute;
+		inset: 0 0 auto;
+		overflow: hidden;
+		pointer-events: none;
+
+		> * {
+			margin: 0;
+		}
+	}
+
+	// Contenido: logo, título, texto, datos y botones.
+	.wp-block-tab-panel > .wp-block-group {
+		position: relative;
+		padding: var(--wp--custom--vitrina--relleno);
+
+		// Mismo aire entre todos los bloques. La tabla y las imágenes traen
+		// márgenes propios de WordPress que pisan el del diseño de bloques.
+		> * + * {
+			margin-block-start: var(--wp--style--block-gap);
+		}
+
+		// Pestaña sin foto: el contenido empieza arriba de todo y las
+		// pestañas, montadas sobre el borde, le tapan la mitad de su alto.
+		// Ese mismo alto se suma al relleno de arriba, así el título queda
+		// con el mismo aire que a los costados.
+		&:first-child {
+			padding-block-start: calc(var(--wp--custom--vitrina--relleno) + var(--wp--custom--vitrina--pestana--alto) / 2);
+		}
+	}
+
+	// Logo del producto (primer bloque Imagen del contenido).
+	.wp-block-tab-panel > .wp-block-group > .wp-block-image:first-child {
+		max-inline-size: var(--wp--custom--vitrina--logo);
+
+		img {
+			inline-size: 100%;
+			block-size: auto;
+		}
+	}
+
+	// Cambio de pestaña: zoom con fundido y escalonado (elegido por el
+	// usuario el 07/12/2026, que pidió algo "como en GSAP"; antes probó una
+	// entrada de costado, un fundido simple y una cortina, que dejaba ver el
+	// fondo oscuro de la tarjeta como un bloque). Hecho con animaciones CSS,
+	// sin librería: el contenido llega completo en el HTML y nada se anima al
+	// cargar.
+	// - El script pone .has-cambio en el bloque recién en el primer cambio y
+	//   a cada bloque del contenido .is-escalonado con su orden
+	//   (--grivalmar-orden: título, texto, cada fila de la tabla, cada botón).
+	// - La foto nueva aparece con un fundido sobre la anterior (que el script
+	//   deja debajo: ver "Foto de la pestaña anterior") mientras se asienta
+	//   con un zoom
+	//   (vitrina.cambio.zoom → 1), los dos en vitrina.cambio.foto. El zoom
+	//   parte del borde de abajo: la imagen crece hacia arriba y a los
+	//   costados, donde la recorta la tarjeta. Si creciera hacia abajo, su
+	//   borde se asomaría bajo el fundido como una línea clara.
+	// - El texto sube y aparece en cascada: empieza en
+	//   vitrina.cambio.inicioTexto y cada bloque sale vitrina.cambio.escalonado
+	//   después del anterior. Las filas de la tabla animan sus celdas: las
+	//   líneas quedan quietas.
+	// - "backwards": antes de su turno cada parte espera en su estado
+	//   inicial; al terminar no queda ningún estilo puesto.
+	// - Con "reducir movimiento" no se anima (todo va dentro de
+	//   no-preference).
+	@media (prefers-reduced-motion: no-preference) {
+
+		&.has-cambio .wp-block-tab-panel:not([hidden]) {
+
+			> .wp-block-grivalmar-imagen-responsive {
+				animation: grivalmar-vitrina-aparecer var(--wp--custom--vitrina--cambio--foto) var(--wp--custom--interaccion--curva) backwards;
+
+				// En tablet horizontal y desktop el zoom parte del borde
+				// izquierdo (--grivalmar-origen-zoom, más abajo).
+				img {
+					transform-origin: var(--grivalmar-origen-zoom, 50% 100%);
+					animation: grivalmar-vitrina-zoom var(--wp--custom--vitrina--cambio--foto) var(--wp--custom--interaccion--curva) backwards;
+				}
+			}
+
+			.is-escalonado:not(tr),
+			tr.is-escalonado > * {
+				animation: grivalmar-vitrina-subir var(--wp--custom--vitrina--cambio--texto) var(--wp--custom--interaccion--curva) backwards;
+				animation-delay: calc(var(--wp--custom--vitrina--cambio--inicio-texto) + var(--grivalmar-orden, 0) * var(--wp--custom--vitrina--cambio--escalonado));
+			}
+		}
+	}
+}
+
+// Mobile: botones uno debajo del otro y a todo el ancho, como en el hero.
+// Tablet vertical: foto arriba, como en mobile, y el contenido a un ancho
+// cómodo de lectura (elegido por el usuario el 07/12/2026): con todo el ancho
+// de la tarjeta, la tabla separaba demasiado cada etiqueta de su dato. La
+// medida va en el grupo, así título, texto, tabla y botones se cortan igual.
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-tabs.is-style-vitrina .wp-block-tab-panel > .wp-block-group {
+		max-inline-size: calc(var(--wp--custom--vitrina--medida) + 2 * var(--wp--custom--vitrina--relleno));
+	}
+}
+
+// Tablet horizontal y desktop: como el Figma (elegido por el usuario el
+// 07/12/2026). El contenido va a la izquierda, con la misma medida que en
+// vertical, y la foto llena el resto de la tarjeta, recortada sin deformarse
+// para que se vean el guante y el camarón (vitrina.encuadre), fundiéndose
+// hacia el texto (vitrina.fundidoLateral).
+// La foto se posiciona contra la tarjeta (los paneles) y no contra su panel:
+// así mide lo que mide la tarjeta en cada momento. Al cambiar de pestaña la
+// tarjeta ajusta su alto de a poco, y la foto anterior (la copia de
+// vitrina.js) y la nueva lo siguen juntas, con el mismo encuadre. Cuando
+// cada una tenía el alto de su panel, la copia y la nueva quedaban
+// encuadradas distinto y el camarón se veía doble (07/12/2026). La foto no
+// suma alto: la tarjeta mide lo que mide el texto.
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-tabs.is-style-vitrina {
+
+		> .wp-block-tab-panels {
+			position: relative;
+		}
+
+		.wp-block-tab-panel {
+			position: static;
+		}
+
+		// Arriba suma lo que tapan las pestañas, como en una pestaña sin foto.
+		.wp-block-tab-panel > .wp-block-group {
+			max-inline-size: calc(var(--wp--custom--vitrina--medida) + 2 * var(--wp--custom--vitrina--relleno));
+			padding-block-start: calc(var(--wp--custom--vitrina--relleno) + var(--wp--custom--vitrina--pestana--alto) / 2);
+		}
+
+		.wp-block-tab-panel__foto-anterior {
+			inset: 0;
+		}
+
+		:is(.wp-block-tab-panel, .wp-block-tab-panel__foto-anterior) > .wp-block-grivalmar-imagen-responsive {
+			position: absolute;
+			inset-block: 0;
+			inset-inline: calc(var(--wp--custom--vitrina--medida) + 2 * var(--wp--custom--vitrina--relleno)) 0;
+			overflow: hidden;
+
+			// El fundido hacia el texto es una capa encima de la foto, como en
+			// mobile. Se probó con una máscara de la figura (07/12/2026), pero
+			// en Safari una máscara sobre una imagen que se anima (el zoom)
+			// salta: el usuario vio saltar el fundido al cambiar de pestaña.
+			// La imagen empieza 1 px adentro de la capa: la figura cae en
+			// medio píxel, y si la imagen y la capa empezaban juntas, la
+			// primera columna de la foto se asomaba como una línea clara. Y el
+			// zoom parte del borde izquierdo, así ese borde no se mueve.
+			--grivalmar-origen-zoom: 0 50%;
+
+			img {
+				position: absolute;
+				inset-block: 0;
+				inset-inline-start: 1px;
+				inline-size: calc(100% - 1px);
+				block-size: 100%;
+				object-fit: cover;
+				object-position: var(--wp--custom--vitrina--encuadre);
+			}
+
+			&::after {
+				inset: 0;
+				background: var(--wp--custom--vitrina--fundido-lateral);
+			}
+		}
+	}
+}
+
+// Laptop y escritorio (elegido por el usuario el 07/12/2026, "escala como
+// las otras secciones"): como en tablet horizontal, pero el contenido crece
+// con la tarjeta hasta el tamaño del Figma en 1920 (tarjeta de 1536 px). Las
+// medidas están en unidades del ancho del bloque (cqi) y sus tokens en
+// vitrina.escritorio:
+// - relleno: 48 px en laptop, 63 en 1920. Se pisa vitrina.relleno en el
+//   bloque, así lo toman juntos las pestañas (alineadas con el texto), el
+//   contenido y la foto.
+// - logo: 195 px en 1280, 254 en 1920.
+// - párrafo: 16 px en laptop (como las otras secciones), 18 en 1920.
+// El título no crece: en el Figma de 1920 mide 36 px, como en laptop
+// (medido por el ancho de sus renglones el 07/12/2026).
+// Filas de la tabla y aire antes de los botones como en el Figma
+// (escritorio.rellenoTabla: filas de 51 px; escritorio.separacionBotones).
+// La columna del texto mantiene su medida (vitrina.medida). La foto empieza
+// donde termina el texto, con un fundido más corto (escritorio.fundidoLateral):
+// se ve más grande, como en el Figma.
+@media (--desktop) {
+
+	.wp-block-tabs.is-style-vitrina {
+		container-type: inline-size;
+		--wp--custom--vitrina--relleno: var(--wp--custom--vitrina--escritorio--relleno);
+		--wp--custom--vitrina--fundido-lateral: var(--wp--custom--vitrina--escritorio--fundido-lateral);
+		--wp--custom--tabla--relleno: var(--wp--custom--vitrina--escritorio--relleno-tabla);
+
+		.wp-block-tab-panel > .wp-block-group {
+
+			> .wp-block-image:first-child {
+				max-inline-size: var(--wp--custom--vitrina--escritorio--logo);
+			}
+
+			> p {
+				font-size: var(--wp--custom--vitrina--escritorio--parrafo);
+			}
+
+			> * + .wp-block-buttons {
+				margin-block-start: var(--wp--custom--vitrina--escritorio--separacion-botones);
+			}
+		}
+
+		:is(.wp-block-tab-panel, .wp-block-tab-panel__foto-anterior) > .wp-block-grivalmar-imagen-responsive {
+			inset-inline-start: calc(var(--wp--custom--vitrina--medida) + var(--wp--custom--vitrina--relleno));
+		}
+	}
+}
+
+// Desde 1440 (--amplio, elegido por el usuario el 07/12/2026): la foto ocupa
+// toda la tarjeta, detrás del texto, como en el Figma. La foto de escritorio
+// tiene la proporción de la tarjeta (2410 × 1230), así el guante y el camarón
+// se ven del tamaño del diseño. Encuadre desde el borde izquierdo
+// (amplio.encuadre): el camarón queda justo después del texto en cualquier
+// ancho (en 1440 el centrado lo tapaba). El fundido cubre el texto y se
+// aclara alrededor de donde termina: empieza amplio.fundidoAntes antes y
+// termina amplio.fundidoDespues después, como en el Figma. Se arma acá y no
+// en theme.json porque usa el relleno de escritorio, que solo existe dentro
+// del bloque. En laptop (1200 a 1439) la foto sigue empezando donde termina
+// el texto: con toda la tarjeta, las antenas quedaban dentro del fundido.
+@media (--amplio) {
+
+	.wp-block-tabs.is-style-vitrina :is(.wp-block-tab-panel, .wp-block-tab-panel__foto-anterior) > .wp-block-grivalmar-imagen-responsive {
+		inset-inline-start: 0;
+
+		img {
+			object-position: var(--wp--custom--vitrina--amplio--encuadre);
+		}
+
+		&::after {
+			--grivalmar-fin-texto: calc(var(--wp--custom--vitrina--medida) + var(--wp--custom--vitrina--relleno));
+			background: linear-gradient(to right, var(--wp--custom--vitrina--fondo) calc(var(--grivalmar-fin-texto) - var(--wp--custom--vitrina--amplio--fundido-antes)), transparent calc(var(--grivalmar-fin-texto) + var(--wp--custom--vitrina--amplio--fundido-despues)));
+		}
+	}
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-tabs.is-style-vitrina .wp-block-buttons {
+		flex-direction: column;
+		align-items: stretch;
+
+		> .wp-block-button,
+		> .wp-block-button > .wp-block-button__link {
+			inline-size: 100%;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-tabs.is-style-vitrina {
+
+		.wp-block-tab-list__pildora.is-animada {
+			transition: none;
+		}
+
+		> .wp-block-tab-panels.is-ajustando {
+			transition: none;
+		}
+	}
+}

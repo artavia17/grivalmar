@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "grivalmar/hero",
+	"version": "0.1.0",
+	"title": "Hero",
+	"category": "grivalmar",
+	"icon": "cover-image",
+	"description": "Portada a ancho completo: foto de fondo por dispositivo, capa de color y contenido en dos columnas (marca, título, texto y botones).",
+	"keywords": [ "portada", "banner", "hero", "encabezado", "fondo" ],
+	"textdomain": "grivalmar",
+	"attributes": {
+		"imagen": {
+			"type": "object",
+			"default": {
+				"desktop": 0,
+				"tablet": 0,
+				"mobile": 0,
+				"alt": ""
+			}
+		},
+		"capaColor": {
+			"type": "string",
+			"default": "contraste"
+		},
+		"capaOpacidad": {
+			"type": "number",
+			"default": 70
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"animacion": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": false,
+			"link": false
+		},
+		"spacing": {
+			"padding": [ "top", "bottom" ],
+			"margin": [ "top", "bottom" ]
+		},
+		"dimensions": {
+			"minHeight": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

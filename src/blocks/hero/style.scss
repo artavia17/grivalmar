@@ -1,0 +1,332 @@
+// Hero (frontend y editor). Mobile first.
+// - El fondo ocupa todo el ancho (align full); el contenido nunca pasa
+//   el ancho amplio (--wp--style--global--wide-size) y respeta el margen
+//   lateral global (--wp--style--root--padding-*).
+// - Las cuatro zonas internas están en orden fijo (templateLock "all"):
+//   1 Marca · 2 Título · 3 Texto · 4 Acciones.
+// - Breakpoints: (--tablet) y (--desktop) los reemplaza postcss.config.js
+//   con los valores de theme.json.
+
+.wp-block-grivalmar-hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-sizing: border-box;
+	overflow: hidden;
+	padding-inline: var(--wp--preset--spacing--50);
+
+	// A ancho completo, el contenido se alinea con el resto del sitio.
+	&.alignfull {
+		padding-inline:
+			var(--wp--style--root--padding-left)
+			var(--wp--style--root--padding-right);
+	}
+}
+
+.wp-block-grivalmar-hero__capa {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.wp-block-grivalmar-hero__contenido {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: var(--wp--preset--spacing--50);
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+
+	> * {
+		min-width: 0;
+		margin-block: 0;
+	}
+
+	// Marca: logo e insignia, alineados al inicio.
+	> :nth-child(1) {
+		align-items: flex-start;
+	}
+
+	h1,
+	h2 {
+		margin-block: 0;
+	}
+}
+
+// Botones: en mobile, uno debajo del otro y a todo el ancho.
+.wp-block-grivalmar-hero .wp-block-buttons {
+	flex-direction: column;
+	align-items: stretch;
+
+	> .wp-block-button,
+	> .wp-block-button > .wp-block-button__link {
+		width: 100%;
+	}
+}
+
+// Mobile: el hero ocupa la pantalla completa (alto: theme.json →
+// settings.custom.hero.altura; la barra de administración, si está, se
+// descuenta). Desde tablet mide lo que mide su contenido: en pantallas
+// altas o grandes, ocupar toda la pantalla deja demasiado espacio vacío (el
+// usuario lo descartó en tablet y en desktop).
+// Mismo orden de las zonas. Ritmo: espacio grande entre zonas (marca,
+// título, texto, botones) y chico dentro de cada una, para que se lean
+// como grupos. El párrafo secundario se oculta en mobile con la
+// visibilidad nativa del bloque (decisión de contenido, editable), no
+// desde acá. Ancho del logo: theme.json → settings.custom.hero.mobile.
+@media not all and (--tablet) {
+
+	section.wp-block-grivalmar-hero {
+		--grivalmar-barra-admin: var(--wp-admin--admin-bar--height, 0rem);
+		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin));
+		padding-block: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-grivalmar-hero .wp-block-grivalmar-hero__contenido {
+		row-gap: var(--wp--preset--spacing--60);
+
+		// Dentro de cada zona: logo e insignia (zona flex: gap); antetítulo y
+		// párrafos (zona de flujo: margen). El margen va solo en las zonas de
+		// flujo: en la de la marca, el logo oculto en mobile le dejaba a la
+		// insignia un margen de más arriba y el aire no quedaba simétrico.
+		> * {
+			gap: var(--wp--preset--spacing--30);
+		}
+
+		> .is-layout-flow > * + * {
+			margin-block-start: var(--wp--preset--spacing--30);
+		}
+
+		.wp-block-site-logo img {
+			max-width: var(--wp--custom--hero--mobile--ancho-logo);
+			height: auto;
+		}
+
+		// Párrafos de la zona Texto: un punto más chicos. Si el editor les
+		// elige otro tamaño, manda el del editor.
+		> :nth-child(3) p:not(.is-style-eyebrow) {
+			font-size: var(--wp--preset--font-size--small);
+		}
+	}
+}
+
+// Si después del hero viene una tarjeta (estilo "Tarjeta" del Grupo), la
+// tarjeta sube sobre él (theme.json → settings.custom.tarjeta.superposicion,
+// en src/secciones/tarjeta.scss) y el hero crece lo mismo por abajo, con un
+// espacio vacío después del contenido. Así el aire visible entre los botones
+// y la tarjeta es el mismo de siempre (arriba y abajo siguen simétricos).
+// En mobile, además, la altura mínima suma lo que sube la tarjeta: la
+// primera pantalla queda igual y la tarjeta empieza justo donde termina.
+.wp-block-grivalmar-hero:has(+ .wp-block-group.is-style-tarjeta)::after {
+	content: "";
+	flex: none;
+	block-size: var(--wp--custom--tarjeta--superposicion);
+}
+
+@media not all and (--tablet) {
+
+	section.wp-block-grivalmar-hero:has(+ .wp-block-group.is-style-tarjeta) {
+		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin) + var(--wp--custom--tarjeta--superposicion));
+	}
+}
+
+// Tablet (y desde ahí para arriba): una columna más aireada y botones en
+// fila. El título reparte sus renglones parejos (sin una palabra sola al
+// final) y los párrafos no pasan de un ancho cómodo de lectura
+// (theme.json → settings.custom.lectura.medida).
+@media (--tablet) {
+
+	.wp-block-grivalmar-hero__contenido {
+		row-gap: var(--wp--preset--spacing--60);
+
+		> * {
+			max-width: var(--wp--style--global--content-size);
+		}
+
+		h1 {
+			text-wrap: balance;
+		}
+
+		> :nth-child(3) p:not(.is-style-eyebrow) {
+			max-width: var(--wp--custom--lectura--medida);
+		}
+	}
+
+	.wp-block-grivalmar-hero .wp-block-buttons {
+		flex-direction: row;
+		align-items: center;
+
+		> .wp-block-button,
+		> .wp-block-button > .wp-block-button__link {
+			width: auto;
+		}
+	}
+}
+
+// Tablet (sin el logo del hero, que está en la barra): la insignia va cerca
+// del título, como parte de su grupo; sola, con el espacio grande entre
+// zonas, quedaba suelta (pedido el 06/12/2026). Por eso el espacio entre
+// zonas va con márgenes en vez de row-gap: chico entre la insignia y el
+// título, grande entre el resto. En tablet acostado, texto y botones están
+// en la misma fila y llevan el mismo margen.
+@media (--tablet) and (not (--desktop)) {
+
+	.wp-block-grivalmar-hero__contenido {
+		row-gap: 0;
+
+		> :nth-child(2) {
+			margin-block-start: var(--wp--preset--spacing--40);
+		}
+
+		> :nth-child(3),
+		> :nth-child(4) {
+			margin-block-start: var(--wp--preset--spacing--60);
+		}
+	}
+}
+
+// Desktop (06/12/2026, elegido por el usuario: "como el Figma"):
+// - El hero mide lo que mide su contenido, con el mismo aire arriba (de la
+//   barra al contenido) y abajo: theme.json → settings.custom.hero.
+//   aireEscritorio (spacing-80, 120 px). Historial del 06/12/2026: a
+//   pantalla completa quedaba demasiado aire (166 px en 1920×870) y con el
+//   padding del bloque (spacing-70, 80 px) el usuario lo vio bajo; este
+//   valor queda en el medio. Si el editor le pone otro padding al bloque,
+//   manda el del editor.
+// - El título corta como en el diseño (sin repartir renglones), con el
+//   interlineado del Figma, y su tamaño crece con el ancho del contenido
+//   (theme.json → settings.custom.hero.titulo.escritorio, en unidades cqi
+//   del contenedor): mide lo mismo que en el Figma respecto de su columna
+//   (54 px en una columna de 784 px, con el contenido a 1200), así mantiene
+//   los tres renglones y llega cerca del borde derecho de los botones en
+//   cualquier ancho (pedido el 06/12/2026, al pasar el ancho amplio a
+//   1536 px: unos 69 px en 1920). Si el editor le elige otro tamaño, manda
+//   el del editor.
+@media (--desktop) {
+
+	section.wp-block-grivalmar-hero {
+		padding-block: var(--wp--custom--hero--aire-escritorio);
+	}
+
+	// Contenedor del título: cqi = 1 % del ancho del contenido.
+	.wp-block-grivalmar-hero__contenido {
+		container-type: inline-size;
+	}
+
+	.wp-block-grivalmar-hero__contenido h1 {
+		font-size: var(--wp--custom--hero--titulo--escritorio);
+		line-height: var(--wp--custom--hero--titulo--altura-linea);
+		text-wrap: wrap;
+	}
+}
+
+// Tablet en horizontal (iPad acostado: pantalla ancha y baja, donde una
+// sola columna deja los botones fuera de la pantalla). El logo del hero no
+// se ve en tablet (ya está en la barra), así que (elegido por el usuario el
+// 05/12/2026):
+//   Insignia (todo el ancho)
+//   Título (todo el ancho)
+//   Texto           | Acciones (en fila, abajo a la derecha)
+// La columna de las acciones mide lo que miden los botones en fila; el texto
+// usa el resto. Como la pantalla es baja, el hero lleva menos espacio arriba
+// y abajo, así los botones entran con la barra de Safari a la vista: el mismo
+// aire que el margen lateral global, así quedan iguales los costados, el aire
+// sobre la barra, el de la barra a la insignia y el de abajo (pedido el
+// 06/12/2026: "un toque más arriba", y todo simétrico).
+@media (--tablet) and (orientation: landscape) and (not (--desktop)) {
+
+	section.wp-block-grivalmar-hero {
+		padding-block: var(--wp--style--root--padding-left);
+	}
+}
+
+@media (--tablet) and (orientation: landscape) {
+
+	.wp-block-grivalmar-hero__contenido {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--wp--preset--spacing--50);
+
+		> * {
+			max-width: none;
+		}
+
+		> :nth-child(1),
+		> :nth-child(2) {
+			grid-column: 1 / -1;
+		}
+
+		> :nth-child(3) {
+			grid-column: 1;
+		}
+
+		> :nth-child(4) {
+			grid-column: 2;
+			align-self: end;
+			justify-self: end;
+		}
+	}
+}
+
+// Desktop: dos columnas sobre una grilla de 12 (va después de la regla de
+// tablet en horizontal y la reemplaza: un desktop también es "horizontal").
+//   Marca (4)      | Título (8)
+//   Texto (6)      | Acciones (6, abajo a la derecha)
+@media (--desktop) {
+
+	.wp-block-grivalmar-hero__contenido {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--wp--preset--spacing--50);
+
+		> * {
+			max-width: none;
+		}
+
+		> :nth-child(1) {
+			grid-column: 1 / span 4;
+			align-self: center;
+		}
+
+		> :nth-child(2) {
+			grid-column: 5 / span 8;
+		}
+
+		> :nth-child(3) {
+			grid-column: 1 / span 6;
+		}
+
+		> :nth-child(4) {
+			grid-column: 7 / span 6;
+			align-self: end;
+			justify-self: end;
+		}
+	}
+}
+
+// Animación de entrada: fundido corto (clase has-animacion-entrada, que pone
+// render.php si el interruptor del editor está activo).
+// - Todo el contenido aparece junto, solo con opacidad: sin desplazamientos,
+//   sin escalonado y sin esperar a la fuente.
+// - Duración y curva: theme.json → settings.custom.animacion.
+// - La imagen de fondo no se anima: es el LCP y se ve de inmediato.
+// - Con "reducir movimiento" no hay animación.
+// - En el editor no se reproduce (la clase solo existe en el frontend).
+
+@keyframes grivalmar-fundido {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-grivalmar-hero.has-animacion-entrada .wp-block-grivalmar-hero__contenido {
+		animation: grivalmar-fundido var(--wp--custom--animacion--fundido) var(--wp--custom--animacion--curva) both;
+	}
+}

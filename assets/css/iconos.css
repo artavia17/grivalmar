@@ -1,0 +1,17 @@
+/**
+ * Íconos de línea del tema en el bloque Ícono (inc/iconos.php).
+ *
+ * WordPress les quita a los SVG registrados los atributos de trazo, así que
+ * acá se devuelven por la clase grivalmar-icono-trazo. Toman el color del
+ * texto. El grosor es el token icono.trazo de theme.json; el número de
+ * respaldo es para la interfaz del editor (el selector de íconos), que está
+ * fuera del lienzo y no tiene las variables de theme.json.
+ */
+svg.grivalmar-icono-trazo,
+.wp-block-icon svg.grivalmar-icono-trazo {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: var(--wp--custom--icono--trazo, 1.75);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}

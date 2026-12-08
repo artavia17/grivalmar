@@ -1,0 +1,8 @@
+// Hero: ajustes solo del editor.
+
+// La vista previa del fondo no crea su propio contexto de apilamiento:
+// así la foto queda debajo de la capa y las etiquetas ("Vista: Mobile",
+// "usa la de desktop") quedan encima.
+.wp-block-grivalmar-hero .grivalmar-imagen-preview--fondo {
+	z-index: auto;
+}

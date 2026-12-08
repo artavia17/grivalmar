@@ -1,0 +1,106 @@
+// Grupo "Frases" (styles/blocks/grupo-frases.json): sección de frases cortas
+// en columnas, como "Diferenciales" (patterns/diferenciales.php).
+// La variación solo trae el aire de arriba y abajo de la sección (spacing-70):
+// WordPress no registra una variación sin estilos. En tablet y desktop no hay
+// nada más: las columnas centradas, como el Figma.
+// En mobile (07/12/2026, elegido por el usuario) las columnas, ya apiladas y
+// centradas, van separadas por una línea fina a todo el ancho, con el mismo
+// aire arriba y abajo de cada línea (frases.separacion). La primera no lleva
+// aire arriba ni la última abajo: ahí manda el relleno de la sección. Se
+// probó un panel gris con las líneas adentro y el usuario prefirió sin panel.
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-frases > .wp-block-columns {
+		row-gap: 0;
+
+		> .wp-block-column:not(:first-child) {
+			padding-block-start: var(--wp--custom--frases--separacion);
+			border-block-start: var(--wp--custom--frases--linea);
+		}
+
+		> .wp-block-column:not(:last-child) {
+			padding-block-end: var(--wp--custom--frases--separacion);
+		}
+	}
+}
+
+// Tablet y desktop: tres columnas alineadas, como el Figma (07/12/2026,
+// elegido por el usuario para tablet vertical y horizontal). Antes los
+// títulos de 44 a 54 px se partían en dos renglones en unas columnas y en
+// otras no, y las frases quedaban a distintas alturas.
+// - Las columnas van en fila desde --tablet: WordPress las apila hasta los
+//   781 px, así que entre 768 y 781 se fuerza la fila.
+// - El título ("Destacado") se achica lo justo para entrar en un renglón:
+//   frases.titulo = min(destacado.tamano, 12cqi), en unidades del ancho de
+//   su columna. La palabra más ancha, "Acompañamiento", mide 8 veces su
+//   tamaño de letra, así que con 12cqi entra con un 4 % de margen (28 px
+//   en un iPad de 820, 35 en 1024, 41 en 1180 y 54, el del Figma, cuando
+//   la columna mide 450 px o más). Como las tres columnas miden lo mismo,
+//   los tres títulos tienen el mismo tamaño y las frases quedan alineadas.
+@media (--tablet) {
+
+	.wp-block-group.is-style-frases > .wp-block-columns {
+		flex-wrap: nowrap !important;
+
+		> .wp-block-column {
+			flex-basis: 0 !important;
+			flex-grow: 1;
+			container-type: inline-size;
+		}
+
+		.is-style-destacado {
+			font-size: var(--wp--custom--frases--titulo);
+		}
+	}
+}
+
+// Laptop y desktop (07/12/2026, pedido del usuario al verlo en su laptop de
+// ~1290 px: los títulos de 43 px llenaban la columna y eran más grandes que
+// el H2 de "Quiénes somos", y sobraba aire).
+// - Títulos (frases.escritorio.titulo): 36 px (x-large) en 1280 que crecen
+//   con la ventana hasta los 54 del Figma en 1920, sin pasar nunca de 12cqi
+//   de su columna (la regla de tablet).
+// - Frases (frases.escritorio.frase): 16 px en 1280 → 18 en 1920. Si el
+//   editor les elige un tamaño, manda el del editor.
+// - Aire arriba y abajo (frases.escritorio.aire, spacing-50): 48 px en vez
+//   de los 80 de la variación; con los 24 de separación entre bloques
+//   quedan 72 desde la tarjeta y hasta el pie (antes 104).
+// - Líneas verticales entre las columnas, como las horizontales de mobile,
+//   centradas en el hueco: el hueco entre columnas pasa a 0 y cada columna
+//   lleva frases.escritorio.rellenoColumna (spacing-20) a cada lado (todas
+//   igual, así los tres títulos siguen midiendo lo mismo). Es solo un
+//   mínimo: el texto va centrado y queda más lejos de la línea. El hueco que
+//   se elija en el bloque Columnas no se usa en desktop.
+// - Ancho como el Figma (frases.escritorio.ancho = ancho amplio menos
+//   spacing-60 de cada lado): en 1920 las columnas miden 475 y sus centros
+//   quedan a 475 px (Figma: 476), 56 px más adentro que la tarjeta. Solo
+//   actúa desde ~1520 px de ventana; en laptop la franja ya es más angosta.
+//   Con 475 de columna y 8 de relleno, 12cqi da 55: el título queda en 54.
+@media (--desktop) {
+
+	.wp-block-group.is-style-frases {
+		padding-block: var(--wp--custom--frases--escritorio--aire);
+
+		> .wp-block-columns {
+			column-gap: 0;
+			max-inline-size: var(--wp--custom--frases--escritorio--ancho);
+			margin-inline: auto;
+
+			> .wp-block-column {
+				padding-inline: var(--wp--custom--frases--escritorio--relleno-columna);
+			}
+
+			> .wp-block-column + .wp-block-column {
+				border-inline-start: var(--wp--custom--frases--linea);
+			}
+
+			.is-style-destacado {
+				font-size: var(--wp--custom--frases--escritorio--titulo);
+			}
+
+			p:not([class*="-font-size"]) {
+				font-size: var(--wp--custom--frases--escritorio--frase);
+			}
+		}
+	}
+}

@@ -1,0 +1,173 @@
+// Estilo "Tarjeta" del bloque Grupo (styles/blocks/grupo-tarjeta.json).
+// Mobile first.
+// - Fondo, color de texto, radio, relleno y sombra son de la variación:
+//   se editan en Estilos → Bloques → Grupo → Tarjeta. Los valores por
+//   defecto están en theme.json → settings.custom.tarjeta.
+// - Acá va solo lo que la variación no puede expresar: el orden de pintado,
+//   el radio de las fotos, el relleno de la columna de texto, la subida
+//   sobre el hero y los botones en mobile.
+// - Breakpoints: (--tablet) y (--desktop) los reemplaza postcss.config.js
+//   con los valores de theme.json.
+
+.wp-block-group.is-style-tarjeta {
+	// Por encima de lo que viene antes. Sin posición, el fondo de la tarjeta
+	// se pinta debajo del hero (que sí la tiene) cuando sube sobre él.
+	position: relative;
+	z-index: 1;
+
+	// Las columnas llenan la tarjeta: el aire lo da el relleno de la tarjeta.
+	> .wp-block-columns {
+		margin-block: 0;
+	}
+
+	// Fotos con las esquinas redondeadas en paralelo a las de la tarjeta:
+	// radio de la tarjeta menos su relleno (tarjeta.radioImagen), así el
+	// espacio en la esquina es igual al de los costados (pedido del usuario
+	// el 07/12/2026: "esto no está alineado").
+	.wp-block-grivalmar-imagen-responsive img,
+	.wp-block-image img {
+		border-radius: var(--wp--custom--tarjeta--radio-imagen);
+	}
+
+	// Columna de texto (la que no empieza con una foto): un relleno propio,
+	// así el texto queda más lejos del borde que la foto, como en el diseño.
+	// Sin relleno arriba: ahí ya está el espacio entre la foto y el texto.
+	> .wp-block-columns > .wp-block-column:not(:has(> figure)) {
+		padding-inline: var(--wp--custom--tarjeta--relleno-texto);
+		padding-block-end: var(--wp--custom--tarjeta--relleno-texto);
+
+		h2,
+		h3 {
+			text-wrap: balance;
+		}
+	}
+}
+
+// Una tarjeta justo después del hero sube sobre él (como en el Figma). El
+// hero crece lo mismo por abajo (src/blocks/hero/style.scss), así el aire
+// entre sus botones y la tarjeta no cambia.
+.wp-block-grivalmar-hero + .wp-block-group.is-style-tarjeta {
+	margin-block-start: calc(-1 * var(--wp--custom--tarjeta--superposicion));
+}
+
+// Tablet vertical: una columna, como en mobile (elegido por el usuario el
+// 07/12/2026). Con dos columnas la foto quedaba chica arriba, con un vacío
+// debajo, y el texto en una columna angosta. WordPress pone las Columnas
+// lado a lado desde 782 px (con !important): acá se vuelven a apilar.
+// - La foto va a todo el ancho, recortada en formato panorámico
+//   (tarjeta.proporcionApaisada), para que no ocupe media pantalla.
+// - El texto no pasa de un ancho cómodo de lectura (lectura.medida).
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-style-tarjeta > .wp-block-columns {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+
+		> .wp-block-column > figure img {
+			aspect-ratio: var(--wp--custom--tarjeta--proporcion-apaisada);
+			object-fit: cover;
+		}
+
+		> .wp-block-column:not(:has(> figure)) > * {
+			max-width: var(--wp--custom--lectura--medida);
+		}
+	}
+}
+
+// Tablet horizontal y desktop: dos columnas, como en el Figma. La foto llena
+// todo el alto de su columna, que se estira hasta el alto del texto, recortada
+// sin deformarse (elegido por el usuario el 07/12/2026: antes quedaba arriba
+// con un vacío debajo). Si el texto es más bajo que la foto, la foto conserva
+// su proporción y manda ella: nunca queda más baja que la original.
+// Cómo: la columna estirada tiene alto definido, así que el 100 % de la
+// figura, el <picture> y la imagen se resuelve contra ella.
+// El texto lleva relleno también arriba: ya no tiene la foto encima.
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-group.is-style-tarjeta > .wp-block-columns {
+		align-items: stretch;
+
+		> .wp-block-column > figure,
+		> .wp-block-column > figure picture,
+		> .wp-block-column > figure img {
+			height: 100%;
+		}
+
+		> .wp-block-column > figure img {
+			object-fit: cover;
+		}
+
+		> .wp-block-column:not(:has(> figure)) {
+			padding-block-start: var(--wp--custom--tarjeta--relleno-texto);
+		}
+	}
+}
+
+// Desktop, como el Figma (07/12/2026). Medido en la captura (tarjeta de
+// 1536 px, el ancho amplio): foto en su proporción (722 × 533); texto
+// centrado a lo alto, a 67 px de la foto y a ~45 px del borde derecho;
+// título de 48 px con interlineado 1,1 en tres renglones; párrafos de 16 px;
+// 24 px entre todo. En el Figma la foto está a 13 px de los costados y a 32
+// de arriba y abajo; acá el relleno de la tarjeta es parejo en los cuatro
+// lados (el de la variación), porque el usuario lo vio desalineado.
+// - Columna de texto: sin relleno a la izquierda (el espacio lo da el
+//   hueco entre columnas, spacing-60) y tarjeta.escritorio.rellenoTexto a
+//   la derecha, arriba y abajo: el texto queda a la misma distancia del
+//   borde de la tarjeta por los tres lados (40 px). Centrada a lo alto: si
+//   la foto es más alta, el texto queda en el medio; si el texto es más
+//   alto, la foto se estira (regla de arriba).
+// - Título: crece con el ancho de su columna (unidades cqi, como el del
+//   hero), entre x-large y xx-large: 48 px con la tarjeta al ancho máximo,
+//   como el Figma, y nunca más chico que un H2 normal. Corta como en el
+//   diseño, sin balance. Interletrado -0,02em (en el Figma la primera
+//   línea mide 669 px con letras de 48 px: sin ese ajuste mide 727 y el "y"
+//   pasa al segundo renglón). Párrafos en tarjeta.escritorio.parrafo: crecen
+//   con la columna, como el título, de small (16 px, en laptops) a medium
+//   (18 px con la tarjeta al ancho máximo, como el Figma).
+//   Si el editor les elige un tamaño, manda el del editor.
+@media (--desktop) {
+
+	.wp-block-group.is-style-tarjeta {
+
+		> .wp-block-columns > .wp-block-column:not(:has(> figure)) {
+			container-type: inline-size;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding-block: var(--wp--custom--tarjeta--escritorio--relleno-texto);
+			padding-inline: 0 var(--wp--custom--tarjeta--escritorio--relleno-texto);
+
+			h2 {
+				text-wrap: wrap;
+			}
+
+			h2:not([class*="-font-size"]) {
+				font-size: var(--wp--custom--tarjeta--escritorio--titulo);
+				line-height: var(--wp--custom--tarjeta--escritorio--altura-linea-titulo);
+				letter-spacing: var(--wp--custom--tarjeta--escritorio--interletrado-titulo);
+			}
+
+			p:not(.is-style-eyebrow):not([class*="-font-size"]) {
+				font-size: var(--wp--custom--tarjeta--escritorio--parrafo);
+			}
+		}
+	}
+}
+
+// Mobile: los botones van uno debajo del otro y a todo el ancho, como en
+// el hero.
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-tarjeta .wp-block-buttons {
+		flex-direction: column;
+		align-items: stretch;
+
+		> .wp-block-button,
+		> .wp-block-button > .wp-block-button__link {
+			width: 100%;
+		}
+	}
+}

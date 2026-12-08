@@ -1,0 +1,16 @@
+/*
+Theme Name: Grivalmar
+Description: Tema de bloques (Full Site Editing) del sitio corporativo de Grivalmar. Solo WordPress core, sin plugins de terceros.
+Requires at least: 6.8
+Tested up to: 7.1
+Requires PHP: 7.4
+Version: 0.9.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: grivalmar
+*/
+
+/*
+ * Este archivo solo identifica el tema ante WordPress.
+ * Los estilos globales viven en theme.json y los complementarios en assets/css/theme.css.
+ */

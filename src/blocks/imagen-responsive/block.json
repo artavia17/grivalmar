@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "grivalmar/imagen-responsive",
+	"version": "0.1.0",
+	"title": "Imagen responsive",
+	"category": "grivalmar",
+	"icon": "format-image",
+	"description": "Imagen suelta con versiones distintas para desktop, tablet y mobile.",
+	"keywords": [ "imagen", "foto", "picture", "mobile", "tablet" ],
+	"textdomain": "grivalmar",
+	"attributes": {
+		"imagen": {
+			"type": "object",
+			"default": {
+				"desktop": 0,
+				"tablet": 0,
+				"mobile": 0,
+				"alt": ""
+			}
+		},
+		"prioridad": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

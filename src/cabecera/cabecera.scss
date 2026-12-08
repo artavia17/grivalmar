@@ -1,0 +1,829 @@
+// Cabecera (frontend y editor): barra fija con el logo, el menú y las
+// acciones (idioma y Contacto), y el menú móvil en forma de tarjeta.
+
+// La estructura son partes de plantilla con bloques nativos, editables en
+// Apariencia → Editor:
+// - parts/header.html            barra (logo, Navegación, acciones)
+// - parts/menu-movil.html        tarjeta del menú móvil (área "Menú móvil")
+// - parts/cabecera-acciones.html idioma y Contacto, compartida por las dos
+// Los enlaces son los del menú de Apariencia → Editor → Navegación.
+
+// Medidas, colores y tiempos: theme.json → settings.custom.cabecera, radio,
+// toque, icono, interaccion, foco y la paleta. Acá no hay valores fijos.
+
+// Cortes (mobile first):
+// - Menos de (--tablet): logo y botón de menú. Enlaces, idioma y Contacto
+//   están en la tarjeta del menú móvil.
+// - De (--tablet) a (--menu): logo, idioma, Contacto y botón de menú; los
+//   enlaces están en el panel del menú.
+// - Desde (--menu): todo en la barra, como en el diseño, también en laptops
+//   (el usuario lo pidió el 06/12/2026: "en laptop debe ser igual al Figma").
+// WordPress pasa al botón de menú recién por debajo de 600 px (no se puede
+// configurar). Acá ese corte se lleva a (--menu), que es donde el menú
+// completo entra en la barra (theme.json → settings.custom.breakpoints.menu).
+
+// -----------------------------------------------------------------------------
+// 1. Posición: la barra queda fija arriba, siempre
+// -----------------------------------------------------------------------------
+
+// Solo en el frontend: en el editor la cabecera va en el flujo normal, para
+// poder editarla. El lienzo del Editor del sitio también lleva la clase
+// .wp-site-blocks, pero además .is-root-container: por eso el :not().
+// - La cabecera (<header>) sigue en el flujo y reserva el lugar de la barra,
+//   así el contenido de las páginas sin hero empieza debajo de ella.
+// - La barra (Grupo "Barra") es la que queda fija, alineada con el margen
+//   lateral global y debajo de la barra de administración, si está.
+// - Si la página empieza con un hero, la cabecera no reserva lugar: la barra
+//   flota sobre la foto y el contenido del hero baja lo que ocupa la barra.
+
+.wp-site-blocks {
+	position: relative;
+}
+
+.grivalmar-cabecera {
+	position: relative;
+	z-index: 10;
+	box-sizing: border-box;
+	padding-block-start: var(--wp--custom--cabecera--separacion);
+	padding-inline:
+		var(--wp--style--root--padding-left)
+		var(--wp--style--root--padding-right);
+}
+
+.wp-site-blocks:not(.is-root-container) > .grivalmar-cabecera {
+	min-height: calc(var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto));
+
+	// Lo vacío alrededor de la barra no tapa los clics del contenido.
+	pointer-events: none;
+
+	> .is-style-barra {
+		position: fixed;
+		top: calc(var(--wp-admin--admin-bar--height, 0rem) + var(--wp--custom--cabecera--separacion));
+		inset-inline:
+			var(--wp--style--root--padding-left)
+			var(--wp--style--root--padding-right);
+		pointer-events: auto;
+	}
+}
+
+.wp-site-blocks:not(.is-root-container):has(> main .wp-block-post-content > .wp-block-grivalmar-hero:first-child) {
+
+	> .grivalmar-cabecera {
+		position: absolute;
+		inset-inline: 0;
+		top: 0;
+	}
+
+	.wp-block-post-content > .wp-block-grivalmar-hero:first-child .wp-block-grivalmar-hero__contenido {
+		margin-block-start: calc(var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto));
+	}
+}
+
+// Los enlaces a una sección de la página (#…) no quedan tapados por la barra.
+html {
+	scroll-padding-block-start: calc(var(--wp-admin--admin-bar--height, 0rem) + 2 * var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto));
+}
+
+// En mobile y tablet el aire de arriba de la barra es igual al de los
+// costados (el margen lateral global), así la barra queda pareja (pedido el
+// 05/12/2026, "todo simétrico"). En escritorio va como el Figma (más abajo).
+// WordPress define el margen lateral en body, por eso el valor va en body (la
+// barra, la tarjeta y el hero lo heredan). html no ve las variables de body:
+// para el salto a un ancla usa el valor de theme.json (cabecera.separacion,
+// el mismo preset que el margen lateral, spacing-50).
+// La barra no pasa del ancho del contenido (cabecera.anchoMaximo = ancho
+// amplio): sus bordes caen en los mismos bordes que el contenido del hero.
+body {
+	--wp--custom--cabecera--separacion: var(--wp--style--root--padding-left);
+}
+
+// Escritorio (06/12/2026, elegido por el usuario para que sea como el
+// Figma): la barra va a 16 px del borde de arriba
+// (cabecera.separacionEscritorio, spacing-30), más cerca que los costados.
+@media (--desktop) {
+
+	body {
+		--wp--custom--cabecera--separacion: var(--wp--custom--cabecera--separacion-escritorio);
+	}
+
+	html {
+		scroll-padding-block-start: calc(var(--wp-admin--admin-bar--height, 0rem) + 2 * var(--wp--custom--cabecera--separacion-escritorio) + var(--wp--custom--cabecera--alto));
+	}
+}
+
+// Tablet acostado (pedido el 06/12/2026 con un boceto): la barra sube y
+// queda a la misma distancia del borde de arriba que el logo del borde de la
+// barra (spacing-40, el padding izquierdo de grupo-barra.json). El contenido
+// del hero no se mueve: sigue reservando el lugar como si arriba de la barra
+// estuviera el margen lateral.
+@media (--tablet) and (orientation: landscape) and (not (--desktop)) {
+
+	body {
+		--wp--custom--cabecera--separacion: var(--wp--preset--spacing--40);
+	}
+
+	.wp-site-blocks:not(.is-root-container):has(> main .wp-block-post-content > .wp-block-grivalmar-hero:first-child) .wp-block-post-content > .wp-block-grivalmar-hero:first-child .wp-block-grivalmar-hero__contenido {
+		margin-block-start: calc(var(--wp--style--root--padding-left) + var(--wp--custom--cabecera--alto));
+	}
+}
+
+// Barra de administración (solo usuarios conectados): en pantallas chicas
+// WordPress la deja irse con el scroll, y la barra fija quedaría con un hueco
+// arriba. Acá también queda fija.
+@media not all and (--tablet) {
+
+	html #wpadminbar {
+		position: fixed;
+	}
+}
+
+// -----------------------------------------------------------------------------
+// 2. Barra (estilo "Barra" del bloque Grupo: styles/blocks/grupo-barra.json)
+// -----------------------------------------------------------------------------
+
+.grivalmar-cabecera .wp-block-group.is-style-barra {
+	box-sizing: border-box;
+	gap: var(--wp--preset--spacing--40);
+	max-width: var(--wp--custom--cabecera--ancho-maximo);
+	margin-inline: auto;
+}
+
+// Logo: en mobile no pasa del ancho de theme.json; desde tablet usa el
+// ancho elegido en el bloque. Vale para la barra y para la tarjeta.
+.grivalmar-cabecera__logo {
+	flex-shrink: 0;
+	line-height: 0;
+}
+
+@media not all and (--tablet) {
+
+	.grivalmar-cabecera__logo img {
+		max-width: var(--wp--custom--cabecera--ancho-logo-mobile);
+		height: auto;
+	}
+}
+
+// -----------------------------------------------------------------------------
+// 3. Menú en la barra
+// -----------------------------------------------------------------------------
+
+.grivalmar-cabecera .grivalmar-cabecera__menu {
+	min-width: 0;
+}
+
+// Antes de (--menu) los enlaces van dentro del menú: en la barra solo se ve
+// el botón de menú.
+@media not all and (--menu) {
+
+	.grivalmar-cabecera .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.grivalmar-cabecera .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+// Idioma y Contacto (.grivalmar-cabecera__acciones): en mobile van al pie de
+// la tarjeta del menú. Desde tablet se ven en la barra, a la derecha y antes
+// del botón de menú, como en desktop pero sin los enlaces (elegido por el
+// usuario el 05/12/2026: la barra de tablet tenía mucho vacío). La tarjeta
+// de tablet repite la barra en su primera fila (parts/menu-movil.html), así
+// que vale la misma clase.
+@media not all and (--tablet) {
+
+	.grivalmar-cabecera .grivalmar-cabecera__acciones {
+		display: none;
+	}
+}
+
+@media (--tablet) {
+
+	.grivalmar-cabecera .grivalmar-cabecera__acciones {
+		margin-inline-start: auto;
+	}
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu {
+		order: 1;
+	}
+}
+
+// Enlaces del menú sin subrayado.
+.grivalmar-cabecera .wp-block-navigation-item__content {
+	text-decoration: none;
+}
+
+// Desde (--menu) el menú ocupa el centro de la barra. Al pasar el cursor,
+// detrás del enlace aparece con un fundido una píldora suave, con la misma
+// forma que la barra, Contacto y la insignia (elegido por el usuario el
+// 06/12/2026; antes era un subrayado y le pareció genérico). La píldora es
+// un ::before detrás del texto, así el texto no se mueve y el espacio entre
+// enlaces no cambia. Mide la mitad del espacio entre enlaces a cada lado y
+// spacing-20 arriba y abajo. También marca la página actual y el foco.
+// En laptops angostas los enlaces entran justo. Para que respiren, entre
+// 1280 y 1440 px van un poco más chicos y más juntos, y crecen de a poco
+// hasta las medidas del Figma, que tienen desde 1440 (theme.json →
+// settings.custom.cabecera.enlaces): el tamaño es el elegido en el bloque
+// Navegación menos hasta 1 px, y el espacio entre enlaces va de 20 a 24 px.
+@media (--menu) {
+
+	.grivalmar-cabecera .grivalmar-cabecera__menu {
+		flex: 1 1 auto;
+	}
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation__container {
+		gap: var(--wp--custom--cabecera--enlaces--separacion);
+	}
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation__container > .wp-block-navigation-item {
+		font-size: calc(1em - var(--wp--custom--cabecera--enlaces--reduccion));
+	}
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu {
+		order: 0;
+	}
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation-item__content {
+		position: relative;
+		isolation: isolate;
+
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			inset-block: calc(-1 * var(--wp--preset--spacing--20));
+			inset-inline: calc(-1 * var(--wp--custom--cabecera--enlaces--separacion) / 2);
+			border-radius: var(--wp--custom--radio--pildora);
+			background-color: var(--wp--custom--interaccion--tinte-contorno);
+			opacity: 0;
+			transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+		}
+
+		&:hover::before,
+		&:focus-visible::before,
+		&[aria-current="page"]::before {
+			opacity: 1;
+		}
+	}
+
+	// Con el script de la píldora que se arrastra (más abajo), la píldora
+	// propia de cada enlace solo dibuja el anillo de foco, sin fondo.
+	.grivalmar-cabecera .is-style-barra.tiene-pildora > .grivalmar-cabecera__menu .wp-block-navigation-item__content::before {
+		background-color: transparent;
+	}
+}
+
+// Píldora que se arrastra (src/cabecera/index.js, pedido el 06/12/2026): una
+// sola píldora en la barra que se desliza al enlace que está bajo el cursor,
+// así va "arrastrándose" de uno a otro. El idioma no la usa. Al salir de la
+// barra se desvanece (o vuelve a la página actual, si hay). El script solo
+// pone la posición y el tamaño del texto (--grivalmar-pildora-x, -y, -ancho,
+// -alto);
+// el aire alrededor sale de acá: la mitad del espacio entre enlaces a los
+// costados y spacing-20 arriba y abajo, como la píldora de cada enlace.
+// Va detrás del texto (z-index -1 dentro de la barra, que es fija y forma su
+// propio contexto). Sin el script, queda la píldora de cada enlace.
+.grivalmar-cabecera__pildora {
+	--grivalmar-pildora-aire-x: calc(var(--wp--custom--cabecera--enlaces--separacion) / 2);
+	--grivalmar-pildora-aire-y: var(--wp--preset--spacing--20);
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	left: 0;
+	width: calc(var(--grivalmar-pildora-ancho, 0rem) + 2 * var(--grivalmar-pildora-aire-x));
+	height: calc(var(--grivalmar-pildora-alto, 0rem) + 2 * var(--grivalmar-pildora-aire-y));
+	border-radius: var(--wp--custom--radio--pildora);
+	background-color: var(--wp--custom--interaccion--tinte-contorno);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(calc(var(--grivalmar-pildora-x, 0rem) - var(--grivalmar-pildora-aire-x)), calc(var(--grivalmar-pildora-y, 0rem) - var(--grivalmar-pildora-aire-y)));
+	transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+	&.is-visible {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.grivalmar-cabecera__pildora.is-deslizando {
+		transition-property: opacity, transform, width, height;
+		transition-duration: var(--wp--custom--interaccion--duracion), var(--wp--custom--interaccion--recorrido), var(--wp--custom--interaccion--recorrido), var(--wp--custom--interaccion--recorrido);
+		transition-timing-function: var(--wp--custom--interaccion--curva);
+	}
+}
+
+// -----------------------------------------------------------------------------
+// 4. Botones de abrir y cerrar el menú
+// -----------------------------------------------------------------------------
+
+// El ícono son dos líneas dibujadas con CSS (el SVG de WordPress se oculta)
+// para poder animarlas: al abrir, se juntan en el centro y queda una sola
+// línea (—, "comprimir"); al cerrar, se separan de nuevo (=). Son dos
+// botones distintos (el de la barra y el de la tarjeta), pero están en el
+// mismo lugar y se dibujan igual, así que se ve como un solo ícono que
+// cambia. Medidas: theme.json →
+// settings.custom.cabecera.icono. El nombre accesible ("Abrir el menú" /
+// "Cerrar") lo pone WordPress.
+.grivalmar-cabecera .wp-block-navigation__responsive-container-open,
+.grivalmar-menu-movil .wp-block-navigation-overlay-close {
+	position: relative;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--wp--custom--toque--minimo);
+	min-height: var(--wp--custom--toque--minimo);
+	border-radius: var(--wp--custom--radio--pildora);
+	color: inherit;
+	transition: background-color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+	// Simetría: el borde derecho de las líneas queda a la misma distancia del
+	// borde de la barra que el logo del izquierdo. El botón mide 44 px para
+	// tocarlo cómodo y las líneas son más cortas, así que se corre hacia el
+	// borde. La cuenta usa el padding de la barra (styles/blocks/grupo-barra.json:
+	// izquierda spacing-40, derecha spacing-20); si cambia ahí, cambia acá.
+	margin-inline-end: calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--20) - (var(--wp--custom--toque--minimo) - var(--wp--custom--cabecera--icono--ancho)) / 2);
+
+	// Tablet (idioma y Contacto a la izquierda del botón): el espacio entre
+	// Contacto y las líneas es igual al de "ES" a Contacto y al de las líneas
+	// al borde (pedido el 06/12/2026). Sin esto sobraba la mitad de lo que el
+	// botón mide de más que las líneas (14 px). El área de toque no cambia.
+	@media (--tablet) {
+		margin-inline-start: calc(-1 * (var(--wp--custom--toque--minimo) - var(--wp--custom--cabecera--icono--ancho)) / 2);
+	}
+
+	svg {
+		display: none;
+	}
+
+	// Línea de arriba (::before) y de abajo (::after).
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		width: var(--wp--custom--cabecera--icono--ancho);
+		height: var(--wp--custom--cabecera--icono--grosor);
+		margin-block-start: calc(var(--wp--custom--cabecera--icono--grosor) / -2);
+		margin-inline-start: calc(var(--wp--custom--cabecera--icono--ancho) / -2);
+		background-color: currentcolor;
+		transform: translateY(var(--grivalmar-linea));
+	}
+
+	// Cada línea se aleja del centro su propia distancia.
+	&::before {
+		--grivalmar-linea: calc(-1 * var(--wp--custom--cabecera--icono--separacion));
+	}
+
+	&::after {
+		--grivalmar-linea: var(--wp--custom--cabecera--icono--separacion);
+	}
+
+	&:hover {
+		background-color: var(--wp--custom--interaccion--tinte-contorno);
+	}
+}
+
+// Con el menú abierto, el botón de la tarjeta es una sola línea.
+.grivalmar-menu-movil .wp-block-navigation-overlay-close::before,
+.grivalmar-menu-movil .wp-block-navigation-overlay-close::after {
+	transform: none;
+}
+
+// -----------------------------------------------------------------------------
+// 5. Acciones: idioma y Contacto
+// -----------------------------------------------------------------------------
+
+.grivalmar-acciones {
+	gap: var(--wp--preset--spacing--40);
+}
+
+// Idioma: en la barra, una raya animada al pasar el cursor (más abajo,
+// antes de la sección 7). En la tarjeta del menú el interruptor En / Es
+// tiene su propio estilo (sección 6).
+.grivalmar-idiomas {
+	margin: 0;
+	white-space: nowrap;
+
+	a {
+		text-decoration: none;
+	}
+}
+
+
+// -----------------------------------------------------------------------------
+// 6. Menú móvil: tarjeta desplegable (parts/menu-movil.html)
+// -----------------------------------------------------------------------------
+
+// La barra se estira hacia abajo: la tarjeta ocupa el lugar exacto de la
+// barra (mismo ancho y mismas esquinas) y su primera fila repite la barra,
+// con el logo y el botón en el mismo lugar. Detrás, el sitio queda
+// oscurecido por un velo. Tocar el velo cierra el menú (index.js).
+
+// Velo: el panel de WordPress ocupa toda la pantalla.
+.grivalmar-cabecera .wp-block-navigation__responsive-container.is-menu-open {
+	background-color: var(--wp--custom--cabecera--velo);
+}
+
+.grivalmar-menu-movil.grivalmar-menu-movil {
+	box-sizing: border-box;
+	width: calc(100% - var(--wp--style--root--padding-left) - var(--wp--style--root--padding-right));
+	max-width: var(--wp--custom--cabecera--ancho-maximo);
+	margin-block:
+		calc(var(--wp-admin--admin-bar--height, 0rem) + var(--wp--custom--cabecera--separacion))
+		var(--wp--custom--cabecera--separacion);
+	margin-inline: auto;
+	gap: 0;
+	overflow: hidden;
+	border-radius: var(--wp--custom--cabecera--radio-tarjeta);
+}
+
+// Primera fila: igual que la barra (alto y padding de grupo-barra.json; si
+// cambian ahí, cambian acá), así el logo y el botón quedan exactamente donde
+// estaban.
+.grivalmar-menu-movil__barra {
+	box-sizing: border-box;
+	gap: var(--wp--preset--spacing--40);
+	min-height: var(--wp--custom--cabecera--alto);
+	padding-inline:
+		var(--wp--preset--spacing--40)
+		var(--wp--preset--spacing--20);
+}
+
+// Enlaces: filas a todo el ancho de la tarjeta, separadas por líneas finas,
+// sin íconos. Tamaño y peso: atributos del bloque Navegación en
+// parts/menu-movil.html (editables). Al tocar o pasar el cursor, la fila se
+// marca con un fondo suave.
+// WordPress copia la clase del bloque también a la lista interna (<ul>), así
+// que se excluye: si no, la línea de arriba sale doble (1 px + 1 px).
+.grivalmar-menu-movil .grivalmar-menu-movil__menu:not(.wp-block-navigation__container) {
+	align-self: stretch;
+	align-items: stretch;
+	padding-inline: 0;
+	border-block-start: var(--wp--custom--cabecera--divisor);
+
+	.wp-block-navigation__container {
+		flex: 1 1 auto;
+		align-self: stretch;
+		align-items: stretch;
+		gap: 0;
+	}
+
+	.wp-block-navigation-item {
+		border-block-end: var(--wp--custom--cabecera--divisor);
+	}
+
+	.wp-block-navigation-item__content {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		box-sizing: border-box;
+		min-height: var(--wp--custom--toque--minimo);
+		padding-block: var(--wp--preset--spacing--30);
+		padding-inline: var(--wp--preset--spacing--40);
+		transition: background-color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+		&:hover,
+		&:active {
+			background-color: var(--wp--custom--interaccion--tinte-contorno);
+		}
+	}
+}
+
+// Idioma arriba y Contacto a todo el ancho, fácil de tocar.
+.grivalmar-menu-movil__acciones {
+	padding: var(--wp--preset--spacing--40);
+}
+
+// Tablet: idioma y Contacto ya están en la primera fila de la tarjeta (igual
+// que en la barra), así que el pie no se repite y la lista termina en el
+// último enlace, sin línea debajo.
+// La lista no ocupa todo el ancho: es un panel que cuelga de la mitad derecha
+// de la barra (pedido el 06/12/2026 con un boceto), con las esquinas de abajo
+// redondeadas y, donde se une con la barra, una esquina invertida (curva
+// hacia adentro). Todas las curvas usan el mismo radio que la barra
+// (cabecera.radioTarjeta).
+// La tarjeta deja de tener fondo (lo vacío a la izquierda deja ver el velo):
+// el fondo lo llevan la fila de arriba y el panel. El color de la tarjeta
+// viene de la clase de WordPress, que lleva !important, por eso acá también.
+@media (--tablet) {
+
+	.grivalmar-menu-movil .grivalmar-menu-movil__acciones {
+		display: none;
+	}
+
+	.grivalmar-menu-movil .grivalmar-menu-movil__menu .wp-block-navigation-item:last-child {
+		border-block-end: 0;
+
+		// La última fila toca el borde de abajo del panel: al pasar el
+		// cursor, su fondo gris redondea las mismas esquinas que el panel,
+		// así no asoma una esquina recta.
+		.wp-block-navigation-item__content {
+			border-end-start-radius: var(--wp--custom--cabecera--radio-tarjeta);
+			border-end-end-radius: var(--wp--custom--cabecera--radio-tarjeta);
+		}
+	}
+
+	.grivalmar-menu-movil.grivalmar-menu-movil {
+		background-color: transparent !important;
+	}
+
+	// Fila de arriba: la barra, con la esquina de abajo a la derecha recta
+	// porque ahí sigue el panel.
+	.grivalmar-menu-movil .grivalmar-menu-movil__barra {
+		border-radius:
+			var(--wp--custom--cabecera--radio-tarjeta)
+			var(--wp--custom--cabecera--radio-tarjeta)
+			0
+			var(--wp--custom--cabecera--radio-tarjeta);
+		background-color: var(--wp--preset--color--base);
+	}
+
+	.grivalmar-menu-movil .grivalmar-menu-movil__menu:not(.wp-block-navigation__container) {
+		position: relative;
+		align-self: flex-end;
+		width: 50%;
+		box-sizing: border-box;
+
+		// Aire arriba igual al radio de las curvas (pedido el 06/12/2026: al
+		// pasar el cursor, la primera fila quedaba pegada a la barra y su
+		// fondo gris chocaba con la esquina invertida). Así el fondo de la
+		// primera fila empieza donde termina la esquina invertida. Abajo no
+		// lleva aire: el usuario prefirió la última fila pegada al borde,
+		// como antes; su fondo sigue las esquinas redondeadas (más abajo).
+		padding-block-start: var(--wp--custom--cabecera--radio-tarjeta);
+		border-block-start: 0;
+		border-radius:
+			0
+			0
+			var(--wp--custom--cabecera--radio-tarjeta)
+			var(--wp--custom--cabecera--radio-tarjeta);
+		background-color: var(--wp--preset--color--base);
+
+		// Sin costura con la fila de arriba: cuando la pantalla está escalada
+		// (iPad, simulador), dos fondos blancos pegados dejan ver una línea
+		// fina del velo entre ellos. Una sombra blanca sin desenfoque estira
+		// el panel hacia arriba (cabecera.solape) por debajo de la fila, así
+		// se superponen en vez de tocarse.
+		box-shadow: 0 calc(-1 * var(--wp--custom--cabecera--solape)) 0 0 var(--wp--preset--color--base);
+
+		// Esquina invertida: un cuadrado a la izquierda del panel, pegado a
+		// la barra, pintado salvo un círculo en su esquina de abajo a la
+		// izquierda. Se mete cabecera.solape en la fila y en el panel, por la
+		// misma costura; el círculo queda en el mismo lugar.
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block-start: calc(-1 * var(--wp--custom--cabecera--solape));
+			inset-inline-end: calc(100% - var(--wp--custom--cabecera--solape));
+			width: calc(var(--wp--custom--cabecera--radio-tarjeta) + var(--wp--custom--cabecera--solape));
+			height: calc(var(--wp--custom--cabecera--radio-tarjeta) + var(--wp--custom--cabecera--solape));
+			background: radial-gradient(circle var(--wp--custom--cabecera--radio-tarjeta) at 0 100%, transparent calc(100% - 0.5px), var(--wp--preset--color--base) 100%);
+		}
+	}
+}
+
+.grivalmar-menu-movil__acciones .grivalmar-acciones {
+	flex-direction: column;
+	align-items: stretch;
+
+	.wp-block-buttons,
+	.wp-block-button,
+	.wp-block-button__link {
+		width: 100%;
+	}
+}
+
+// Idioma en la tarjeta: interruptor en forma de píldora. El idioma actual
+// (el enlace con aria-current) va relleno con el color primario. En la barra
+// de desktop sigue como texto "EN | ES", como en el diseño.
+// El separador "|" es texto del párrafo: se oculta con font-size 0 (con
+// !important porque la clase de tamaño de WordPress también lo lleva) y los
+// enlaces recuperan su tamaño.
+.grivalmar-menu-movil__acciones .grivalmar-idiomas {
+	display: inline-flex;
+	align-self: flex-start;
+	gap: var(--wp--preset--spacing--10);
+	padding: var(--wp--preset--spacing--10);
+	border: var(--wp--custom--cabecera--divisor);
+	border-radius: var(--wp--custom--radio--pildora);
+	font-size: 0 !important;
+
+	// Chico y con solo la primera letra en mayúscula: "En", "Es" (pedido el
+	// 05/12/2026: en mayúsculas y tamaño pequeño se veía muy grande). El
+	// texto sigue siendo "EN" / "ES": el cambio es solo de estilo, en la
+	// tarjeta; la barra de desktop queda en mayúsculas como en el Figma.
+	// inline-block (no flex) para que funcione ::first-letter. Cada opción
+	// mide 32 px de alto (más que los 24 px mínimos de WCAG para tocar).
+	a {
+		display: inline-block;
+		box-sizing: border-box;
+		min-width: calc(var(--wp--custom--toque--minimo) - 3 * var(--wp--preset--spacing--10));
+		padding-inline: var(--wp--preset--spacing--30);
+		border-radius: var(--wp--custom--radio--pildora);
+		font-size: var(--wp--preset--font-size--x-small);
+		line-height: calc(var(--wp--custom--toque--minimo) - 3 * var(--wp--preset--spacing--10));
+		text-align: center;
+		text-transform: lowercase;
+		transition:
+			background-color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva),
+			color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+		&::first-letter {
+			text-transform: uppercase;
+		}
+
+		&:hover {
+			background-color: var(--wp--custom--interaccion--tinte-contorno);
+			text-decoration: none;
+		}
+	}
+
+	a[aria-current] {
+		background-color: var(--wp--preset--color--primario);
+		color: var(--wp--preset--color--base);
+	}
+}
+
+// Al cerrar, WordPress oculta el panel en el acto. index.js le pone a la
+// cabecera la clase .is-menu-cerrando mientras dura la animación de salida:
+// acá el panel cerrado vuelve a verse como abierto (fijo, a pantalla
+// completa, solo con la tarjeta) hasta que la tarjeta termina de plegarse.
+.grivalmar-cabecera.is-menu-cerrando .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	width: auto;
+	overflow: hidden;
+	background-color: var(--wp--custom--cabecera--velo);
+
+	.wp-block-navigation__responsive-container-content > :not(.wp-block-navigation__overlay-container) {
+		display: none;
+	}
+
+	.wp-block-navigation__overlay-container {
+		display: block;
+	}
+}
+
+// Animaciones (con "reducir movimiento" no hay ninguna: index.js tampoco
+// pone .is-menu-cerrando).
+// - Al abrir: el velo aparece, la tarjeta se despliega desde la barra hacia
+//   abajo y el ícono se comprime (= → —).
+// - Al cerrar: lo mismo al revés. La tarjeta termina del tamaño de la barra,
+//   justo encima de ella, así que el cambio no se nota.
+// Duración: theme.json → settings.custom.cabecera.despliegue.
+@keyframes grivalmar-velo-entrada {
+
+	from {
+		background-color: transparent;
+	}
+}
+
+@keyframes grivalmar-velo-salida {
+
+	to {
+		background-color: transparent;
+	}
+}
+
+@keyframes grivalmar-desplegar {
+
+	from {
+		clip-path: inset(0 0 calc(100% - var(--wp--custom--cabecera--alto)) 0 round var(--wp--custom--cabecera--radio-tarjeta));
+	}
+
+	to {
+		clip-path: inset(0 round var(--wp--custom--cabecera--radio-tarjeta));
+	}
+}
+
+@keyframes grivalmar-plegar {
+
+	from {
+		clip-path: inset(0 round var(--wp--custom--cabecera--radio-tarjeta));
+	}
+
+	to {
+		clip-path: inset(0 0 calc(100% - var(--wp--custom--cabecera--alto)) 0 round var(--wp--custom--cabecera--radio-tarjeta));
+	}
+}
+
+// Líneas del ícono: cada una se mueve su propia distancia (--grivalmar-linea).
+@keyframes grivalmar-linea-juntar {
+
+	from {
+		transform: translateY(var(--grivalmar-linea));
+	}
+}
+
+@keyframes grivalmar-linea-separar {
+
+	to {
+		transform: translateY(var(--grivalmar-linea));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	// Abrir.
+	.grivalmar-cabecera .wp-block-navigation__responsive-container.is-menu-open {
+		animation: grivalmar-velo-entrada var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+
+	.grivalmar-cabecera .is-menu-open .grivalmar-menu-movil {
+		animation: grivalmar-desplegar var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+
+	.grivalmar-cabecera .is-menu-open .wp-block-navigation-overlay-close::before,
+	.grivalmar-cabecera .is-menu-open .wp-block-navigation-overlay-close::after {
+		animation: grivalmar-linea-juntar var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+
+	// Cerrar.
+	.grivalmar-cabecera.is-menu-cerrando .wp-block-navigation__responsive-container:not(.is-menu-open) {
+		animation: grivalmar-velo-salida var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+
+	.grivalmar-cabecera.is-menu-cerrando .wp-block-navigation__responsive-container:not(.is-menu-open) .grivalmar-menu-movil {
+		animation: grivalmar-plegar var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+
+	.grivalmar-cabecera.is-menu-cerrando .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-overlay-close::before,
+	.grivalmar-cabecera.is-menu-cerrando .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-overlay-close::after {
+		animation: grivalmar-linea-separar var(--wp--custom--cabecera--despliegue) var(--wp--custom--interaccion--curva) both;
+	}
+}
+
+// -----------------------------------------------------------------------------
+// 7. Foco visible con el teclado
+// -----------------------------------------------------------------------------
+
+// Idioma en la barra: raya animada (06/12/2026, pedido del usuario: "nada
+// más", sin píldora). Al pasar el cursor, una raya fina del color del texto
+// entra por la izquierda bajo la letra; al quitarlo sigue de largo y sale
+// por la derecha, como el barrido de los botones (theme.css). Es un
+// degradado de un color en el fondo del enlace: en reposo anclado a la
+// derecha y en hover a la izquierda; solo se anima el ancho. Grosor:
+// interaccion.raya. Con "reducir movimiento" aparece sin animarse.
+// El idioma actual (aria-current, lo pone el bloque Selector de idioma)
+// lleva la raya fija (07/12/2026, elegido por el usuario: "no está marcando
+// el idioma actual").
+.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__acciones .grivalmar-idiomas a {
+	background-image: linear-gradient(currentcolor, currentcolor);
+	background-repeat: no-repeat;
+	background-position: 100% 100%;
+	background-size: 0% var(--wp--custom--interaccion--raya);
+
+	&:hover,
+	&[aria-current] {
+		background-position: 0 100%;
+		background-size: 100% var(--wp--custom--interaccion--raya);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__acciones .grivalmar-idiomas a {
+		transition: background-size var(--wp--custom--interaccion--recorrido) var(--wp--custom--interaccion--curva);
+	}
+}
+
+// El foco (outline) y el cursor encima (fondo) cambian propiedades distintas:
+// el orden entre ellos no importa.
+// stylelint-disable no-descending-specificity
+.grivalmar-cabecera,
+.grivalmar-menu-movil {
+
+	a:focus-visible,
+	button:focus-visible {
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: var(--wp--custom--foco--separacion);
+	}
+}
+
+// En la tarjeta, la tarjeta recorta lo que sale de ella: el foco de los
+// enlaces va por dentro de la fila.
+.grivalmar-menu-movil .grivalmar-menu-movil__menu .wp-block-navigation-item__content:focus-visible {
+	outline-offset: calc(-1 * var(--wp--custom--foco--ancho) - var(--wp--custom--foco--separacion));
+}
+
+// En la barra (desde --menu), el foco sigue la forma de la píldora del
+// cursor encima: el anillo se dibuja alrededor de la píldora y no del texto
+// (si no, queda un rectángulo dentro de una forma redondeada). El del enlace
+// queda transparente, no se quita: en el modo de alto contraste de Windows
+// los colores se reemplazan y ese anillo vuelve a verse.
+@media (--menu) {
+
+	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation-item__content:focus-visible {
+		outline-color: transparent;
+
+		&::before {
+			outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+			outline-offset: var(--wp--custom--foco--separacion);
+		}
+	}
+}
+// stylelint-enable no-descending-specificity

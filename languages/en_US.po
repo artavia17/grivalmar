@@ -1,0 +1,1326 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Grivalmar 0.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/grivalmar\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T23:57:29+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language: en_US\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: grivalmar\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/blocks.php:40
+#: inc/blocks.php:59
+#: inc/iconos.php:50
+msgid "Grivalmar"
+msgstr "Grivalmar"
+
+#. Description of the theme
+#: style.css
+msgid "Tema de bloques (Full Site Editing) del sitio corporativo de Grivalmar. Solo WordPress core, sin plugins de terceros."
+msgstr "Block theme (Full Site Editing) for the Grivalmar corporate site. WordPress core only, no third-party plugins."
+
+#: inc/blocks.php:60
+msgid "Secciones del sitio de Grivalmar."
+msgstr "Sections of the Grivalmar site."
+
+#: inc/idiomas/admin.php:27
+#: inc/idiomas/admin.php:28
+#: inc/idiomas/nucleo.php:73
+#: inc/idiomas/nucleo.php:75
+msgid "Idiomas"
+msgstr "Languages"
+
+#: inc/idiomas/admin.php:84
+#: inc/idiomas/admin.php:116
+#: inc/idiomas/admin.php:234
+msgid "Idioma de WordPress"
+msgstr "WordPress language"
+
+#: inc/idiomas/admin.php:86
+#: inc/idiomas/admin.php:119
+msgid "Traduce los textos de WordPress (fechas, botones, avisos) y define el idioma del documento. Si no está instalado, se descarga al guardar."
+msgstr "Translates WordPress texts (dates, buttons, notices) and sets the document language. If it isn't installed, it's downloaded on save."
+
+#: inc/idiomas/admin.php:89
+#: inc/idiomas/admin.php:123
+msgid "Orden en el selector"
+msgstr "Order in the switcher"
+
+#: inc/idiomas/admin.php:91
+#: inc/idiomas/admin.php:126
+msgid "Los números más bajos van primero."
+msgstr "Lower numbers go first."
+
+#: inc/idiomas/admin.php:94
+#: inc/idiomas/admin.php:130
+msgid "Descripción corta del sitio"
+msgstr "Site tagline"
+
+#: inc/idiomas/admin.php:96
+#: inc/idiomas/admin.php:133
+msgid "El lema del sitio en este idioma. Vacío: se usa el de Ajustes → Generales."
+msgstr "The site tagline in this language. Empty: the one in Settings → General is used."
+
+#: inc/idiomas/admin.php:99
+#: inc/idiomas/admin.php:139
+msgid "Idioma principal del sitio"
+msgstr "Main site language"
+
+#: inc/idiomas/admin.php:100
+#: inc/idiomas/admin.php:140
+msgid "Sus páginas no llevan el código en la dirección. Las demás sí: /en/…"
+msgstr "Its pages have no code in the address. The others do: /en/…"
+
+#: inc/idiomas/admin.php:137
+msgid "Idioma principal"
+msgstr "Main language"
+
+#: inc/idiomas/admin.php:229
+msgid "Código"
+msgstr "Code"
+
+#: inc/idiomas/admin.php:235
+msgid "Orden"
+msgstr "Order"
+
+#: inc/idiomas/admin.php:236
+msgid "Principal"
+msgstr "Main"
+
+#: inc/idiomas/admin.php:260
+msgid "Sí"
+msgstr "Yes"
+
+#: inc/idiomas/nucleo.php:74
+#: build/editor/index.js:2
+msgid "Idioma"
+msgstr "Language"
+
+#: inc/idiomas/nucleo.php:76
+msgid "Todos los idiomas"
+msgstr "All languages"
+
+#: inc/idiomas/nucleo.php:77
+msgid "Editar idioma"
+msgstr "Edit language"
+
+#: inc/idiomas/nucleo.php:78
+msgid "Ver idioma"
+msgstr "View language"
+
+#: inc/idiomas/nucleo.php:79
+msgid "Actualizar idioma"
+msgstr "Update language"
+
+#: inc/idiomas/nucleo.php:80
+msgid "Añadir idioma"
+msgstr "Add language"
+
+#: inc/idiomas/nucleo.php:81
+msgid "Nombre del idioma"
+msgstr "Language name"
+
+#: inc/idiomas/nucleo.php:82
+msgid "Buscar idiomas"
+msgstr "Search languages"
+
+#: inc/idiomas/nucleo.php:83
+msgid "Todavía no hay idiomas."
+msgstr "No languages yet."
+
+#: inc/idiomas/nucleo.php:84
+msgid "← Volver a los idiomas"
+msgstr "← Back to languages"
+
+#: inc/idiomas/nucleo.php:85
+msgid "Código del idioma, en minúsculas (es, en, pt). Va en la dirección de las páginas (/en/…) y le indica el idioma a Google (hreflang)."
+msgstr "Language code, lowercase (es, en, pt). It goes in the page address (/en/…) and tells Google the language (hreflang)."
+
+#: inc/idiomas/nucleo.php:87
+msgid "Idiomas del sitio."
+msgstr "Site languages."
+
+#: inc/idiomas/traducciones.php:306
+msgid "Traducciones del contenido por código de idioma."
+msgstr "Content translations by language code."
+
+#: inc/idiomas/traducciones.php:395
+msgid "El contenido ya está en ese idioma."
+msgstr "The content is already in that language."
+
+#: inc/idiomas/traducciones.php:400
+msgid "Ya hay una traducción en ese idioma."
+msgstr "There is already a translation in that language."
+
+#. translators: 1: título original, 2: nombre del idioma.
+#: inc/idiomas/traducciones.php:420
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+#: inc/images.php:293
+msgid "Ancho (1440 px)"
+msgstr "Wide (1440 px)"
+
+#: inc/images.php:294
+msgid "Hero (1920 px)"
+msgstr "Hero (1920 px)"
+
+#: inc/security.php:66
+msgid "XML-RPC está desactivado en este sitio."
+msgstr "XML-RPC is disabled on this site."
+
+#: inc/svg.php:78
+msgid "El archivo SVG está vacío o no se puede leer."
+msgstr "The SVG file is empty or can't be read."
+
+#: inc/svg.php:83
+msgid "tiene scripts"
+msgstr "it contains scripts"
+
+#: inc/svg.php:84
+msgid "tiene eventos (onload, onclick…)"
+msgstr "it contains events (onload, onclick…)"
+
+#: inc/svg.php:85
+msgid "tiene enlaces javascript:"
+msgstr "it contains javascript: links"
+
+#: inc/svg.php:86
+msgid "tiene HTML incrustado (foreignObject)"
+msgstr "it contains embedded HTML (foreignObject)"
+
+#: inc/svg.php:87
+msgid "tiene entidades XML"
+msgstr "it contains XML entities"
+
+#: inc/svg.php:88
+msgid "tiene contenido incrustado"
+msgstr "it contains embedded content"
+
+#: inc/svg.php:89
+msgid "hace referencia a archivos externos"
+msgstr "it references external files"
+
+#: inc/svg.php:105
+msgid "no es un SVG válido"
+msgstr "it isn't a valid SVG"
+
+#: inc/svg.php:123
+msgid "Solo un administrador puede subir archivos SVG."
+msgstr "Only an administrator can upload SVG files."
+
+#. translators: %s: motivo del rechazo, por ejemplo "tiene scripts".
+#: inc/svg.php:131
+#, php-format
+msgid "Este SVG no se puede subir porque %s. Exportalo de nuevo desde el programa de diseño, solo con formas y colores."
+msgstr "This SVG can't be uploaded because %s. Export it again from the design app, with shapes and colors only."
+
+#: patterns/404.php
+msgctxt "Pattern title"
+msgid "Página no encontrada"
+msgstr "Page not found"
+
+#: patterns/404.php
+msgctxt "Pattern description"
+msgid "Contenido de la plantilla 404. Se edita desde Editor del sitio → Plantillas → Página 404."
+msgstr "Content of the 404 template. Edit it in Site Editor → Templates → Page: 404."
+
+#: patterns/404.php:15
+msgid "Página no encontrada"
+msgstr "Page not found"
+
+#: patterns/404.php:19
+msgid "La página que busca no existe o cambió de dirección."
+msgstr "The page you're looking for doesn't exist or has moved."
+
+#: patterns/404.php:25
+msgid "Volver al inicio"
+msgstr "Back to home"
+
+#: patterns/cabecera-acciones.php
+msgctxt "Pattern title"
+msgid "Acciones de la cabecera"
+msgstr "Header actions"
+
+#: patterns/cabecera-acciones.php
+msgctxt "Pattern description"
+msgid "Selector de idioma y botón Contacto. Es una sola parte de plantilla que se muestra en la barra (desktop) y en el menú móvil: se edita una vez en Editor del sitio → Patrones → Partes de plantilla → Acciones de la cabecera."
+msgstr "Language switcher and Contact button. A single template part shown in the bar (desktop) and in the mobile menu: edit it once in Site Editor → Patterns → Template parts → Header actions."
+
+#: patterns/cabecera-acciones.php:28
+msgid "Contacto"
+msgstr "Contact"
+
+#: patterns/hero-principal.php
+msgctxt "Pattern title"
+msgid "Hero principal"
+msgstr "Main hero"
+
+#: patterns/hero-principal.php
+msgctxt "Pattern description"
+msgid "Portada del Home: logo, insignia, título con acento, textos y dos botones sobre una foto de fondo."
+msgstr "Home hero: logo, badge, accented heading, text and two buttons over a background photo."
+
+#: patterns/hero-principal.php:21
+#: patterns/producto-estrella.php:73
+msgid "Distribuidor oficial de Grillo MÁS"
+msgstr "Official distributor of Grillo MÁS"
+
+#: patterns/hero-principal.php:25
+msgid "Hero principal"
+msgstr "Main hero"
+
+#: patterns/hero-principal.php:26
+#: build/blocks/hero/index.js:5
+msgid "Marca"
+msgstr "Brand"
+
+#: patterns/hero-principal.php:32
+#: build/blocks/hero/index.js:5
+msgid "Título"
+msgstr "Heading"
+
+#: patterns/hero-principal.php:34
+msgid "Químicos, materias primas, calidad y servicio <span class=\"grivalmar-acento\">para que tu operación siga adelante.</span>"
+msgstr "Chemicals, raw materials, quality and service <span class=\"grivalmar-acento\">to keep your operation moving forward.</span>"
+
+#: patterns/hero-principal.php:38
+#: patterns/quienes-somos.php:27
+#: build/blocks/hero/index.js:5
+msgid "Texto"
+msgstr "Text"
+
+#: patterns/hero-principal.php:40
+msgid "Abastecimiento químico para la industria"
+msgstr "Chemical supply for industry"
+
+#: patterns/hero-principal.php:44
+msgid "Cuéntanos qué necesitas y para cuándo. Te ayudamos a encontrar los insumos adecuados, coordinamos tu suministro y damos seguimiento."
+msgstr "Tell us what you need and when you need it. We help you find the right inputs, coordinate your supply and follow up."
+
+#: patterns/hero-principal.php:48
+msgid "Atendemos a empresas de acuicultura, alimentos, tratamiento de agua y nutrición animal en Latinoamérica. Si tu necesidad es otra, también queremos conocerla."
+msgstr "We serve aquaculture, food, water treatment and animal nutrition companies across Latin America. If your need is different, we'd like to hear about it too."
+
+#: patterns/hero-principal.php:52
+#: build/blocks/hero/index.js:5
+msgid "Acciones"
+msgstr "Actions"
+
+#: patterns/hero-principal.php:55
+#: patterns/producto-estrella.php:86
+msgid "Hablemos hoy mismo"
+msgstr "Let's talk today"
+
+#: patterns/hero-principal.php:59
+#: patterns/producto-estrella.php:90
+msgid "Ser aliado comercial"
+msgstr "Become a business partner"
+
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Sin ícono"
+msgstr "No icon"
+
+#: inc/iconos.php:33
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Escudo con check"
+msgstr "Shield with check"
+
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Mensaje (chat o WhatsApp)"
+msgstr "Message (chat or WhatsApp)"
+
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Ícono"
+msgstr "Icon"
+
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Ícono antes del texto"
+msgstr "Icon before the text"
+
+#: build/blocks/badge/index.js:1
+msgid "Texto de la insignia"
+msgstr "Badge text"
+
+#: build/blocks/hero/index.js:1
+#: build/blocks/imagen-responsive/index.js:1
+msgid "Desktop"
+msgstr "Desktop"
+
+#. translators: %d: ancho mínimo en píxeles.
+#: build/blocks/hero/index.js:2
+#: build/blocks/imagen-responsive/index.js:2
+#, js-format
+msgid "%d px o más"
+msgstr "%d px or more"
+
+#: build/blocks/hero/index.js:2
+#: build/blocks/imagen-responsive/index.js:2
+msgid "Tablet"
+msgstr "Tablet"
+
+#. translators: 1: ancho mínimo, 2: ancho máximo, en píxeles.
+#: build/blocks/hero/index.js:3
+#: build/blocks/imagen-responsive/index.js:3
+#, js-format
+msgid "%1$d a %2$d px"
+msgstr "%1$d to %2$d px"
+
+#: build/blocks/hero/index.js:3
+#: build/blocks/imagen-responsive/index.js:3
+msgid "Mobile"
+msgstr "Mobile"
+
+#. translators: %d: ancho máximo en píxeles.
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+#, js-format
+msgid "Menos de %d px"
+msgstr "Less than %d px"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Sin permiso para subir imágenes."
+msgstr "You aren't allowed to upload images."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Reemplazar imagen"
+msgstr "Replace image"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Reemplazar"
+msgstr "Replace"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Quitar"
+msgstr "Remove"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Elegir imagen"
+msgstr "Choose image"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Imagen"
+msgstr "Image"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Obligatoria."
+msgstr "Required."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Opcional: si queda vacía se usa la de desktop."
+msgstr "Optional: if empty, the desktop one is used."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Falta la imagen de desktop: es obligatoria y se usa como respaldo en tablet y mobile."
+msgstr "The desktop image is missing: it's required and is the fallback on tablet and mobile."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Imagen de fondo decorativa: no lleva texto alternativo. Lo importante va en el texto del bloque."
+msgstr "Decorative background image: it has no alt text. What matters goes in the block text."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Texto alternativo"
+msgstr "Alt text"
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Describe la imagen para lectores de pantalla y buscadores. Vale para las tres versiones."
+msgstr "Describes the image for screen readers and search engines. It applies to all three versions."
+
+#: build/blocks/hero/index.js:4
+#: build/blocks/imagen-responsive/index.js:4
+msgid "Esta imagen no tiene texto alternativo."
+msgstr "This image has no alt text."
+
+#. translators: %s: Desktop, Tablet o Mobile.
+#: build/blocks/hero/index.js:5
+#: build/blocks/imagen-responsive/index.js:5
+#, js-format
+msgid "Vista: %s"
+msgstr "View: %s"
+
+#: build/blocks/hero/index.js:5
+#: build/blocks/imagen-responsive/index.js:5
+msgid "usa la de desktop"
+msgstr "uses the desktop one"
+
+#: build/blocks/hero/index.js:5
+#: build/blocks/imagen-responsive/index.js:5
+msgid "Sin texto alternativo"
+msgstr "No alt text"
+
+#: build/blocks/hero/index.js:5
+msgid "Título principal de la página (único H1)"
+msgstr "Main page heading (the only H1)"
+
+#: build/blocks/hero/index.js:5
+msgid "Antetítulo"
+msgstr "Eyebrow"
+
+#: build/blocks/hero/index.js:5
+msgid "Párrafo principal"
+msgstr "Main paragraph"
+
+#: build/blocks/hero/index.js:5
+msgid "Párrafo secundario"
+msgstr "Secondary paragraph"
+
+#: build/blocks/hero/index.js:5
+msgid "Imagen de fondo"
+msgstr "Background image"
+
+#: build/blocks/hero/index.js:5
+msgid "Capa sobre la imagen"
+msgstr "Overlay"
+
+#: build/blocks/hero/index.js:5
+msgid "Color de la capa"
+msgstr "Overlay color"
+
+#: build/blocks/hero/index.js:5
+msgid "Opacidad de la capa (%)"
+msgstr "Overlay opacity (%)"
+
+#: build/blocks/hero/index.js:5
+msgid "Oscurece la foto para que el texto se lea bien."
+msgstr "Darkens the photo so the text is easy to read."
+
+#: build/blocks/hero/index.js:5
+msgid "Animación"
+msgstr "Animation"
+
+#: build/blocks/hero/index.js:5
+msgid "Animación de entrada"
+msgstr "Entrance animation"
+
+#: build/blocks/hero/index.js:5
+msgid "Al cargar la página, el contenido aparece con un fundido corto. En el editor no se reproduce."
+msgstr "When the page loads, the content fades in briefly. It doesn't play in the editor."
+
+#: build/blocks/imagen-responsive/index.js:5
+msgid "Imagen prioritaria"
+msgstr "Priority image"
+
+#: build/blocks/imagen-responsive/index.js:5
+msgid "Activar solo si es la imagen principal visible al cargar la página: se carga de inmediato y con prioridad alta."
+msgstr "Turn on only for the main image visible when the page loads: it loads right away with high priority."
+
+#: build/blocks/imagen-responsive/index.js:5
+msgid "Imagen responsive"
+msgstr "Responsive image"
+
+#: build/blocks/imagen-responsive/index.js:5
+msgid "Elegir la imagen de desktop. Las versiones de tablet y mobile se agregan en la barra lateral."
+msgstr "Choose the desktop image. Add the tablet and mobile versions in the sidebar."
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Selector de idioma"
+msgstr "Language switcher"
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Se muestra cuando el sitio tiene al menos dos idiomas con su portada publicada (Ajustes → Idiomas)."
+msgstr "Shown when the site has at least two languages with a published home page (Settings → Languages)."
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Ajustes"
+msgstr "Settings"
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Mostrar"
+msgstr "Show"
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Código (EN)"
+msgstr "Code (EN)"
+
+#: build/blocks/selector-idioma/index.js:1
+msgid "Nombre (English)"
+msgstr "Name (English)"
+
+#. translators: 1: caracteres escritos, 2: máximo recomendado.
+#: build/editor/index.js:2
+#, js-format
+msgid "%1$d de %2$d caracteres recomendados."
+msgstr "%1$d of %2$d recommended characters."
+
+#: build/editor/index.js:2
+msgid "SEO"
+msgstr "SEO"
+
+#: build/editor/index.js:2
+msgid "Título SEO"
+msgstr "SEO title"
+
+#: build/editor/index.js:2
+msgid "Vacío: se usa el título de la página y el nombre del sitio."
+msgstr "Empty: the page title and the site name are used."
+
+#: build/editor/index.js:2
+msgid "Meta descripción"
+msgstr "Meta description"
+
+#: build/editor/index.js:2
+msgid "Vacía: se usa el extracto."
+msgstr "Empty: the excerpt is used."
+
+#: build/editor/index.js:2
+msgid "Publicada"
+msgstr "Published"
+
+#: build/editor/index.js:2
+msgid "Borrador"
+msgstr "Draft"
+
+#: build/editor/index.js:2
+msgid "Pendiente"
+msgstr "Pending"
+
+#: build/editor/index.js:2
+msgid "Privada"
+msgstr "Private"
+
+#: build/editor/index.js:2
+msgid "Programada"
+msgstr "Scheduled"
+
+#: build/editor/index.js:2
+msgid "Idioma de este contenido"
+msgstr "Language of this content"
+
+#. translators: %s: nombre del idioma.
+#: build/editor/index.js:3
+#, js-format
+msgid "%s (ya traducido)"
+msgstr "%s (already translated)"
+
+#: build/editor/index.js:3
+msgid "Traducciones"
+msgstr "Translations"
+
+#. translators: %s: estado (Publicada, Borrador…).
+#: build/editor/index.js:4
+#, js-format
+msgid "Editar (%s)"
+msgstr "Edit (%s)"
+
+#: build/editor/index.js:4
+msgid "Crear traducción"
+msgstr "Create translation"
+
+#: build/editor/index.js:4
+msgid "Para crear una traducción primero hay que guardar: se copia lo que está guardado."
+msgstr "Save first to create a translation: the saved version is copied."
+
+#: build/editor/index.js:4
+msgid "Guardar ahora"
+msgstr "Save now"
+
+#: build/editor/index.js:4
+msgid "Administrar idiomas"
+msgstr "Manage languages"
+
+#: build/editor/index.js:4
+msgid "Acento"
+msgstr "Accent"
+
+#: build/blocks/badge/block.json
+msgctxt "block title"
+msgid "Insignia"
+msgstr "Badge"
+
+#: build/blocks/badge/block.json
+msgctxt "block description"
+msgid "Etiqueta en forma de píldora, con ícono opcional. Por ejemplo, «Distribuidor oficial de Grillo MÁS»."
+msgstr "Pill-shaped label with an optional icon. For example, “Official distributor of Grillo MÁS”."
+
+#: build/blocks/badge/block.json
+msgctxt "block keyword"
+msgid "badge"
+msgstr "badge"
+
+#: build/blocks/badge/block.json
+msgctxt "block keyword"
+msgid "etiqueta"
+msgstr "label"
+
+#: build/blocks/badge/block.json
+msgctxt "block keyword"
+msgid "píldora"
+msgstr "pill"
+
+#: build/blocks/badge/block.json
+msgctxt "block keyword"
+msgid "distintivo"
+msgstr "badge"
+
+#: build/blocks/hero/block.json
+msgctxt "block title"
+msgid "Hero"
+msgstr "Hero"
+
+#: build/blocks/hero/block.json
+msgctxt "block description"
+msgid "Portada a ancho completo: foto de fondo por dispositivo, capa de color y contenido en dos columnas (marca, título, texto y botones)."
+msgstr "Full-width hero: background photo per device, color overlay and two-column content (brand, heading, text and buttons)."
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "portada"
+msgstr "cover"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "banner"
+msgstr "banner"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr "hero"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "encabezado"
+msgstr "header"
+
+#: build/blocks/hero/block.json
+msgctxt "block keyword"
+msgid "fondo"
+msgstr "background"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block title"
+msgid "Imagen responsive"
+msgstr "Responsive image"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block description"
+msgid "Imagen suelta con versiones distintas para desktop, tablet y mobile."
+msgstr "Standalone image with different versions for desktop, tablet and mobile."
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block keyword"
+msgid "imagen"
+msgstr "image"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block keyword"
+msgid "foto"
+msgstr "photo"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block keyword"
+msgid "picture"
+msgstr "picture"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block keyword"
+msgid "mobile"
+msgstr "mobile"
+
+#: build/blocks/imagen-responsive/block.json
+msgctxt "block keyword"
+msgid "tablet"
+msgstr "tablet"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block title"
+msgid "Selector de idioma"
+msgstr "Language switcher"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block description"
+msgid "Enlaces a la página actual en cada idioma del sitio (Ajustes → Idiomas). Si una página no está traducida, lleva a la portada de ese idioma."
+msgstr "Links to the current page in each site language (Settings → Languages). If a page isn't translated, it goes to that language's home page."
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block keyword"
+msgid "idioma"
+msgstr "language"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block keyword"
+msgid "language"
+msgstr "language"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block keyword"
+msgid "traducción"
+msgstr "translation"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block keyword"
+msgid "inglés"
+msgstr "english"
+
+#: build/blocks/selector-idioma/block.json
+msgctxt "block keyword"
+msgid "español"
+msgstr "spanish"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base (blanco)"
+msgstr "Base (white)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contraste (fondo oscuro)"
+msgstr "Contrast (dark background)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primario (azul marino)"
+msgstr "Primary (navy blue)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Acento sobre claro (azul)"
+msgstr "Accent on light (blue)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Acento sobre oscuro (amarillo)"
+msgstr "Accent on dark (yellow)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Acción (botones)"
+msgstr "Action (buttons)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Superficie (gris claro)"
+msgstr "Surface (light gray)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Texto"
+msgstr "Text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Texto suave"
+msgstr "Muted text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Texto suave sobre oscuro"
+msgstr "Muted text on dark"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Borde"
+msgstr "Border"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Elevada"
+msgstr "Raised"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XS"
+msgstr "2XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr "XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr "S"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr "M"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L (margen lateral)"
+msgstr "L (side margin)"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr "XL"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XL"
+msgstr "2XL"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3XL"
+msgstr "3XL"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Inter"
+msgstr "Inter"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra pequeño"
+msgstr "Extra small"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Pequeño"
+msgstr "Small"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Mediano"
+msgstr "Medium"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Grande"
+msgstr "Large"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra grande"
+msgstr "Extra large"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Enorme"
+msgstr "Huge"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Header"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Footer"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Menú móvil"
+msgstr "Mobile menu"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Acciones de la cabecera (idioma y Contacto)"
+msgstr "Header actions (language and Contact)"
+
+#: styles/blocks/boton-contraste.json
+msgctxt "Style variation name"
+msgid "Oscuro"
+msgstr "Dark"
+
+#: styles/blocks/boton-primario.json
+msgctxt "Style variation name"
+msgid "Primario"
+msgstr "Primary"
+
+#: styles/blocks/boton-secundario.json
+msgctxt "Style variation name"
+msgid "Secundario"
+msgstr "Secondary"
+
+#: styles/blocks/grupo-barra.json
+msgctxt "Style variation name"
+msgid "Barra"
+msgstr "Bar"
+
+#: styles/blocks/logo-blanco.json
+msgctxt "Style variation name"
+msgid "Blanco"
+msgstr "White"
+
+#: styles/blocks/parrafo-eyebrow.json
+msgctxt "Style variation name"
+msgid "Antetítulo (eyebrow)"
+msgstr "Eyebrow"
+
+#: patterns/quienes-somos.php
+msgctxt "Pattern title"
+msgid "Quiénes somos (tarjeta con foto)"
+msgstr "About us (card with photo)"
+
+#: patterns/quienes-somos.php
+msgctxt "Pattern description"
+msgid "Tarjeta blanca con una foto y, al lado, antetítulo, título con acento, dos párrafos y un botón. Si va justo después del hero, sube sobre él."
+msgstr "White card with a photo and, beside it, an eyebrow, a heading with an accent, two paragraphs and a button. Placed right after the hero, it rises over it."
+
+#: patterns/quienes-somos.php:21
+#: patterns/quienes-somos.php:29
+msgid "Quiénes somos"
+msgstr "About us"
+
+#: patterns/quienes-somos.php:23
+msgid "Foto"
+msgstr "Photo"
+
+#: patterns/quienes-somos.php:33
+msgid "Experiencia, respaldo técnico y <span class=\"grivalmar-acento\">suministro que responde a tu proceso</span>"
+msgstr "Experience, technical support and <span class=\"grivalmar-acento\">supply that keeps up with your process</span>"
+
+#: patterns/quienes-somos.php:37
+msgid "Somos Grivalmar. Comercializamos insumos químicos y materias primas para procesos industriales en Latinoamérica. Nuestro equipo reúne más de 15 años de experiencia combinada. Contamos con conocimiento técnico y productos certificados para atender las necesidades de tu industria."
+msgstr "We are Grivalmar. We supply chemical inputs and raw materials for industrial processes across Latin America. Our team brings together more than 15 years of combined experience. We have the technical knowledge and certified products to meet your industry's needs."
+
+#: patterns/quienes-somos.php:41
+msgid "Nos interesa conocer cómo trabajas para acompañarte en la elección de tus insumos y coordinar su suministro. Durante ese proceso, tienes contacto directo con un equipo que da seguimiento y busca soluciones contigo."
+msgstr "We want to understand how you work so we can help you choose your supplies and coordinate their delivery. Throughout that process, you have direct contact with a team that follows up and looks for solutions with you."
+
+#: patterns/quienes-somos.php:46
+msgid "Tomémonos un café"
+msgstr "Let's have a coffee"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Suave"
+msgstr "Soft"
+
+#: styles/blocks/grupo-tarjeta.json
+msgctxt "Style variation name"
+msgid "Tarjeta"
+msgstr "Card"
+
+#: patterns/diferenciales.php
+msgctxt "Pattern title"
+msgid "Diferenciales (tres frases)"
+msgstr "Differentiators (three phrases)"
+
+#: patterns/diferenciales.php
+msgctxt "Pattern description"
+msgid "Tres frases cortas centradas, cada una con una palabra grande y su complemento debajo. En mobile van una debajo de la otra."
+msgstr "Three short centered phrases, each with a large word and its complement below. On mobile they stack one below the other."
+
+#: patterns/diferenciales.php:23
+msgid "Diferenciales"
+msgstr "Differentiators"
+
+#: patterns/diferenciales.php:27
+msgid "Contacto directo"
+msgstr "Direct contact"
+
+#: patterns/diferenciales.php:31
+msgid "con una persona que da seguimiento"
+msgstr "with a person who follows up"
+
+#: patterns/diferenciales.php:37
+msgid "Asesoría"
+msgstr "Technical advice"
+
+#: patterns/diferenciales.php:41
+msgid "técnica en cada requerimiento"
+msgstr "for every requirement"
+
+#: patterns/diferenciales.php:47
+msgid "Acompañamiento"
+msgstr "Support"
+
+#: patterns/diferenciales.php:51
+msgid "antes, durante y después de la entrega"
+msgstr "before, during and after delivery"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Texto secundario"
+msgstr "Secondary text"
+
+#: styles/blocks/titulo-destacado.json
+msgctxt "Style variation name"
+msgid "Destacado"
+msgstr "Display"
+
+#: styles/blocks/grupo-frases.json
+msgctxt "Style variation name"
+msgid "Frases"
+msgstr "Phrases"
+
+#: inc/iconos.php:30
+msgid "Calendario con check"
+msgstr "Calendar with check"
+
+#: inc/iconos.php:31
+msgid "Camión"
+msgstr "Truck"
+
+#: inc/iconos.php:32
+msgid "Documento"
+msgstr "Document"
+
+#: inc/iconos.php:34
+msgid "Matraz"
+msgstr "Flask"
+
+#: inc/iconos.php:35
+msgid "Mensaje"
+msgstr "Message"
+
+#: inc/iconos.php:51
+msgid "Íconos de línea del tema."
+msgstr "Theme line icons."
+
+#: patterns/como-trabajamos.php
+msgctxt "Pattern title"
+msgid "Cómo trabajamos (lista con íconos)"
+msgstr "How we work (list with icons)"
+
+#: patterns/como-trabajamos.php
+msgctxt "Pattern description"
+msgid "Franja gris a todo el ancho con antetítulo, título y párrafo centrados, y debajo una lista de puntos con ícono, título y texto, separados por líneas finas."
+msgstr "Full-width gray band with a centered eyebrow, heading and paragraph, followed by a list of items with an icon, title and text, separated by thin lines."
+
+#: patterns/como-trabajamos.php:21
+#: patterns/como-trabajamos.php:24
+msgid "Cómo trabajamos"
+msgstr "How we work"
+
+#: patterns/como-trabajamos.php:22
+msgid "Encabezado"
+msgstr "Header"
+
+#: patterns/como-trabajamos.php:28
+msgid "Un solo equipo para especificar, abastecer y dar seguimiento"
+msgstr "One team to specify, supply and follow up"
+
+#: patterns/como-trabajamos.php:32
+msgid "Cada cliente opera distinto. Por eso coordinamos el producto, los volúmenes y los tiempos de entrega según los requerimientos técnicos de tu proceso."
+msgstr "Every client operates differently. That is why we coordinate the product, volumes and delivery times around the technical requirements of your process."
+
+#: patterns/como-trabajamos.php:36
+msgid "Puntos"
+msgstr "Items"
+
+#: patterns/como-trabajamos.php:37
+#: patterns/como-trabajamos.php:49
+#: patterns/como-trabajamos.php:61
+#: patterns/como-trabajamos.php:73
+#: patterns/como-trabajamos.php:85
+msgid "Punto"
+msgstr "Item"
+
+#: patterns/como-trabajamos.php:41
+msgid "Asesoría técnica de producto"
+msgstr "Technical product advice"
+
+#: patterns/como-trabajamos.php:45
+msgid "Revisamos tu proceso junto a tu equipo y te recomendamos el insumo y la presentación que mejor se ajustan a lo que necesitas."
+msgstr "We review your process with your team and recommend the input and presentation that best fit what you need."
+
+#: patterns/como-trabajamos.php:53
+#: patterns/producto-estrella.php:81
+msgid "Abastecimiento programado"
+msgstr "Scheduled supply"
+
+#: patterns/como-trabajamos.php:57
+msgid "Planificamos volúmenes y fechas de entrega según tu calendario de cosecha o producción, para que el producto esté disponible cuando tu operación lo necesita."
+msgstr "We plan volumes and delivery dates around your harvest or production calendar, so the product is available when your operation needs it."
+
+#: patterns/como-trabajamos.php:65
+msgid "Coordinación logística"
+msgstr "Logistics coordination"
+
+#: patterns/como-trabajamos.php:69
+msgid "Coordinamos el traslado desde el fabricante hasta tu planta y damos seguimiento a cada embarque."
+msgstr "We coordinate transport from the manufacturer to your plant and follow up on every shipment."
+
+#: patterns/como-trabajamos.php:77
+msgid "Documentación y calidad"
+msgstr "Documentation and quality"
+
+#: patterns/como-trabajamos.php:81
+msgid "Te entregamos fichas técnicas, hojas de seguridad y certificados de los productos que comercializamos."
+msgstr "We provide technical data sheets, safety data sheets and certificates for the products we sell."
+
+#: patterns/como-trabajamos.php:89
+msgid "Seguimiento cercano"
+msgstr "Close follow-up"
+
+#: patterns/como-trabajamos.php:93
+msgid "Escríbenos cuando lo necesites. Te acompañamos antes, durante y después de la entrega, y si surge una urgencia, nos movemos para buscar una solución."
+msgstr "Write to us whenever you need. We support you before, during and after delivery, and if something urgent comes up, we act quickly to find a solution."
+
+#: styles/blocks/grupo-filas.json
+msgctxt "Style variation name"
+msgid "Filas"
+msgstr "Rows"
+
+#: styles/blocks/grupo-encabezado.json
+msgctxt "Style variation name"
+msgid "Encabezado"
+msgstr "Header"
+
+#: patterns/producto-estrella.php
+msgctxt "Pattern title"
+msgid "Producto estrella (pestañas con foto)"
+msgstr "Featured product (tabs with photo)"
+
+#: patterns/producto-estrella.php
+msgctxt "Pattern description"
+msgid "Tarjeta oscura con pestañas: en cada una, foto, logo, título, texto, tabla de datos y dos botones. Se agregan pestañas con el bloque Pestañas de WordPress."
+msgstr "Dark card with tabs: each one has a photo, logo, title, text, data table and two buttons. Add tabs with the WordPress Tabs block."
+
+#: patterns/producto-estrella.php:26
+#: patterns/producto-estrella.php:28
+#: patterns/producto-estrella.php:32
+msgid "Producto estrella"
+msgstr "Featured product"
+
+#: patterns/producto-estrella.php:27
+#: patterns/producto-estrella.php:28
+msgid "Grillo MÁS"
+msgstr "Grillo MÁS"
+
+#: patterns/producto-estrella.php:28
+#: patterns/producto-estrella.php:64
+msgid "Distribuidor oficial"
+msgstr "Official distributor"
+
+#: patterns/producto-estrella.php:35
+#: patterns/producto-estrella.php:67
+msgid "Contenido"
+msgstr "Content"
+
+#: patterns/producto-estrella.php:36
+#: patterns/producto-estrella.php:68
+msgid "Logo del producto"
+msgstr "Product logo"
+
+#: patterns/producto-estrella.php:41
+msgid "Metabisulfito de sodio para el tratamiento del camarón"
+msgstr "Sodium metabisulfite for shrimp treatment"
+
+#: patterns/producto-estrella.php:45
+msgid "Grillo MÁS está diseñado para la industria camaronera: optimiza el tratamiento del camarón y ayuda a prevenir la melanosis. Lo respaldamos con asesoría técnica y abastecimiento coordinado para que llegue a tu operación a tiempo."
+msgstr "Grillo MÁS is designed for the shrimp industry: it optimizes shrimp treatment and helps prevent melanosis. We back it with technical advice and coordinated supply so it reaches your operation on time."
+
+#: patterns/producto-estrella.php:49
+msgid "Origen"
+msgstr "Origin"
+
+#: patterns/producto-estrella.php:49
+msgid "Fabricado 100% en Alemania"
+msgstr "100% made in Germany"
+
+#: patterns/producto-estrella.php:49
+msgid "Composición"
+msgstr "Composition"
+
+#: patterns/producto-estrella.php:49
+msgid "Alto contenido de SMB"
+msgstr "High SMB content"
+
+#: patterns/producto-estrella.php:49
+msgid "Envasado"
+msgstr "Packaging"
+
+#: patterns/producto-estrella.php:49
+msgid "Tecnología avanzada de llenado"
+msgstr "Advanced filling technology"
+
+#: patterns/producto-estrella.php:54
+msgid "Solicitar ficha técnica"
+msgstr "Request technical data sheet"
+
+#: patterns/producto-estrella.php:58
+msgid "Distribuir Grillo MÁS"
+msgstr "Distribute Grillo MÁS"
+
+#: styles/blocks/boton-claro.json
+msgctxt "Style variation name"
+msgid "Claro"
+msgstr "Light"
+
+#: styles/blocks/pestanas-vitrina.json
+msgctxt "Style variation name"
+msgid "Vitrina"
+msgstr "Showcase"
+
+#: styles/blocks/tabla-datos.json
+msgctxt "Style variation name"
+msgid "Datos"
+msgstr "Data"
+
+#: patterns/producto-estrella.php:77
+msgid "Como distribuidores oficiales, te entregamos Grillo MÁS original, con la documentación técnica del fabricante y el acompañamiento de nuestro equipo para aplicarlo en tu proceso."
+msgstr "As official distributors, we deliver genuine Grillo MÁS with the manufacturer's technical documentation and our team's support to apply it in your process."
+
+#: patterns/producto-estrella.php:81
+msgid "Producto"
+msgstr "Product"
+
+#: patterns/producto-estrella.php:81
+msgid "Original, de fábrica"
+msgstr "Genuine, straight from the factory"
+
+#: patterns/producto-estrella.php:81
+msgid "Documentación"
+msgstr "Documentation"
+
+#: patterns/producto-estrella.php:81
+msgid "Ficha técnica y certificados"
+msgstr "Technical data sheet and certificates"
+
+#: patterns/producto-estrella.php:81
+msgid "Suministro"
+msgstr "Supply"
+
+#: patterns/nuestro-negocio.php
+msgctxt "Pattern title"
+msgid "Nuestro negocio (título y texto centrados)"
+msgstr "Our business (centered title and text)"
+
+#: patterns/nuestro-negocio.php
+msgctxt "Pattern description"
+msgid "Título en azul y dos párrafos centrados. El último lleva el estilo \"Cierre\": va más separado, como frase de cierre."
+msgstr "Blue title and two centered paragraphs. The last one uses the \"Closing\" style: it sits further apart, as a closing line."
+
+#: patterns/nuestro-negocio.php:22
+msgid "Nuestro negocio"
+msgstr "Our business"
+
+#: patterns/nuestro-negocio.php:24
+msgid "Nuestro negocio es que el tuyo siga en marcha."
+msgstr "Our business is keeping yours running."
+
+#: patterns/nuestro-negocio.php:28
+msgid "En Grivalmar buscamos los insumos que tu operación necesita: para acuicultura, tratamiento de agua, nutrición animal o la industria en la que trabajes. Cuéntanos qué necesitas resolver."
+msgstr "At Grivalmar we find the supplies your operation needs: for aquaculture, water treatment, animal nutrition or whatever industry you work in. Tell us what you need to solve."
+
+#: patterns/nuestro-negocio.php:32
+msgid "Nos movemos con agilidad para ayudarte, también cuando surge una urgencia, porque sabemos que siempre las hay."
+msgstr "We move quickly to help you, even when something urgent comes up, because we know it always does."
+
+#: styles/blocks/parrafo-cierre.json
+msgctxt "Style variation name"
+msgid "Cierre"
+msgstr "Closing"

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Antetítulo (eyebrow)",
+	"slug": "eyebrow",
+	"blockTypes": [ "core/paragraph" ],
+	"styles": {
+		"typography": {
+			"fontSize": "var:preset|font-size|x-small",
+			"fontWeight": "500",
+			"letterSpacing": "0.16em",
+			"lineHeight": "1.4",
+			"textTransform": "uppercase"
+		}
+	}
+}
