@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta oscura",
+	"slug": "tarjeta-oscura",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|contraste",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": "var(--wp--custom--tarjeta-oscura--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta-oscura--relleno-bloque)",
+				"right": "var(--wp--custom--tarjeta-oscura--relleno-lados)",
+				"bottom": "var(--wp--custom--tarjeta-oscura--relleno-bloque)",
+				"left": "var(--wp--custom--tarjeta-oscura--relleno-lados)"
+			},
+			"blockGap": "var(--wp--custom--tarjeta-oscura--separacion)"
+		}
+	}
+}

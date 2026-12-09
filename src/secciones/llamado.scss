@@ -1,0 +1,22 @@
+// Grupo "Llamado" (styles/blocks/grupo-llamado.json, slug `llamado`,
+// 09/12/2026): un botón centrado con una nota corta debajo, como "Proponer una
+// alianza" en "Alianzas comerciales". La variación trae el espacio entre el
+// botón y la nota, llamado.separacion (spacing-40).
+// Laptop y desktop (elegido por el usuario el 09/12/2026: "aire del botón como
+// el Figma"): en el Figma de 1920 el botón va a 71 px de la línea de arriba y
+// la nota a 39 del botón (de tinta a tinta); con el espacio entre bloques de
+// la sección (spacing-70) y spacing-40 quedaban 81 y 31. Ahora el grupo va a
+// llamado.escritorio.aire (spacing-70 − spacing-20: 72 px) de lo anterior y la
+// nota a llamado.escritorio.separacion (spacing-40 + spacing-20: 32) del
+// botón: 73 y 39 de tinta. Se aleja del ritmo de 80 px de las otras secciones
+// a propósito.
+@media (--desktop) {
+
+	.wp-block-group.is-style-llamado:not(:first-child) {
+		margin-block-start: var(--wp--custom--llamado--escritorio--aire);
+	}
+
+	.wp-block-group.is-style-llamado > * + * {
+		margin-block-start: var(--wp--custom--llamado--escritorio--separacion);
+	}
+}

@@ -23,8 +23,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:tabs {"metadata":{"name":"<?php echo esc_attr__( 'Producto estrella', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-vitrina","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
-<div class="wp-block-tabs alignwide is-style-vitrina" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:tab-list {"ariaLabel":"<?php echo esc_attr__( 'Grillo MÁS', 'grivalmar' ); ?>"} -->
+<!-- wp:tabs {"metadata":{"name":"<?php echo esc_attr__( 'Producto estrella', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-vitrina","style":{"spacing":{"padding":{"top":"var:preset|spacing|seccion","bottom":"var:preset|spacing|seccion"}}}} -->
+<div class="wp-block-tabs alignwide is-style-vitrina" style="padding-top:var(--wp--preset--spacing--seccion);padding-bottom:var(--wp--preset--spacing--seccion)"><!-- wp:tab-list {"ariaLabel":"<?php echo esc_attr__( 'Grillo MÁS', 'grivalmar' ); ?>"} -->
 <div role="tablist" aria-label="<?php echo esc_attr__( 'Grillo MÁS', 'grivalmar' ); ?>" class="wp-block-tab-list"><button type="button" role="tab"><?php echo esc_html__( 'Producto estrella', 'grivalmar' ); ?></button><button type="button" role="tab"><?php echo esc_html__( 'Distribuidor oficial', 'grivalmar' ); ?></button></div>
 <!-- /wp:tab-list -->
 

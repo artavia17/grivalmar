@@ -1,0 +1,89 @@
+/**
+ * Columnas "Texto y formulario" (styles/blocks/columnas-texto-formulario.json):
+ * un texto en la primera columna y un formulario en la segunda, como la
+ * sección "Contacto".
+ *
+ * Mobile: WordPress apila las columnas. Tablet parado (elegido por el
+ * usuario el 09/12/2026: "apilado, campos de a dos"): también apiladas
+ * (WordPress las pone lado a lado desde 782 px, con !important), con el
+ * texto a `textoFormulario.medida` (50ch, la de "Nuestro negocio" en tablet:
+ * unos 540 px; la medida general de lectura, 65ch, daba 700 px con esta
+ * letra) y el formulario a todo el ancho, con los
+ * campos de a dos (eso lo decide el formulario por su ancho, ver
+ * src/blocks/formulario-contacto/style.scss). Tablet acostado y desde
+ * laptop: lado a lado, como el Figma.
+ *
+ * Laptop y escritorio (09/12/2026, el usuario eligió las cuatro diferencias
+ * que se le mostraron):
+ * - Textos con la escala de las otras secciones: el título en
+ *   `escritorio.titulo` (36 px en 1280 → 54 en 1920) y los párrafos (también
+ *   los datos de contacto) en `escritorio.texto` (16 → 18). No toca los que
+ *   tienen un tamaño elegido en el editor ni los antetítulos.
+ * - Las columnas en la proporción del Figma (texto 620 : formulario 655):
+ *   se reparten el ancho con flex-grow.
+ * - El texto va arriba, alineado con el borde de arriba del formulario, como
+ *   el Figma. Se probó centrarlo a lo alto y el usuario lo descartó: "el
+ *   texto tiene que estar arriba, no centrado".
+ *
+ * Escritorio (09/12/2026, el usuario eligió las cuatro diferencias con el
+ * Figma de 1920 que se le mostraron):
+ * - Ancho: el ancho amplio del sitio (1536 px), alineado con la barra del
+ *   menú. Primero midió como mucho `escritorio.ancho` (1424, "ancho como las
+ *   otras secciones"; en el Figma ~1372); el usuario pidió alinearlo con la
+ *   barra ("no se está ajustando al nav"). No volver a angostarlo.
+ * - Más aire entre texto y formulario: `textoFormulario.escritorio.separacion`
+ *   (80 px en 1280, 84 en 1440, 96 en 1920; en el Figma ~97). Pisa el espacio
+ *   entre columnas elegido en el editor.
+ * - El título del formulario (el H3 de la segunda columna) en
+ *   `textoFormulario.escritorio.tituloFormulario` (24 en 1280 → 29 en 1920,
+ *   como el Figma), salvo que el editor le elija un tamaño.
+ */
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-columns.is-style-texto-formulario {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+
+		> .wp-block-column:first-child > :is(p, .wp-block-buttons, .wp-block-separator, .wp-block-group) {
+			max-inline-size: var(--wp--custom--texto-formulario--medida);
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-columns.is-style-texto-formulario {
+		column-gap: var(--wp--custom--texto-formulario--escritorio--separacion);
+
+		> .wp-block-column:first-child {
+			flex-grow: var(--wp--custom--texto-formulario--escritorio--proporcion-texto);
+
+			// Renglones parejos: en 1920 cortaba "…Estamos para / ayudarte."
+			// (una palabra sola abajo); equilibrado, "…Estamos / para
+			// ayudarte.", como el Figma. (`pretty` no lo corregía en Chrome.)
+			> h2 {
+				text-wrap: balance;
+			}
+
+			> h2:not([class*="-font-size"]) {
+				font-size: var(--wp--custom--escritorio--titulo);
+			}
+
+			p:not([class*="-font-size"], [class*="is-style-"]) {
+				font-size: var(--wp--custom--escritorio--texto);
+			}
+		}
+
+		> .wp-block-column:last-child {
+			flex-grow: var(--wp--custom--texto-formulario--escritorio--proporcion-formulario);
+
+			h3:not([class*="-font-size"]) {
+				font-size: var(--wp--custom--texto-formulario--escritorio--titulo-formulario);
+			}
+		}
+	}
+}

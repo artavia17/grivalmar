@@ -1,0 +1,99 @@
+// Grupo "Tarjeta oscura" (styles/blocks/grupo-tarjeta-oscura.json,
+// 09/12/2026): caja oscura redondeada con el contenido centrado, como
+// "Productos respaldados" (patterns/productos-respaldados.php). La variación
+// trae el fondo `contraste`, el texto `base`, el radio (el de las tarjetas,
+// 24 px), el relleno (tarjetaOscura.rellenoBloque arriba y abajo, spacing-70;
+// rellenoLados a los costados, spacing-50) y el espacio entre bloques
+// (spacing-60).
+// - Es un contexto oscuro, como .is-contexto-oscuro (assets/css/theme.css):
+//   "Texto suave" pasa a su versión sobre oscuro. El acento de los títulos
+//   es tarjetaOscura.acento, el celeste `acento-azul-oscuro` del Figma
+//   (#6FA0FF), no el amarillo de las otras secciones oscuras (elegido por el
+//   usuario el 09/12/2026: "celeste, como el Figma").
+.wp-block-group.is-style-tarjeta-oscura {
+	--wp--custom--color--acento: var(--wp--custom--tarjeta-oscura--acento);
+	--wp--preset--color--texto-suave: var(--wp--preset--color--texto-suave-oscuro);
+}
+
+// Grupo "Logos" (styles/blocks/grupo-logos.json, 09/12/2026): una fila de
+// logos (bloques Imagen) centrados y alineados al medio, separados
+// logos.separacion. Elegido por el usuario para mobile: "lado a lado", como
+// el Figma.
+// - El tamaño de cada logo es el ancho que se le da en el editor (Imagen →
+//   Ajustes → Dimensiones → Ancho), porque cada marca tiene su proporción y
+//   el diseño las dibuja de distinto tamaño (en el Figma, Grillo MÁS mide un
+//   10 % más de ancho que saponina). Sin ancho elegido, el logo toma el
+//   tamaño de su archivo.
+// - Si no entran, se achican todos en la misma proporción (flex-shrink con
+//   base en su ancho), así el de la izquierda sigue siendo un 10 % más ancho
+//   que el de la derecha en cualquier pantalla. Nunca pasan de su columna.
+.wp-block-group.is-style-logos {
+	align-items: center;
+
+	> .wp-block-image {
+		flex: 0 1 auto;
+		min-inline-size: 0;
+		margin: 0;
+
+		img {
+			display: block;
+		}
+	}
+}
+
+// Tablet, las dos orientaciones (09/12/2026, elegido por el usuario: "al
+// tamaño del título, como el Figma"). Con el ancho del editor (294 y 267 px,
+// los del Figma de escritorio), en el iPad parado la fila ocupaba el 82–88 %
+// de la tarjeta y Grillo MÁS medía 5 veces la letra del título; en el Figma,
+// 3,7. La fila mide como mucho logos.medida, logos.proporcion (14,1) veces el
+// tamaño x-large (el de los títulos H2): en el Figma la fila (634 px) mide
+// 14,1 veces su título. Los logos se achican juntos (ver arriba), así
+// mantienen entre sí la proporción del diseño. Si el editor le elige otro
+// tamaño al título, la fila no lo sigue: se ajusta logos.medida.
+@media (--tablet) and (not (--desktop)) {
+
+	.wp-block-group.is-style-logos {
+		max-inline-size: var(--wp--custom--logos--medida);
+	}
+}
+
+// Laptop y desktop (09/12/2026, elegido por el usuario: "escala hasta el
+// Figma"). Antes el título quedaba en 36 px desde 1200 y los logos en su
+// ancho de escritorio (294 y 267): en 1280 Grillo MÁS medía 4,5 veces la
+// letra del título y la tarjeta 530 px de alto, dos tercios de la pantalla.
+// - Título: tarjetaOscura.escritorio.titulo = mensaje.titulo, el mismo de
+//   "Nuestro negocio" (36 px en 1280, 41 en 1440, tope de 48 desde ~1700),
+//   con el interlineado del Encabezado. Interletrado propio,
+//   tarjetaOscura.escritorio.interletrado (-0.03em; elegido por el usuario el
+//   09/12/2026, "título más apretado"): medidas las cinco palabras del Figma
+//   de 1920 y comparadas con Inter 600, es 48 px con -3 % (con -0.01em, el de
+//   los otros títulos, el renglón medía 1241 px; en el Figma, 1183).
+// - Logos: siguen al título, como en tablet: la fila mide como mucho
+//   logos.proporcion veces el título (236 y 214 px en 1280, los 294 y 267
+//   del editor desde ~1700). Entre ellos, tarjetaOscura.escritorio.
+//   separacionLogos, 1,5 veces el título (72 px en 1920, 54 en 1280; elegido
+//   por el usuario el 09/12/2026, "más aire entre los logos": con spacing-60
+//   quedaban 59 px de tinta a tinta y en el Figma 73).
+// - Aire entre título, logos y botón: tarjetaOscura.escritorio.separacion
+//   (spacing-50, 48 px; en el Figma ~45 de tinta a tinta; antes 56). El
+//   relleno de la tarjeta no cambia (spacing-70, 80 px: Figma ~84 arriba y
+//   ~78 abajo).
+// Si el editor le elige un tamaño al título, manda el del editor (y la fila
+// de logos no lo sigue).
+@media (--desktop) {
+
+	.wp-block-group.is-style-tarjeta-oscura {
+		gap: var(--wp--custom--tarjeta-oscura--escritorio--separacion);
+
+		> h2:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--tarjeta-oscura--escritorio--titulo);
+			line-height: var(--wp--custom--tarjeta-oscura--escritorio--altura-linea);
+			letter-spacing: var(--wp--custom--tarjeta-oscura--escritorio--interletrado);
+		}
+
+		> .wp-block-group.is-style-logos {
+			gap: var(--wp--custom--tarjeta-oscura--escritorio--separacion-logos);
+			max-inline-size: calc(var(--wp--custom--tarjeta-oscura--escritorio--titulo) * var(--wp--custom--logos--proporcion));
+		}
+	}
+}

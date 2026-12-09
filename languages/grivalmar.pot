@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Grivalmar 0.9.5\n"
+"Project-Id-Version: Grivalmar 0.9.38\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/grivalmar\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T02:17:41+00:00\n"
+"POT-Creation-Date: 2026-12-09T16:18:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: grivalmar\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: style.css
 #: inc/blocks.php:40
 #: inc/blocks.php:59
-#: inc/iconos.php:50
+#: inc/iconos.php:52
 msgid "Grivalmar"
 msgstr ""
 
@@ -27,8 +27,253 @@ msgstr ""
 msgid "Tema de bloques (Full Site Editing) del sitio corporativo de Grivalmar. Solo WordPress core, sin plugins de terceros."
 msgstr ""
 
+#: build/blocks/derechos/render.php:19
+#: build/blocks/derechos/index.js:2
+msgid "Todos los derechos reservados."
+msgstr ""
+
+#. translators: 1: año, 2: nombre del sitio.
+#: build/blocks/derechos/render.php:29
+#: build/blocks/derechos/index.js:2
+#, php-format,js-format
+msgid "© %1$s %2$s."
+msgstr ""
+
+#: build/blocks/formulario-contacto/render.php:57
+msgid "No completar este campo"
+msgstr ""
+
+#. translators: %s: operación, por ejemplo "7 + 5".
+#: build/blocks/formulario-contacto/render.php:72
+#: build/blocks/formulario-contacto/index.js:2
+#, php-format,js-format
+msgid "Para saber que no eres un robot: ¿cuánto es %s?"
+msgstr ""
+
 #: inc/blocks.php:60
 msgid "Secciones del sitio de Grivalmar."
+msgstr ""
+
+#: inc/contacto.php:288
+#: patterns/contacto.php:36
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Enviar mensaje"
+msgstr ""
+
+#: inc/contacto.php:289
+#: patterns/contacto.php:37
+#: build/blocks/formulario-contacto/index.js:1
+msgid "¡Gracias! Recibimos tu mensaje y te contactaremos pronto."
+msgstr ""
+
+#: inc/contacto.php:311
+msgid "Completa este campo."
+msgstr ""
+
+#: inc/contacto.php:312
+msgid "Elige una opción."
+msgstr ""
+
+#: inc/contacto.php:313
+msgid "Marca esta casilla para continuar."
+msgstr ""
+
+#: inc/contacto.php:314
+msgid "Escribe un correo válido, por ejemplo nombre@empresa.com."
+msgstr ""
+
+#: inc/contacto.php:315
+msgid "Escribe un teléfono válido: solo números, espacios y los signos + - ( )."
+msgstr ""
+
+#: inc/contacto.php:316
+msgid "Escribe solo números, sin puntos ni espacios."
+msgstr ""
+
+#. translators: %s: cantidad máxima de caracteres.
+#: inc/contacto.php:318
+#, php-format
+msgid "Puedes escribir hasta %s caracteres."
+msgstr ""
+
+#: inc/contacto.php:319
+msgid "Escribe el resultado de la operación, en números."
+msgstr ""
+
+#: inc/contacto.php:320
+msgid "El resultado no es correcto. Resuelve la nueva operación."
+msgstr ""
+
+#: inc/contacto.php:321
+msgid "La operación venció. Resuelve la nueva."
+msgstr ""
+
+#: inc/contacto.php:322
+msgid "Revisa los campos marcados."
+msgstr ""
+
+#: inc/contacto.php:323
+msgid "Enviando…"
+msgstr ""
+
+#: inc/contacto.php:324
+msgid "No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos."
+msgstr ""
+
+#: inc/contacto.php:325
+msgid "Recibimos varios intentos seguidos desde tu conexión. Inténtalo de nuevo en unos minutos."
+msgstr ""
+
+#: inc/contacto.php:843
+#: inc/contacto.php:1085
+#: inc/contacto.php:1141
+#: inc/idiomas/admin.php:260
+msgid "Sí"
+msgstr ""
+
+#: inc/contacto.php:843
+msgid "No"
+msgstr ""
+
+#: inc/contacto.php:846
+msgid "(sin completar)"
+msgstr ""
+
+#. translators: 1: nombre del sitio, 2: tipo de consulta, 3: nombre de la persona.
+#: inc/contacto.php:899
+#, php-format
+msgid "[%1$s] %2$s: %3$s"
+msgstr ""
+
+#: inc/contacto.php:901
+msgid "Nuevo mensaje"
+msgstr ""
+
+#: inc/contacto.php:902
+msgid "formulario de contacto"
+msgstr ""
+
+#: inc/contacto.php:905
+msgid "Nuevo mensaje desde el formulario de contacto."
+msgstr ""
+
+#. translators: %s: código del idioma de la página (ES, EN…).
+#: inc/contacto.php:924
+#, php-format
+msgid "Idioma de la página: %s"
+msgstr ""
+
+#. translators: %s: dirección de la página.
+#: inc/contacto.php:926
+#, php-format
+msgid "Página: %s"
+msgstr ""
+
+#: inc/contacto.php:986
+#: inc/contacto.php:1013
+#: inc/contacto.php:1016
+#: inc/contacto.php:1135
+#: inc/iconos.php:37
+#: patterns/pie.php:53
+msgid "Mensaje"
+msgstr ""
+
+#: inc/contacto.php:1012
+#: inc/contacto.php:1014
+msgid "Mensajes"
+msgstr ""
+
+#: inc/contacto.php:1015
+msgid "Todos los mensajes"
+msgstr ""
+
+#: inc/contacto.php:1017
+msgid "Buscar mensajes"
+msgstr ""
+
+#: inc/contacto.php:1018
+msgid "Todavía no llegó ningún mensaje."
+msgstr ""
+
+#: inc/contacto.php:1019
+msgid "No hay mensajes en la papelera."
+msgstr ""
+
+#: inc/contacto.php:1021
+msgid "Copia de los mensajes del formulario de contacto."
+msgstr ""
+
+#: inc/contacto.php:1066
+msgid "Nombre y tipo de consulta"
+msgstr ""
+
+#: inc/contacto.php:1067
+#: patterns/contacto.php:115
+msgid "Correo"
+msgstr ""
+
+#: inc/contacto.php:1068
+#: inc/contacto.php:1141
+msgid "Correo enviado"
+msgstr ""
+
+#: inc/contacto.php:1085
+#: inc/contacto.php:1141
+msgid "No (solo guardado aquí)"
+msgstr ""
+
+#: inc/contacto.php:1094
+msgid "Datos del mensaje"
+msgstr ""
+
+#: inc/contacto.php:1127
+#: patterns/contacto.php:42
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Nombre y apellido"
+msgstr ""
+
+#: inc/contacto.php:1128
+#: patterns/contacto.php:50
+#: build/blocks/campo-formulario/index.js:2
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Empresa"
+msgstr ""
+
+#: inc/contacto.php:1129
+#: patterns/contacto.php:57
+#: patterns/contacto.php:117
+#: build/blocks/campo-formulario/index.js:1
+#: build/blocks/campo-formulario/index.js:2
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Correo electrónico"
+msgstr ""
+
+#: inc/contacto.php:1130
+#: patterns/contacto.php:64
+#: patterns/contacto.php:125
+#: patterns/contacto.php:127
+#: build/blocks/campo-formulario/index.js:1
+#: build/blocks/campo-formulario/index.js:2
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Teléfono"
+msgstr ""
+
+#: inc/contacto.php:1131
+#: patterns/contacto.php:70
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Tipo de consulta"
+msgstr ""
+
+#: inc/contacto.php:1138
+msgid "Idioma de la página"
+msgstr ""
+
+#: inc/contacto.php:1139
+msgid "Página"
+msgstr ""
+
+#: inc/contacto.php:1140
+msgid "Enviado a"
 msgstr ""
 
 #: inc/iconos.php:30
@@ -40,24 +285,28 @@ msgid "Camión"
 msgstr ""
 
 #: inc/iconos.php:32
-msgid "Documento"
+msgid "Flecha hacia abajo"
 msgstr ""
 
 #: inc/iconos.php:33
+msgid "Documento"
+msgstr ""
+
+#: inc/iconos.php:34
 #: build/blocks/badge/index.js:1
 #: build/editor/index.js:4
 msgid "Escudo con check"
 msgstr ""
 
-#: inc/iconos.php:34
+#: inc/iconos.php:35
+msgid "Flecha a la derecha"
+msgstr ""
+
+#: inc/iconos.php:36
 msgid "Matraz"
 msgstr ""
 
-#: inc/iconos.php:35
-msgid "Mensaje"
-msgstr ""
-
-#: inc/iconos.php:51
+#: inc/iconos.php:53
 msgid "Íconos de línea del tema."
 msgstr ""
 
@@ -123,10 +372,6 @@ msgstr ""
 
 #: inc/idiomas/admin.php:236
 msgid "Principal"
-msgstr ""
-
-#: inc/idiomas/admin.php:260
-msgid "Sí"
 msgstr ""
 
 #: inc/idiomas/nucleo.php:74
@@ -276,6 +521,133 @@ msgstr ""
 msgid "Volver al inicio"
 msgstr ""
 
+#: patterns/alianzas.php
+msgctxt "Pattern title"
+msgid "Alianzas comerciales (perfiles y logos)"
+msgstr ""
+
+#: patterns/alianzas.php
+msgctxt "Pattern description"
+msgid "Franja oscura a todo el ancho con un encabezado centrado, tres perfiles de aliados con sus beneficios, un botón con una nota y una fila de logos de aliados."
+msgstr ""
+
+#: patterns/alianzas.php:32
+msgid "Empresas productoras"
+msgstr ""
+
+#: patterns/alianzas.php:33
+msgid "Camaroneras, plantas de proceso y productores de alimento"
+msgstr ""
+
+#: patterns/alianzas.php:35
+msgid "Suministro directo de Grillo MÁS"
+msgstr ""
+
+#: patterns/alianzas.php:36
+msgid "Asesoría técnica para tu proceso"
+msgstr ""
+
+#: patterns/alianzas.php:37
+msgid "Entregas programadas según tu producción"
+msgstr ""
+
+#: patterns/alianzas.php:41
+msgid "Distribuidores"
+msgstr ""
+
+#: patterns/alianzas.php:42
+msgid "Empresas con red comercial propia en su mercado"
+msgstr ""
+
+#: patterns/alianzas.php:44
+msgid "Incorporación de Grillo MÁS a tu portafolio"
+msgstr ""
+
+#: patterns/alianzas.php:45
+msgid "Respaldo técnico y comercial de Grivalmar"
+msgstr ""
+
+#: patterns/alianzas.php:46
+msgid "Abastecimiento coordinado desde el origen"
+msgstr ""
+
+#: patterns/alianzas.php:50
+msgid "Fabricantes y marcas"
+msgstr ""
+
+#: patterns/alianzas.php:51
+msgid "Productores que buscan entrar o crecer en nuevos mercados"
+msgstr ""
+
+#: patterns/alianzas.php:53
+msgid "Representación comercial en la región"
+msgstr ""
+
+#: patterns/alianzas.php:54
+msgid "Oficinas en Estados Unidos y Ecuador"
+msgstr ""
+
+#: patterns/alianzas.php:55
+msgid "Relación directa con la industria acuícola"
+msgstr ""
+
+#: patterns/alianzas.php:60
+#: patterns/alianzas.php:63
+msgid "Alianzas comerciales"
+msgstr ""
+
+#: patterns/alianzas.php:61
+#: patterns/como-trabajamos.php:22
+#: patterns/contacto.php:139
+msgid "Encabezado"
+msgstr ""
+
+#: patterns/alianzas.php:67
+msgid "Suma a tu negocio el respaldo de"
+msgstr ""
+
+#: patterns/alianzas.php:71
+msgid "Como distribuidor oficial de Grillo MÁS."
+msgstr ""
+
+#: patterns/alianzas.php:71
+msgid "Buscamos empresas que quieran incorporar el producto a su operación o a su portafolio, y fabricantes que necesiten representación comercial en la región."
+msgstr ""
+
+#: patterns/alianzas.php:75
+msgid "Perfiles"
+msgstr ""
+
+#: patterns/alianzas.php:76
+msgid "Perfil"
+msgstr ""
+
+#: patterns/alianzas.php:85
+msgid "Beneficios"
+msgstr ""
+
+#: patterns/alianzas.php:93
+msgid "Llamado"
+msgstr ""
+
+#: patterns/alianzas.php:96
+msgid "Proponer una alianza"
+msgstr ""
+
+#: patterns/alianzas.php:101
+msgid "Cuéntanos sobre tu empresa y coordinamos una primera conversación."
+msgstr ""
+
+#: patterns/alianzas.php:105
+msgid "Aliados"
+msgstr ""
+
+#: patterns/alianzas.php:106
+#: patterns/productos-respaldados.php:32
+#: patterns/productos-respaldados.php:36
+msgid "Logo"
+msgstr ""
+
 #: patterns/cabecera-acciones.php
 msgctxt "Pattern title"
 msgid "Acciones de la cabecera"
@@ -287,6 +659,7 @@ msgid "Selector de idioma y botón Contacto. Es una sola parte de plantilla que 
 msgstr ""
 
 #: patterns/cabecera-acciones.php:28
+#: patterns/contacto.php:93
 msgid "Contacto"
 msgstr ""
 
@@ -303,10 +676,6 @@ msgstr ""
 #: patterns/como-trabajamos.php:21
 #: patterns/como-trabajamos.php:24
 msgid "Cómo trabajamos"
-msgstr ""
-
-#: patterns/como-trabajamos.php:22
-msgid "Encabezado"
 msgstr ""
 
 #: patterns/como-trabajamos.php:28
@@ -370,6 +739,80 @@ msgstr ""
 msgid "Escríbenos cuando lo necesites. Te acompañamos antes, durante y después de la entrega, y si surge una urgencia, nos movemos para buscar una solución."
 msgstr ""
 
+#: patterns/contacto.php
+msgctxt "Pattern title"
+msgid "Contacto (texto y formulario)"
+msgstr ""
+
+#: patterns/contacto.php
+msgctxt "Pattern description"
+msgid "Franja gris a todo el ancho con un título, un texto, un botón de WhatsApp y los datos de contacto, y al lado una tarjeta blanca con el formulario de contacto."
+msgstr ""
+
+#: patterns/contacto.php:77
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Requerimiento de producto"
+msgstr ""
+
+#: patterns/contacto.php:78
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Asesoría técnica"
+msgstr ""
+
+#: patterns/contacto.php:79
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Alianza comercial"
+msgstr ""
+
+#: patterns/contacto.php:80
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Otra consulta"
+msgstr ""
+
+#: patterns/contacto.php:86
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Cuéntanos qué necesitas"
+msgstr ""
+
+#: patterns/contacto.php:95
+#: patterns/hero-principal.php:38
+#: patterns/quienes-somos.php:27
+#: build/blocks/hero/index.js:5
+msgid "Texto"
+msgstr ""
+
+#: patterns/contacto.php:97
+msgid "Cuéntanos qué necesitas. <span class=\"grivalmar-acento\">Estamos para ayudarte.</span>"
+msgstr ""
+
+#: patterns/contacto.php:101
+msgid "¿Buscas un producto, necesitas asesoría o tienes algo urgente que resolver? Escríbenos cuando lo necesites. En Grivalmar hablas directamente con personas que conocen la industria y se movilizan para ayudarte a encontrar una solución."
+msgstr ""
+
+#: patterns/contacto.php:106
+msgid "¿Lo conversamos?"
+msgstr ""
+
+#: patterns/contacto.php:114
+msgid "Datos de contacto"
+msgstr ""
+
+#: patterns/contacto.php:137
+msgid "Formulario"
+msgstr ""
+
+#: patterns/contacto.php:138
+msgid "Panel"
+msgstr ""
+
+#: patterns/contacto.php:141
+msgid "O déjanos tu mensaje"
+msgstr ""
+
+#: patterns/contacto.php:145
+msgid "Te contactamos para coordinar una solución contigo."
+msgstr ""
+
 #: patterns/diferenciales.php
 msgctxt "Pattern title"
 msgid "Diferenciales (tres frases)"
@@ -428,6 +871,8 @@ msgid "Hero principal"
 msgstr ""
 
 #: patterns/hero-principal.php:26
+#: patterns/hero-producto.php:42
+#: patterns/pie.php:37
 #: build/blocks/hero/index.js:5
 msgid "Marca"
 msgstr ""
@@ -439,12 +884,6 @@ msgstr ""
 
 #: patterns/hero-principal.php:34
 msgid "Químicos, materias primas, calidad y servicio <span class=\"grivalmar-acento\">para que tu operación siga adelante.</span>"
-msgstr ""
-
-#: patterns/hero-principal.php:38
-#: patterns/quienes-somos.php:27
-#: build/blocks/hero/index.js:5
-msgid "Texto"
 msgstr ""
 
 #: patterns/hero-principal.php:40
@@ -474,6 +913,116 @@ msgstr ""
 msgid "Ser aliado comercial"
 msgstr ""
 
+#: patterns/hero-producto.php
+msgctxt "Pattern title"
+msgid "Hero de producto (Grillo MÁS)"
+msgstr ""
+
+#: patterns/hero-producto.php
+msgctxt "Pattern description"
+msgid "Portada de un producto sobre fondo oscuro: logo e ilustración del producto, insignias, título, texto, botón con una nota y una ficha con tres datos."
+msgstr ""
+
+#: patterns/hero-producto.php:36
+#: patterns/producto-estrella.php:49
+msgid "Origen"
+msgstr ""
+
+#: patterns/hero-producto.php:36
+#: patterns/producto-estrella.php:49
+msgid "Fabricado 100% en Alemania"
+msgstr ""
+
+#: patterns/hero-producto.php:37
+msgid "Presentación"
+msgstr ""
+
+#: patterns/hero-producto.php:37
+msgid "Saco de 25 kg"
+msgstr ""
+
+#: patterns/hero-producto.php:38
+msgid "Trazabilidad"
+msgstr ""
+
+#: patterns/hero-producto.php:38
+msgid "Lote e intralote en cada saco"
+msgstr ""
+
+#: patterns/hero-producto.php:41
+#: build/blocks/hero/index.js:5
+msgid "Hero de producto"
+msgstr ""
+
+#: patterns/hero-producto.php:43
+#: patterns/producto-estrella.php:36
+#: patterns/producto-estrella.php:68
+msgid "Logo del producto"
+msgstr ""
+
+#: patterns/hero-producto.php:47
+msgid "Ilustración"
+msgstr ""
+
+#: patterns/hero-producto.php:50
+#: patterns/producto-estrella.php:35
+#: patterns/producto-estrella.php:67
+#: build/blocks/hero/index.js:5
+msgid "Contenido"
+msgstr ""
+
+#: patterns/hero-producto.php:51
+#: build/blocks/hero/index.js:5
+msgid "Insignias"
+msgstr ""
+
+#: patterns/hero-producto.php:52
+#: patterns/producto-estrella.php:26
+#: patterns/producto-estrella.php:28
+#: patterns/producto-estrella.php:32
+msgid "Producto estrella"
+msgstr ""
+
+#: patterns/hero-producto.php:54
+#: patterns/producto-estrella.php:28
+#: patterns/producto-estrella.php:64
+msgid "Distribuidor oficial"
+msgstr ""
+
+#: patterns/hero-producto.php:58
+msgid "Metabisulfito de sodio para cuidar tu camarón <span class=\"grivalmar-acento\">desde la cosecha</span>"
+msgstr ""
+
+#: patterns/hero-producto.php:62
+msgid "Grillo MÁS está diseñado para la industria camaronera: optimiza el tratamiento del camarón y ayuda a prevenir la melanosis. Como distribuidores oficiales, te asesoramos en su uso y coordinamos las entregas según tu calendario de cosecha."
+msgstr ""
+
+#: patterns/hero-producto.php:67
+msgid "Pide la ficha técnica"
+msgstr ""
+
+#: patterns/hero-producto.php:72
+msgid "Hablas directamente con una persona del equipo que da seguimiento a tu pedido."
+msgstr ""
+
+#: patterns/hero-producto.php:76
+#: build/blocks/hero/index.js:5
+msgid "Ficha"
+msgstr ""
+
+#: patterns/hero-producto.php:78
+msgid "Ficha del producto"
+msgstr ""
+
+#: patterns/hero-producto.php:81
+msgid "Disponibilidad inmediata"
+msgstr ""
+
+#: patterns/hero-producto.php:83
+#: build/blocks/hero/index.js:5
+msgid "Datos"
+msgstr ""
+
 #: patterns/nuestro-negocio.php
 msgctxt "Pattern title"
 msgid "Nuestro negocio (título y texto centrados)"
@@ -500,6 +1049,57 @@ msgstr ""
 msgid "Nos movemos con agilidad para ayudarte, también cuando surge una urgencia, porque sabemos que siempre las hay."
 msgstr ""
 
+#: patterns/pie.php
+msgctxt "Pattern title"
+msgid "Pie de página"
+msgstr ""
+
+#: patterns/pie.php
+msgctxt "Pattern description"
+msgid "Franja azul marino con la marca (logo, frase y redes), un mensaje con el botón de WhatsApp, las oficinas y la línea de derechos. La carga la parte de plantilla \"Pie de página\" (parts/footer.html)."
+msgstr ""
+
+#: patterns/pie.php:35
+msgid "Pie de página"
+msgstr ""
+
+#: patterns/pie.php:41
+msgid "Químicos y materias primas para que tu operación siga adelante."
+msgstr ""
+
+#: patterns/pie.php:44
+msgid "Redes"
+msgstr ""
+
+#: patterns/pie.php:55
+msgid "Sabemos que las necesidades de tu operación no siempre pueden esperar. Escríbenos cuando lo necesites: estamos pendientes para atender tus consultas, buscar alternativas y dar seguimiento."
+msgstr ""
+
+#: patterns/pie.php:60
+msgid "Escríbenos por WhatsApp"
+msgstr ""
+
+#: patterns/pie.php:65
+#: patterns/pie.php:67
+msgid "Oficinas"
+msgstr ""
+
+#: patterns/pie.php:72
+msgid "USA"
+msgstr ""
+
+#: patterns/pie.php:82
+msgid "Ecuador"
+msgstr ""
+
+#: patterns/pie.php:86
+msgid "Edificio Los Arcos, Oficina 109"
+msgstr ""
+
+#: patterns/pie.php:86
+msgid "Guayaquil, Ecuador"
+msgstr ""
+
 #: patterns/producto-estrella.php
 msgctxt "Pattern title"
 msgid "Producto estrella (pestañas con foto)"
@@ -510,30 +1110,9 @@ msgctxt "Pattern description"
 msgid "Tarjeta oscura con pestañas: en cada una, foto, logo, título, texto, tabla de datos y dos botones. Se agregan pestañas con el bloque Pestañas de WordPress."
 msgstr ""
 
-#: patterns/producto-estrella.php:26
-#: patterns/producto-estrella.php:28
-#: patterns/producto-estrella.php:32
-msgid "Producto estrella"
-msgstr ""
-
 #: patterns/producto-estrella.php:27
 #: patterns/producto-estrella.php:28
 msgid "Grillo MÁS"
-msgstr ""
-
-#: patterns/producto-estrella.php:28
-#: patterns/producto-estrella.php:64
-msgid "Distribuidor oficial"
-msgstr ""
-
-#: patterns/producto-estrella.php:35
-#: patterns/producto-estrella.php:67
-msgid "Contenido"
-msgstr ""
-
-#: patterns/producto-estrella.php:36
-#: patterns/producto-estrella.php:68
-msgid "Logo del producto"
 msgstr ""
 
 #: patterns/producto-estrella.php:41
@@ -542,14 +1121,6 @@ msgstr ""
 
 #: patterns/producto-estrella.php:45
 msgid "Grillo MÁS está diseñado para la industria camaronera: optimiza el tratamiento del camarón y ayuda a prevenir la melanosis. Lo respaldamos con asesoría técnica y abastecimiento coordinado para que llegue a tu operación a tiempo."
-msgstr ""
-
-#: patterns/producto-estrella.php:49
-msgid "Origen"
-msgstr ""
-
-#: patterns/producto-estrella.php:49
-msgid "Fabricado 100% en Alemania"
 msgstr ""
 
 #: patterns/producto-estrella.php:49
@@ -600,6 +1171,40 @@ msgstr ""
 msgid "Suministro"
 msgstr ""
 
+#: patterns/productos-respaldados.php
+msgctxt "Pattern title"
+msgid "Productos respaldados (tarjeta oscura con logos)"
+msgstr ""
+
+#: patterns/productos-respaldados.php
+msgctxt "Pattern description"
+msgid "Tarjeta oscura con un título centrado con una parte resaltada, una fila de logos de marcas y un botón."
+msgstr ""
+
+#: patterns/productos-respaldados.php:25
+msgid "Productos respaldados"
+msgstr ""
+
+#: patterns/productos-respaldados.php:26
+msgid "Tarjeta"
+msgstr ""
+
+#: patterns/productos-respaldados.php:28
+msgid "Productos respaldados por"
+msgstr ""
+
+#: patterns/productos-respaldados.php:28
+msgid "estándares internacionales"
+msgstr ""
+
+#: patterns/productos-respaldados.php:31
+msgid "Logos"
+msgstr ""
+
+#: patterns/productos-respaldados.php:43
+msgid "Ver todos los productos"
+msgstr ""
+
 #: patterns/quienes-somos.php
 msgctxt "Pattern title"
 msgid "Quiénes somos (tarjeta con foto)"
@@ -635,6 +1240,58 @@ msgstr ""
 msgid "Tomémonos un café"
 msgstr ""
 
+#: patterns/soluciones.php
+msgctxt "Pattern title"
+msgid "Soluciones (tarjetas con foto)"
+msgstr ""
+
+#: patterns/soluciones.php
+msgctxt "Pattern description"
+msgid "Tres tarjetas con foto de fondo, título, texto y un enlace \"Ver soluciones\". En el teléfono se deslizan con el dedo."
+msgstr ""
+
+#: patterns/soluciones.php:26
+#: patterns/soluciones.php:27
+msgid "Soluciones"
+msgstr ""
+
+#: patterns/soluciones.php:27
+msgid "Tarjetas"
+msgstr ""
+
+#: patterns/soluciones.php:28
+#: patterns/soluciones.php:32
+msgid "Acuícola"
+msgstr ""
+
+#: patterns/soluciones.php:36
+msgid "Insumos para el tratamiento del camarón en cosecha y proceso, con Grillo MÁS como producto principal."
+msgstr ""
+
+#: patterns/soluciones.php:40
+#: patterns/soluciones.php:56
+#: patterns/soluciones.php:72
+msgid "Ver soluciones"
+msgstr ""
+
+#: patterns/soluciones.php:44
+#: patterns/soluciones.php:48
+msgid "Nutrición animal"
+msgstr ""
+
+#: patterns/soluciones.php:52
+msgid "Materias primas para la formulación y producción de alimento, con calidad consistente entre lotes."
+msgstr ""
+
+#: patterns/soluciones.php:60
+#: patterns/soluciones.php:64
+msgid "Productos químicos"
+msgstr ""
+
+#: patterns/soluciones.php:68
+msgid "Insumos para tratamiento de agua, industria alimentaria y otros procesos productivos."
+msgstr ""
+
 #: build/blocks/badge/index.js:1
 #: build/editor/index.js:4
 msgid "Sin ícono"
@@ -657,6 +1314,172 @@ msgstr ""
 
 #: build/blocks/badge/index.js:1
 msgid "Texto de la insignia"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Texto corto"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Número"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Lista de opciones"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Casilla (sí / no)"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Texto largo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Campo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Tipo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Obligatorio"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Hay que marcar la casilla para poder enviar (por ejemplo, para aceptar una política)."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Lleva un asterisco y no se puede enviar vacío."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Opciones"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Una por línea. La primera queda elegida; si el campo no es obligatorio, antes va una opción vacía."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:1
+msgid "Largo máximo (caracteres)"
+msgstr ""
+
+#. translators: 1: largo por defecto, 2: largo máximo permitido.
+#: build/blocks/campo-formulario/index.js:2
+#, js-format
+msgid "Vacío: %1$s. Como mucho %2$s."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Ocupa toda la fila"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Desde tablet los campos van de a dos por fila; los que ocupan toda la fila van solos."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Escribe las opciones en la barra lateral"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Etiqueta del campo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Nombre interno"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Identifica el campo en el envío y en Mensajes. Solo minúsculas, números y guiones. Si se deja vacío, sigue a la etiqueta."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Autocompletar"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Qué dato puede completar solo el navegador."
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Según el tipo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Desactivado"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Nombre completo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Nombre"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Apellido"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Cargo"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "País"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Provincia o estado"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Ciudad"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Dirección"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Código postal"
+msgstr ""
+
+#: build/blocks/campo-formulario/index.js:2
+msgid "Sitio web"
+msgstr ""
+
+#: build/blocks/derechos/index.js:2
+msgid "Frase de los derechos"
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Envío"
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Enviar a"
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Si queda vacío, los mensajes llegan al correo de administración del sitio (Ajustes → Generales). Siempre queda una copia en Mensajes."
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Aviso al enviar"
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Se muestra debajo del botón cuando el mensaje sale bien."
+msgstr ""
+
+#: build/blocks/formulario-contacto/index.js:2
+msgid "Texto del botón"
 msgstr ""
 
 #: build/blocks/hero/index.js:1
@@ -794,6 +1617,18 @@ msgid "Párrafo secundario"
 msgstr ""
 
 #: build/blocks/hero/index.js:5
+msgid "Nota"
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Etiqueta"
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Dato"
+msgstr ""
+
+#: build/blocks/hero/index.js:5
 msgid "Imagen de fondo"
 msgstr ""
 
@@ -823,6 +1658,18 @@ msgstr ""
 
 #: build/blocks/hero/index.js:5
 msgid "Al cargar la página, el contenido aparece con un fundido corto. En el editor no se reproduce."
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Hero"
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Portada con foto de fondo: marca, título, texto y botones."
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Portada de un producto: logo e ilustración, insignias, título, texto, botón y una ficha con datos."
 msgstr ""
 
 #: build/blocks/imagen-responsive/index.js:5
@@ -981,6 +1828,102 @@ msgctxt "block keyword"
 msgid "distintivo"
 msgstr ""
 
+#: build/blocks/campo-formulario/block.json
+msgctxt "block title"
+msgid "Campo de formulario"
+msgstr ""
+
+#: build/blocks/campo-formulario/block.json
+msgctxt "block description"
+msgid "Un campo del Formulario de contacto: texto corto, correo, teléfono, número, lista de opciones, casilla o texto largo. El tipo, si es obligatorio y el largo máximo se eligen en la barra lateral."
+msgstr ""
+
+#: build/blocks/campo-formulario/block.json
+msgctxt "block keyword"
+msgid "campo"
+msgstr ""
+
+#: build/blocks/campo-formulario/block.json
+msgctxt "block keyword"
+msgid "input"
+msgstr ""
+
+#: build/blocks/campo-formulario/block.json
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "formulario"
+msgstr ""
+
+#: build/blocks/campo-formulario/block.json
+msgctxt "block keyword"
+msgid "field"
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block title"
+msgid "Derechos reservados"
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block description"
+msgid "Línea de derechos: \"© año NOMBRE DEL SITIO.\" y una frase. El año cambia solo cada enero y el nombre sale de Ajustes → Generales; la frase se escribe sobre el bloque (vacía, \"Todos los derechos reservados.\" en el idioma de la página)."
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block keyword"
+msgid "copyright"
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block keyword"
+msgid "derechos"
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block keyword"
+msgid "año"
+msgstr ""
+
+#: build/blocks/derechos/block.json
+msgctxt "block keyword"
+msgid "pie"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block title"
+msgid "Formulario de contacto"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block description"
+msgid "Formulario que envía el mensaje por correo y guarda una copia en Mensajes. Cada campo es un bloque \"Campo de formulario\": se agregan, quitan y ordenan como cualquier bloque. El destino y el aviso de envío van en la barra lateral; la verificación antibots y el botón, al final."
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "contacto"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "correo"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "mensaje"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr ""
+
+#: build/blocks/formulario-contacto/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr ""
+
 #: build/blocks/hero/block.json
 msgctxt "block title"
 msgid "Hero"
@@ -988,7 +1931,7 @@ msgstr ""
 
 #: build/blocks/hero/block.json
 msgctxt "block description"
-msgid "Portada a ancho completo: foto de fondo por dispositivo, capa de color y contenido en dos columnas (marca, título, texto y botones)."
+msgid "Portada a ancho completo con foto de fondo por dispositivo y capa de color. Dos diseños: \"Portada\" (marca, título, texto y botones en dos columnas) y \"Producto\" (logo e ilustración del producto, contenido y ficha de datos)."
 msgstr ""
 
 #: build/blocks/hero/block.json
@@ -1113,6 +2056,11 @@ msgstr ""
 
 #: theme.json
 msgctxt "Color name"
+msgid "Acento azul sobre oscuro"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
 msgid "Acción (botones)"
 msgstr ""
 
@@ -1139,6 +2087,21 @@ msgstr ""
 #: theme.json
 msgctxt "Color name"
 msgid "Texto suave sobre oscuro"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Superficie sobre oscuro"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Naranja (página actual)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Error"
 msgstr ""
 
 #: theme.json
@@ -1197,6 +2160,16 @@ msgid "3XL"
 msgstr ""
 
 #: theme.json
+msgctxt "Space size name"
+msgid "Sección"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Sección con fondo"
+msgstr ""
+
+#: theme.json
 msgctxt "Font family name"
 msgid "Inter"
 msgstr ""
@@ -1251,6 +2224,12 @@ msgctxt "Template part name"
 msgid "Acciones de la cabecera (idioma y Contacto)"
 msgstr ""
 
+#: styles/blocks/boton-azul.json
+#: styles/blocks/insignia-azul.json
+msgctxt "Style variation name"
+msgid "Azul"
+msgstr ""
+
 #: styles/blocks/boton-claro.json
 msgctxt "Style variation name"
 msgid "Claro"
@@ -1271,9 +2250,29 @@ msgctxt "Style variation name"
 msgid "Secundario"
 msgstr ""
 
+#: styles/blocks/columnas-texto-formulario.json
+msgctxt "Style variation name"
+msgid "Texto y formulario"
+msgstr ""
+
 #: styles/blocks/grupo-barra.json
 msgctxt "Style variation name"
 msgid "Barra"
+msgstr ""
+
+#: styles/blocks/grupo-dato.json
+msgctxt "Style variation name"
+msgid "Dato"
+msgstr ""
+
+#: styles/blocks/grupo-datos-contacto.json
+msgctxt "Style variation name"
+msgid "Datos de contacto"
+msgstr ""
+
+#: styles/blocks/grupo-deslizable.json
+msgctxt "Style variation name"
+msgid "Deslizable"
 msgstr ""
 
 #: styles/blocks/grupo-encabezado.json
@@ -1291,9 +2290,49 @@ msgctxt "Style variation name"
 msgid "Frases"
 msgstr ""
 
+#: styles/blocks/grupo-llamado.json
+msgctxt "Style variation name"
+msgid "Llamado"
+msgstr ""
+
+#: styles/blocks/grupo-logos-cuadros.json
+msgctxt "Style variation name"
+msgid "Logos en cuadros"
+msgstr ""
+
+#: styles/blocks/grupo-logos.json
+msgctxt "Style variation name"
+msgid "Logos"
+msgstr ""
+
 #: styles/blocks/grupo-mensaje.json
 msgctxt "Style variation name"
 msgid "Mensaje"
+msgstr ""
+
+#: styles/blocks/grupo-panel.json
+msgctxt "Style variation name"
+msgid "Panel"
+msgstr ""
+
+#: styles/blocks/grupo-perfiles.json
+msgctxt "Style variation name"
+msgid "Perfiles"
+msgstr ""
+
+#: styles/blocks/grupo-pie.json
+msgctxt "Style variation name"
+msgid "Pie"
+msgstr ""
+
+#: styles/blocks/grupo-tarjeta-foto.json
+msgctxt "Style variation name"
+msgid "Tarjeta con foto"
+msgstr ""
+
+#: styles/blocks/grupo-tarjeta-oscura.json
+msgctxt "Style variation name"
+msgid "Tarjeta oscura"
 msgstr ""
 
 #: styles/blocks/grupo-tarjeta.json
@@ -1309,6 +2348,11 @@ msgstr ""
 #: styles/blocks/parrafo-cierre.json
 msgctxt "Style variation name"
 msgid "Cierre"
+msgstr ""
+
+#: styles/blocks/parrafo-enlace-flecha.json
+msgctxt "Style variation name"
+msgid "Enlace con flecha"
 msgstr ""
 
 #: styles/blocks/parrafo-eyebrow.json

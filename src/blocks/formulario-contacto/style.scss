@@ -1,0 +1,251 @@
+/**
+ * Formulario de contacto (frontend y editor).
+ *
+ * Todo sale de los tokens `formulario.*` de theme.json (Estilos → no son
+ * editables desde la interfaz, se cambian en theme.json). Mobile: un campo
+ * por fila. Tablet y desktop, pendientes.
+ */
+
+.wp-block-grivalmar-formulario-contacto {
+	position: relative;
+	container: formulario / inline-size;
+
+	> * {
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-block-start: var(--wp--custom--formulario--separacion);
+	}
+}
+
+// Campo trampa: fuera de la pantalla y sin tamaño. No se oculta con
+// display: none, que algunos robots reconocen.
+.wp-block-grivalmar-formulario-contacto__trampa {
+	position: absolute;
+	inset-inline-start: -100vw;
+	inline-size: 0;
+	block-size: 0;
+	overflow: hidden;
+}
+
+.wp-block-grivalmar-formulario-contacto__campos {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--custom--formulario--separacion) var(--wp--custom--formulario--separacion-columnas);
+}
+
+.wp-block-grivalmar-formulario-contacto__campo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--custom--formulario--separacion-etiqueta);
+	min-inline-size: 0;
+}
+
+.wp-block-grivalmar-formulario-contacto__etiqueta {
+	font-size: var(--wp--custom--formulario--etiqueta--tamano);
+	font-weight: var(--wp--custom--formulario--etiqueta--peso);
+	line-height: var(--wp--custom--formulario--etiqueta--altura-linea);
+}
+
+// Asterisco de los obligatorios (decorativo: el campo lleva `required`).
+.wp-block-grivalmar-formulario-contacto__requerido {
+	margin-inline-start: 0.125em;
+	color: var(--wp--custom--formulario--requerido);
+}
+
+// Aviso debajo de un campo con error (lo pone view.js).
+.wp-block-grivalmar-formulario-contacto__error {
+	margin: 0;
+	font-size: var(--wp--custom--formulario--error--tamano);
+	font-weight: var(--wp--custom--formulario--etiqueta--peso);
+	line-height: var(--wp--custom--formulario--etiqueta--altura-linea);
+	color: var(--wp--custom--formulario--error--color);
+}
+
+// Campos: fondo gris, borde fino y la letra del sitio. Con 16 px o más, el
+// iPhone no agranda la página al tocar un campo.
+.wp-block-grivalmar-formulario-contacto :is(input:not([type="checkbox"]), select, textarea) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: var(--wp--custom--formulario--campo--alto);
+	margin: 0;
+	padding-block: var(--wp--custom--formulario--campo--relleno-bloque);
+	padding-inline: var(--wp--custom--formulario--campo--relleno);
+	font-family: inherit;
+	font-size: var(--wp--custom--formulario--campo--tamano);
+	line-height: var(--wp--custom--formulario--campo--altura-linea);
+	color: inherit;
+	background-color: var(--wp--custom--formulario--campo--fondo);
+	border: var(--wp--custom--formulario--campo--borde);
+	border-radius: var(--wp--custom--formulario--campo--radio);
+	transition-property: border-color, background-color;
+	transition-duration: var(--wp--custom--interaccion--duracion);
+	transition-timing-function: var(--wp--custom--interaccion--curva);
+
+	&:hover:not(:disabled) {
+		border-color: var(--wp--custom--formulario--campo--borde-hover);
+	}
+
+	&:focus {
+		border-color: var(--wp--custom--color--acento);
+		background-color: var(--wp--custom--formulario--campo--fondo-foco);
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: 0;
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+
+	// Campo con error: borde del color de error, también con el foco.
+	&[aria-invalid="true"],
+	&[aria-invalid="true"]:hover {
+		border-color: var(--wp--custom--formulario--error--color);
+	}
+}
+
+// Casilla (sí / no): la casilla a la izquierda y el texto al lado, en peso
+// normal (suele ser una frase, como aceptar una política).
+.wp-block-grivalmar-formulario-contacto__casilla {
+	display: flex;
+	gap: var(--wp--custom--formulario--separacion-etiqueta);
+	align-items: flex-start;
+	cursor: pointer;
+
+	.wp-block-grivalmar-formulario-contacto__etiqueta {
+		font-weight: var(--wp--custom--formulario--casilla--peso);
+	}
+
+	input[type="checkbox"] {
+		flex: none;
+		inline-size: var(--wp--custom--formulario--casilla--tamano);
+		block-size: var(--wp--custom--formulario--casilla--tamano);
+		margin: 0;
+		accent-color: var(--wp--custom--formulario--boton--fondo);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+			outline-offset: var(--wp--custom--foco--separacion);
+		}
+
+		&[aria-invalid="true"] {
+			outline: var(--wp--custom--separador--grosor) solid var(--wp--custom--formulario--error--color);
+		}
+	}
+}
+
+.wp-block-grivalmar-formulario-contacto textarea {
+	display: block;
+	min-block-size: var(--wp--custom--formulario--campo--alto-texto);
+	resize: vertical;
+}
+
+// Selector: sin la flecha del sistema; la dibuja el ::after (máscara del
+// ícono en assets/css/theme.css), del color del texto.
+.wp-block-grivalmar-formulario-contacto__selector {
+	position: relative;
+	display: block;
+
+	select {
+		appearance: none;
+		padding-inline-end: calc(var(--wp--custom--formulario--campo--relleno) * 2 + var(--wp--custom--formulario--campo--icono));
+		cursor: pointer;
+		text-overflow: ellipsis;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		inset-inline-end: var(--wp--custom--formulario--campo--relleno);
+		inline-size: var(--wp--custom--formulario--campo--icono);
+		margin-block: auto;
+		block-size: var(--wp--custom--formulario--campo--icono);
+		background-color: currentcolor;
+		pointer-events: none;
+	}
+}
+
+// Botón: el de los estilos globales (.wp-element-button, con el barrido al
+// pasar el cursor), a todo el ancho, azul marino y en píldora, como el Figma.
+.wp-block-grivalmar-formulario-contacto .wp-block-grivalmar-formulario-contacto__enviar {
+	display: block;
+	box-sizing: border-box;
+	inline-size: 100%;
+	color: var(--wp--custom--formulario--boton--texto);
+	text-align: center;
+	background-color: var(--wp--custom--formulario--boton--fondo);
+	border-color: var(--wp--custom--formulario--boton--fondo);
+	border-radius: var(--wp--custom--radio--pildora);
+	cursor: pointer;
+}
+
+.wp-block-grivalmar-formulario-contacto.is-enviando .wp-block-grivalmar-formulario-contacto__enviar {
+	cursor: progress;
+	opacity: var(--wp--custom--formulario--boton--opacidad-enviando);
+}
+
+.wp-block-grivalmar-formulario-contacto__estado {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: var(--wp--custom--formulario--etiqueta--peso);
+	text-align: center;
+
+	&[data-tipo="exito"] {
+		color: var(--wp--custom--formulario--exito);
+	}
+
+	&[data-tipo="error"] {
+		color: var(--wp--custom--formulario--error--color);
+	}
+}
+
+// El aviso no ocupa lugar mientras está vacío (la región sigue existiendo
+// para que los lectores de pantalla lean lo que aparezca).
+.wp-block-grivalmar-formulario-contacto > .wp-block-grivalmar-formulario-contacto__estado:empty {
+	margin-block-start: 0;
+}
+
+// Campos de a dos por fila cuando el formulario es ancho (elegido por el
+// usuario el 09/12/2026: "de a dos si entran"). Lo decide el ancho del propio
+// formulario, no la pantalla: desde 24rem (384 px), cada campo mide 182 px o
+// más (iPad acostado de 1180: formulario de 401 a 408 px, campos de ~190;
+// iPad parado, con el formulario a todo el ancho; escritorio); con menos
+// (teléfono, iPad acostado de 1024: 343 px), de a uno. Con 25rem el iPad
+// acostado de 1180 quedaba justo en el límite y un redondeo lo pasaba a uno.
+// Los que ocupan toda la fila (__campo--ancho: listas, casillas, textos
+// largos y la verificación) van solos. Las consultas de contenedor, como las
+// de medios, no aceptan variables: el valor va escrito acá.
+@container formulario (min-width: 24rem) {
+
+	.wp-block-grivalmar-formulario-contacto__campos {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-grivalmar-formulario-contacto__campo--ancho {
+		grid-column: 1 / -1;
+	}
+}
+
+// Laptop y escritorio: la letra de los campos sigue la escala de los textos
+// de las otras secciones (`escritorio.texto`: 16 px en 1280 → 18 en 1920;
+// antes 18 ya en laptop). Nunca baja de 16 (así el iPhone no agranda la
+// página, aunque esto es solo desde 1200). Los campos crecen hasta el alto del
+// Figma (`formulario.escritorio.alto`: 48 en 1280 → 53 en 1920) y las dos
+// columnas de campos van a `formulario.escritorio.separacionColumnas` (20 px,
+// como el Figma; antes 24). Elegido por el usuario el 09/12/2026.
+@media (--desktop) {
+
+	.wp-block-grivalmar-formulario-contacto :is(input:not([type="checkbox"]), select, textarea) {
+		font-size: var(--wp--custom--formulario--escritorio--campo);
+	}
+
+	.wp-block-grivalmar-formulario-contacto :is(input:not([type="checkbox"]), select) {
+		min-block-size: var(--wp--custom--formulario--escritorio--alto);
+	}
+
+	.wp-block-grivalmar-formulario-contacto__campos {
+		column-gap: var(--wp--custom--formulario--escritorio--separacion-columnas);
+	}
+}

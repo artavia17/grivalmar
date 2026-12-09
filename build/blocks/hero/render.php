@@ -32,8 +32,11 @@ $grivalmar_fondo = grivalmar_responsive_picture(
 $grivalmar_capa_color    = isset( $attributes['capaColor'] ) ? sanitize_html_class( $attributes['capaColor'] ) : '';
 $grivalmar_capa_opacidad = isset( $attributes['capaOpacidad'] ) ? max( 0, min( 100, (int) $attributes['capaOpacidad'] ) ) : 70;
 
+// Diseño: "portada" (por defecto) o "producto" (ver edit.js y style.scss).
+$grivalmar_diseno = isset( $attributes['diseno'] ) && 'producto' === $attributes['diseno'] ? 'producto' : 'portada';
+
 // Animación de entrada (fundido corto del contenido): style.scss.
-$grivalmar_clases = 'is-contexto-oscuro';
+$grivalmar_clases = 'is-contexto-oscuro is-diseno-' . $grivalmar_diseno;
 if ( ! empty( $attributes['animacion'] ) ) {
 	$grivalmar_clases .= ' has-animacion-entrada';
 }

@@ -53,7 +53,7 @@ add_action( 'wp_enqueue_scripts', 'grivalmar_estilos' );
 /**
  * CSS de los estilos de sección (src/secciones/: Tarjeta, Frases, Filas,
  * Encabezado, Vitrina y Datos). Se carga con los bloques que llevan esos
- * estilos: Grupo, Pestañas y Tabla.
+ * estilos: Grupo, Columnas, Pestañas y Tabla.
  */
 function grivalmar_estilos_secciones() {
 	$secciones = '/build/secciones/index';
@@ -62,7 +62,7 @@ function grivalmar_estilos_secciones() {
 	}
 	$asset = require GRIVALMAR_DIR . $secciones . '.asset.php';
 
-	foreach ( array( 'core/group', 'core/tabs', 'core/table' ) as $bloque ) {
+	foreach ( array( 'core/group', 'core/columns', 'core/tabs', 'core/table' ) as $bloque ) {
 		wp_enqueue_block_style(
 			$bloque,
 			array(
@@ -116,6 +116,47 @@ function grivalmar_encolar_script_vitrina( $contenido, $bloque ) {
 	return $contenido;
 }
 add_filter( 'render_block_core/tabs', 'grivalmar_encolar_script_vitrina', 10, 2 );
+
+/**
+ * Script del grupo "Deslizable" (src/secciones/deslizable.js): los puntos
+ * debajo del slider de mobile. Se registra en init y se encola solo cuando la
+ * página tiene un grupo con ese estilo.
+ */
+function grivalmar_registrar_script_deslizable() {
+	$deslizable = '/build/secciones/deslizable';
+	if ( ! file_exists( GRIVALMAR_DIR . $deslizable . '.asset.php' ) ) {
+		return; // Todavía no se corrió `npm run build`.
+	}
+	$asset = require GRIVALMAR_DIR . $deslizable . '.asset.php';
+
+	wp_register_script(
+		'grivalmar-deslizable',
+		GRIVALMAR_URI . $deslizable . '.js',
+		$asset['dependencies'],
+		$asset['version'],
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'init', 'grivalmar_registrar_script_deslizable' );
+
+/**
+ * Encola el script de "Deslizable" al mostrar un grupo con ese estilo.
+ *
+ * @param string $contenido HTML del bloque.
+ * @param array  $bloque    Bloque.
+ * @return string El mismo HTML.
+ */
+function grivalmar_encolar_script_deslizable( $contenido, $bloque ) {
+	$clases = isset( $bloque['attrs']['className'] ) ? $bloque['attrs']['className'] : '';
+	if ( false !== strpos( $clases, 'is-style-deslizable' ) ) {
+		wp_enqueue_script( 'grivalmar-deslizable' );
+	}
+	return $contenido;
+}
+add_filter( 'render_block_core/group', 'grivalmar_encolar_script_deslizable', 10, 2 );
 
 /**
  * Scripts del editor que no son bloques: paneles de SEO e Idioma, formato

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "grivalmar/campo-formulario",
+  "version": "0.1.0",
+  "title": "Campo de formulario",
+  "category": "grivalmar",
+  "parent": [
+    "grivalmar/formulario-contacto"
+  ],
+  "icon": "edit-large",
+  "description": "Un campo del Formulario de contacto: texto corto, correo, teléfono, número, lista de opciones, casilla o texto largo. El tipo, si es obligatorio y el largo máximo se eligen en la barra lateral.",
+  "keywords": [
+    "campo",
+    "input",
+    "formulario",
+    "field"
+  ],
+  "textdomain": "grivalmar",
+  "attributes": {
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "texto",
+        "correo",
+        "telefono",
+        "numero",
+        "lista",
+        "casilla",
+        "textoLargo"
+      ],
+      "default": "texto"
+    },
+    "etiqueta": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "nombre": {
+      "type": "string",
+      "default": ""
+    },
+    "nombreFijo": {
+      "type": "boolean",
+      "default": false
+    },
+    "obligatorio": {
+      "type": "boolean",
+      "default": false
+    },
+    "maximo": {
+      "type": "number",
+      "default": 0
+    },
+    "opciones": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "anchoCompleto": {
+      "type": "boolean"
+    },
+    "autocompletar": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "className": false,
+    "customClassName": false
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

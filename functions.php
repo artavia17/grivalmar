@@ -12,6 +12,7 @@
  * - blocks.php       Registro automático de los bloques compilados en /build.
  * - images.php       Formatos, calidad, tamaños y <picture> por dispositivo.
  * - svg.php          Subida segura de SVG (logos e íconos) a la Biblioteca de medios.
+ * - contacto.php     Formulario de contacto: recibe los envíos, manda el correo y guarda "Mensajes".
  * - seo.php          Título, meta descripción, Open Graph, canonical, JSON-LD y sitemap.
  * - performance.php  Limpieza del <head>, precarga de fuentes y carga de assets.
  * - security.php     Versión de WordPress oculta y XML-RPC desactivado.
@@ -24,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'GRIVALMAR_DIR', get_template_directory() );
 define( 'GRIVALMAR_URI', get_template_directory_uri() );
 
-foreach ( array( 'config', 'idiomas', 'setup', 'enqueue', 'blocks', 'images', 'svg', 'iconos', 'seo', 'performance', 'security' ) as $grivalmar_modulo ) {
+foreach ( array( 'config', 'idiomas', 'setup', 'enqueue', 'blocks', 'images', 'svg', 'iconos', 'contacto', 'seo', 'performance', 'security' ) as $grivalmar_modulo ) {
 	require_once GRIVALMAR_DIR . '/inc/' . $grivalmar_modulo . '.php';
 }
 unset( $grivalmar_modulo );

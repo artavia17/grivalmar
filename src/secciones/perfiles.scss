@@ -1,0 +1,139 @@
+// Grupo "Perfiles" (styles/blocks/grupo-perfiles.json, 09/12/2026): filas
+// separadas por líneas finas, cada una con un título H3, un párrafo corto
+// debajo y una lista, como "Alianzas comerciales" (Empresas productoras,
+// Distribuidores, Fabricantes y marcas). Cada fila es un Grupo (layout por
+// defecto) con esos tres bloques. La variación pone los títulos
+// (perfiles.titulo = filas.titulo, 20 → 22 px, peso 500,
+// perfiles.alturaLineaTitulo) y el color y tamaño de los párrafos
+// (`texto-suave`, `small`); la lista toma el color del texto de la sección.
+// - Mobile: título, párrafo (perfiles.separacionTexto debajo del título) y la
+//   lista (perfiles.separacionLista), uno debajo del otro. perfiles.relleno
+//   (el de las Filas, 32 px) arriba y abajo de cada línea. Línea
+//   perfiles.linea arriba de cada fila y abajo de la última: 1 px del color
+//   del texto al 16 % (medido en el Figma: #313744 sobre #091220), así
+//   funciona sobre fondo claro u oscuro.
+// - La lista va sin viñetas, como en el Figma: cada beneficio en su renglón,
+//   separados perfiles.separacionItems. Sigue siendo una lista para los
+//   lectores de pantalla.
+.wp-block-group.is-style-perfiles {
+
+	// Las filas se tocan: las separan las líneas.
+	> * + * {
+		margin-block-start: 0;
+	}
+
+	> .wp-block-group {
+		padding-block: var(--wp--custom--perfiles--relleno);
+		border-block-start: var(--wp--custom--perfiles--linea);
+
+		&:last-child {
+			border-block-end: var(--wp--custom--perfiles--linea);
+		}
+
+		> * {
+			margin-block: 0;
+		}
+
+		> * + * {
+			margin-block-start: var(--wp--custom--perfiles--separacion-texto);
+		}
+
+		> .wp-block-list {
+			margin-block-start: var(--wp--custom--perfiles--separacion-lista);
+			padding-inline-start: 0;
+			list-style: none;
+
+			> li + li {
+				margin-block-start: var(--wp--custom--perfiles--separacion-items);
+			}
+		}
+	}
+}
+
+// Tablet en adelante (09/12/2026, elegido por el usuario para el iPad parado,
+// "dos columnas, lista a la derecha", y acostado, "dos columnas, como el
+// Figma"): el título y la descripción a la izquierda y la lista a la derecha,
+// alineadas arriba. El grupo es una grilla de dos columnas,
+// perfiles.columnas.plantilla (izquierda 1fr | lista: 1fr, pero nunca menos
+// que su beneficio más largo, max-content), con perfiles.columnas.separacion
+// (spacing-50) entre ellas; cada fila ocupa las dos con subgrid, así las
+// listas de todas las filas empiezan en la misma columna.
+// - iPad acostado y más ancho: las dos columnas miden lo mismo y la lista
+//   arranca a ~52 % de la fila, como en el Figma (365 de 701 en la captura).
+// - iPad parado: la mitad no alcanza para el beneficio más largo (354 px en
+//   español, 362 en inglés, con columnas de 327 a 350): la lista toma su
+//   ancho y la izquierda lo que sobra. Ningún beneficio se parte.
+// - En cada fila, la segunda fila de la grilla es 1fr: si la lista es más alta
+//   que el título y la descripción, lo que sobra queda debajo de la
+//   descripción y no entre ella y el título.
+// Sin subgrid (navegadores viejos), cada fila reparte sus dos columnas a la
+// mitad.
+@media (--tablet) {
+
+	.wp-block-group.is-style-perfiles {
+		display: grid;
+		grid-template-columns: var(--wp--custom--perfiles--columnas--plantilla);
+		column-gap: var(--wp--custom--perfiles--columnas--separacion);
+
+		> .wp-block-group {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: subgrid;
+			grid-template-rows: auto 1fr;
+			row-gap: var(--wp--custom--perfiles--separacion-texto);
+			align-items: start;
+
+			> * {
+				grid-column: 1;
+			}
+
+			> * + * {
+				margin-block-start: 0;
+			}
+
+			> .wp-block-list {
+				grid-column: 2;
+				grid-row: 1 / -1;
+				margin-block-start: 0;
+			}
+		}
+	}
+}
+
+// Laptop y desktop (09/12/2026, elegido por el usuario: "escala como las
+// otras"): la letra de "Cómo trabajamos", que crece con la pantalla hasta el
+// Figma en 1920. Títulos en perfiles.escritorio.titulo (= filas.escritorio.
+// titulo: 20 px en 1280, 22 en 1920) y beneficios en perfiles.escritorio.texto
+// (= escritorio.texto: 16 → 18). Antes eran 22 y 18 ya en laptop, más grandes
+// que la introducción (16). La descripción sigue en `small` (16). Si el editor
+// les elige un tamaño, manda el del editor.
+// - Ancho: el ancho amplio del sitio (1536 px), alineado con la barra del
+//   menú. Primero midió como mucho escritorio.ancho (1424, "ancho como Cómo
+//   trabajamos"; en el Figma 1378); el 09/12/2026 el usuario pidió alinearlo
+//   con la barra ("no se está ajustando al nav"). No volver a angostarlo.
+// - Beneficios más juntos (elegido por el usuario: "beneficios más juntos"):
+//   en el Figma van a 30,5 px de renglón a renglón; con 1,6 de interlineado y
+//   4 px entre ítems eran 33. Ahora perfiles.escritorio.alturaLineaLista
+//   (1,7: 30,6 a 18 px) y perfiles.escritorio.separacionItems (0).
+@media (--desktop) {
+
+	.wp-block-group.is-style-perfiles > .wp-block-group {
+
+		> h3:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--perfiles--escritorio--titulo);
+		}
+
+		> .wp-block-list {
+			line-height: var(--wp--custom--perfiles--escritorio--altura-linea-lista);
+
+			> li + li {
+				margin-block-start: var(--wp--custom--perfiles--escritorio--separacion-items);
+			}
+		}
+
+		> .wp-block-list:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--perfiles--escritorio--texto);
+		}
+	}
+}

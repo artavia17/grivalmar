@@ -134,6 +134,42 @@ svg {
 	vertical-align: -0.25em;
 }
 
+/*
+ * Párrafo "Enlace con flecha" (styles/blocks/parrafo-enlace-flecha.json,
+ * 08/12/2026): el enlace lleva una flecha después del texto, dibujada con el
+ * ícono flecha-derecha como máscara (toma el color del enlace). La flecha no
+ * es texto: los lectores de pantalla solo leen el enlace. Al pasar el cursor
+ * o enfocarlo, la flecha avanza enlaceFlecha.desplazamiento.
+ */
+.is-style-enlace-flecha a {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--custom--enlace-flecha--separacion);
+}
+
+.is-style-enlace-flecha a::after {
+	content: "";
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+	background-color: currentColor;
+	-webkit-mask: url(../icons/flecha-derecha.svg) center / contain no-repeat;
+	mask: url(../icons/flecha-derecha.svg) center / contain no-repeat;
+	transition: transform var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+}
+
+.is-style-enlace-flecha a:hover::after,
+.is-style-enlace-flecha a:focus-visible::after {
+	transform: translateX(var(--wp--custom--enlace-flecha--desplazamiento));
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.is-style-enlace-flecha a::after {
+		transition: none;
+	}
+}
+
 /* ----------------------------------------------------------------------------
  * Botones: interacción
  *
@@ -204,4 +240,28 @@ svg {
 	.wp-element-button {
 		transition-property: background-color, border-color, color;
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Flecha del selector del Formulario de contacto
+ *
+ * Va acá y no en el CSS del bloque porque la ruta del ícono es relativa a
+ * este archivo (el CSS del bloque se compila en /build). La forma, el tamaño
+ * y la posición están en src/blocks/formulario-contacto/style.scss.
+ * ------------------------------------------------------------------------- */
+
+.wp-block-grivalmar-formulario-contacto__selector::after {
+	-webkit-mask: url(../icons/chevron-abajo.svg) center / contain no-repeat;
+	mask: url(../icons/chevron-abajo.svg) center / contain no-repeat;
+}
+
+/* -------------------------------------------------------------------------
+ * Separador: línea fina, como las demás líneas del sitio
+ *
+ * WordPress lo dibuja con un borde de 2 px y el bloque no tiene opción de
+ * grosor. El color sigue siendo el que se elige en el editor.
+ * ------------------------------------------------------------------------- */
+
+.wp-block-separator:not(.is-style-dots) {
+	border-top-width: var(--wp--custom--separador--grosor);
 }

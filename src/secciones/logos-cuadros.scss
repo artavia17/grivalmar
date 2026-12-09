@@ -1,0 +1,57 @@
+// Grupo "Logos en cuadros" (styles/blocks/grupo-logos-cuadros.json,
+// 09/12/2026): logos de aliados (bloques Imagen) en cuadros iguales,
+// centrados, como el final de "Alianzas comerciales". En el Figma son cuadros
+// de ~136 px separados ~64 (marcadores grises: por ahora van logos de Grillo
+// MÁS de ejemplo, pedido del usuario). El grupo es flex con salto de línea y
+// centrado (en el pattern); la variación trae el espacio entre cuadros,
+// logosCuadros.separacion (spacing-60).
+// - Cada logo ocupa un cuadro (aspect-ratio 1) y se ajusta adentro sin
+//   recortarse (object-fit: contain), así logos de distinta proporción quedan
+//   alineados. El ancho que se le dé en el editor no cuenta: manda el cuadro.
+// - Cuántos por fila: logosCuadros.porFila (3) en mobile (elegido por el
+//   usuario el 09/12/2026: "grilla de 3 + 2"; con cinco, tres arriba y dos
+//   abajo, centrados) y logosCuadros.porFilaTablet (5) desde tablet, como el
+//   Figma de escritorio (antes, en tablet entraban cuatro y el quinto quedaba
+//   solo abajo). Cada cuadro mide la fila menos los espacios, dividido por
+//   esa cantidad (90 px en 390, 111 en 820), como mucho logosCuadros.lado.
+//   Si hay más logos que lugares, siguen en otra fila, centrados y del mismo
+//   tamaño.
+.wp-block-group.is-style-logos-cuadros {
+	--grivalmar-por-fila: var(--wp--custom--logos-cuadros--por-fila);
+	--grivalmar-separacion: var(--wp--custom--logos-cuadros--separacion);
+	justify-content: center;
+
+	> .wp-block-image {
+		flex: 0 0 calc((100% - (var(--grivalmar-por-fila) - 1) * var(--grivalmar-separacion)) / var(--grivalmar-por-fila));
+		max-inline-size: var(--wp--custom--logos-cuadros--lado);
+		margin: 0;
+
+		img {
+			display: block;
+			inline-size: 100%;
+			block-size: auto;
+			aspect-ratio: 1;
+			object-fit: contain;
+		}
+	}
+}
+
+@media (--tablet) {
+
+	.wp-block-group.is-style-logos-cuadros {
+		--grivalmar-por-fila: var(--wp--custom--logos-cuadros--por-fila-tablet);
+	}
+}
+
+// Laptop y desktop (elegido por el usuario el 09/12/2026: "logos más
+// separados"): en el Figma de 1920 los cuadros (~134 px) van a ~65 px; con
+// spacing-60 eran 56. Ahora logosCuadros.separacionEscritorio, 0,48 veces el
+// lado del cuadro (65 px). Pisa el espacio entre bloques del grupo (también
+// el que se elija en el editor) solo desde --desktop.
+@media (--desktop) {
+
+	.wp-block-group.is-style-logos-cuadros {
+		--grivalmar-separacion: var(--wp--custom--logos-cuadros--separacion-escritorio);
+		gap: var(--grivalmar-separacion);
+	}
+}

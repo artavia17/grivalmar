@@ -1,0 +1,162 @@
+// Grupo "Deslizable" (styles/blocks/grupo-deslizable.json, 08/12/2026): un
+// grupo en grilla (por ejemplo, las tres tarjetas de "Soluciones") que en
+// mobile se vuelve un slider. Elegido por el usuario: "con profundidad" y
+// "puntos debajo". La variación solo trae el espacio entre las tarjetas
+// (spacing-40). Desde tablet es la grilla de WordPress, con las columnas que
+// se elijan en el bloque.
+// Mobile:
+// - Una sola fila que se desliza con el dedo. Cada tarjeta mide el ancho del
+//   contenido, así queda alineada con el menú y el resto de la página de los
+//   dos lados (pedido del usuario, 09/12/2026: "el card no se ve simétrico
+//   con el menú"), y se acomoda sola al centro (scroll-snap). Sin barra de
+//   desplazamiento.
+// - De borde a borde de la pantalla, como las pestañas de "Producto
+//   estrella": la fila ocupa también el margen lateral de la página y su
+//   relleno lo devuelve. Las vecinas asoman en ese margen: por eso en mobile
+//   van separadas deslizable.separacion (spacing-20), más chico que el
+//   margen, en vez del espacio de la variación.
+// - Profundidad: la tarjeta del centro queda entera y las de los costados se
+//   ven más bajas (recortadas deslizable.recorte arriba y abajo: al 90 % del
+//   alto) y más oscuras (deslizable.brillo) a medida que se alejan, y vuelven
+//   a crecer al llegar al centro. Es una animación ligada al deslizamiento
+//   (animation-timeline: view()), sin JavaScript. Si el navegador no la
+//   soporta, o con "reducir movimiento", todas quedan iguales.
+//   Recortadas y no achicadas (09/12/2026): el imán del deslizamiento mide
+//   las tarjetas con sus transformaciones, y una vecina achicada hacia el
+//   borde que asoma tenía el centro corrido; al tocar un punto, o al soltar a
+//   mitad de camino, la tarjeta terminaba 17 px fuera de lugar. El recorte no
+//   cambia la caja. Lleva el radio de las tarjetas (deslizable.radio, el de
+//   "Tarjeta con foto") y, en el centro, deja deslizable.holgura de más para
+//   que no corte el borde de foco.
+// - Puntos (deslizable.js, decorativos: los lectores de pantalla recorren las
+//   tarjetas y el teclado llega a cada enlace). Tocar un punto lleva a su
+//   tarjeta. Sin píldora que viaje (pedido del usuario, 09/12/2026: "que se
+//   vaya estirando cada círculo"): el punto de la tarjeta del centro es una
+//   píldora azul (deslizable.punto.pildora) y, mientras se desliza, el de la
+//   que llega se va estirando y pintando de azul y el de la que se va se
+//   encoge hasta volver a círculo, al ritmo del dedo, sin tiempo propio.
+//   deslizable.js pone en --grivalmar-progreso cuánto se deslizó la fila,
+//   contado en tarjetas (0,5 = a mitad de camino entre la primera y la
+//   segunda); cada punto calcula su peso (1 si su tarjeta está en el centro,
+//   0 a una tarjeta o más) y con eso su largo y su color. Quietos, todos
+//   quedan a deslizable.punto.separacion (8 px).
+// - Cada botón mide el punto más una separación de ancho por
+//   deslizable.punto.toque (24 px) de alto, así no se pisan.
+
+// iPad parado (elegido por el usuario el 09/12/2026: "dos arriba y una ancha
+// abajo"): dos columnas; si la última tarjeta queda sola, ocupa la fila
+// entera y deja de lado su proporción para tomar el alto de la fila (todas
+// las filas miden lo mismo: grid-auto-rows 1fr). Su texto mide lo mismo que
+// el de las tarjetas de arriba (media fila, menos el espacio entre columnas
+// y el relleno de la tarjeta, --grivalmar-relleno), así queda alineado con
+// el texto de la de la izquierda.
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-style-deslizable.is-layout-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: 1fr;
+
+		> :last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+			aspect-ratio: auto;
+
+			> :not(.wp-block-grivalmar-imagen-responsive) {
+				max-inline-size: calc((100% - var(--wp--preset--spacing--40)) / 2 - var(--grivalmar-relleno));
+			}
+		}
+	}
+}
+
+.grivalmar-deslizable__puntos {
+	display: none;
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-deslizable.is-layout-grid {
+		position: relative;
+		grid-template-columns: none;
+		grid-auto-columns: 100%;
+		grid-auto-flow: column;
+		column-gap: var(--wp--custom--deslizable--separacion);
+		margin-inline: calc(-1 * var(--wp--style--root--padding-left)) calc(-1 * var(--wp--style--root--padding-right));
+		padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: var(--wp--style--root--padding-left) var(--wp--style--root--padding-right);
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		> * {
+			scroll-snap-align: center;
+		}
+	}
+
+	@supports (animation-timeline: view()) {
+
+		@media (prefers-reduced-motion: no-preference) {
+
+			.wp-block-group.is-style-deslizable.is-layout-grid > * {
+				animation: grivalmar-deslizable-profundidad linear both;
+				animation-timeline: view(inline);
+			}
+		}
+	}
+
+	.grivalmar-deslizable__puntos {
+		display: flex;
+		inline-size: max-content;
+
+		// Va después de la fila, dentro de la sección: la regla del espacio
+		// entre bloques de WordPress (0,1,0) le pondría otro margen.
+		&.grivalmar-deslizable__puntos {
+			margin-block-start: var(--wp--custom--deslizable--punto--aire);
+			margin-inline: auto;
+		}
+	}
+
+	// Peso: 1 con su tarjeta en el centro y baja hasta 0 a una tarjeta de
+	// distancia (1 menos la distancia, sin pasar de 0).
+	.grivalmar-deslizable__punto {
+		--grivalmar-peso: max(0, 1 - max(var(--grivalmar-progreso, 0) - var(--grivalmar-posicion, 0), var(--grivalmar-posicion, 0) - var(--grivalmar-progreso, 0)));
+		display: grid;
+		place-items: center;
+		block-size: var(--wp--custom--deslizable--punto--toque);
+		margin: 0;
+		padding-block: 0;
+		padding-inline: calc(var(--wp--custom--deslizable--punto--separacion) / 2);
+		border: 0;
+		background: none;
+		cursor: pointer;
+
+		&::before {
+			content: "";
+			inline-size: calc(var(--wp--custom--deslizable--punto--tamano) + (var(--wp--custom--deslizable--punto--pildora) - var(--wp--custom--deslizable--punto--tamano)) * var(--grivalmar-peso));
+			block-size: var(--wp--custom--deslizable--punto--tamano);
+			border-radius: var(--wp--custom--radio--pildora);
+			background-color: color-mix(in srgb, var(--wp--custom--deslizable--punto--color-activo) calc(var(--grivalmar-peso) * 100%), var(--wp--custom--deslizable--punto--color));
+		}
+	}
+}
+
+// Alto y brillo completos en el centro (del 40 al 60 % del recorrido de la
+// tarjeta por la fila; quieta, cada tarjeta queda en el 50 %) y los mínimos
+// en los bordes.
+@keyframes grivalmar-deslizable-profundidad {
+
+	0%,
+	100% {
+		filter: brightness(var(--wp--custom--deslizable--brillo));
+		clip-path: inset(var(--wp--custom--deslizable--recorte) 0 round var(--wp--custom--deslizable--radio));
+	}
+
+	40%,
+	60% {
+		filter: none;
+		clip-path: inset(calc(-1 * var(--wp--custom--deslizable--holgura)) round calc(var(--wp--custom--deslizable--radio) + var(--wp--custom--deslizable--holgura)));
+	}
+}

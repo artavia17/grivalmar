@@ -1,0 +1,17 @@
+/**
+ * Grupo "Panel" (styles/blocks/grupo-panel.json): tarjeta blanca de un
+ * formulario.
+ *
+ * Laptop y escritorio (09/12/2026, elegido por el usuario: "relleno del
+ * formulario como el Figma"): el relleno pasa a `panel.escritorio.relleno`,
+ * que en el Figma es el 6,7 % del ancho de la tarjeta (44 px en 1920): 36 en
+ * 1280, 38 en 1440 y 44 desde 1920. Si el editor le pone un relleno propio,
+ * manda el del editor.
+ */
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-panel {
+		padding: var(--wp--custom--panel--escritorio--relleno);
+	}
+}

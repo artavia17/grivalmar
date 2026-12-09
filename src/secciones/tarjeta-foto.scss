@@ -1,0 +1,200 @@
+// Grupo "Tarjeta con foto" (styles/blocks/grupo-tarjeta-foto.json,
+// 08/12/2026): tarjeta con una foto de fondo, un degradado oscuro que sube
+// desde abajo y el texto encima, abajo a la izquierda, como las tarjetas de
+// "Soluciones" (patterns/soluciones.php). La variación trae el fondo (oscuro,
+// por si la foto tarda), el color del texto, el radio (tarjetaFoto.radio,
+// 16 px, como el Figma: las tarjetas grandes usan 24), el relleno y el
+// espacio entre bloques. Acá va la estructura:
+// - Mide como mínimo tarjetaFoto.proporcion (16 / 15, la de las fotos del
+//   Figma); si el texto no entra (en 320 px), crece. Por eso la tarjeta no
+//   lleva overflow: hidden (con él, aspect-ratio deja de crecer con el
+//   contenido y el título quedaba cortado arriba): recortan la foto y el
+//   degradado, con el radio de la tarjeta.
+// - La foto (el primer bloque Imagen responsive) cubre toda la tarjeta, detrás
+//   del texto, recortada sin deformarse.
+// - El degradado (tarjetaFoto.degradado) se mide desde abajo en rem, no en
+//   porcentaje del alto, así cubre siempre el texto: en un teléfono el texto
+//   ocupa más de la mitad de la tarjeta y con el degradado del Figma (de
+//   transparente en el 35 % a 90 % abajo) el título quedaba sobre la foto casi
+//   sin oscurecer.
+// - Toda la tarjeta se puede tocar (elegido por el usuario el 08/12/2026): el
+//   enlace del párrafo "Enlace con flecha" se extiende sobre la tarjeta con un
+//   ::before. Sigue siendo un solo enlace, así los lectores de pantalla no lo
+//   repiten. El foco se marca en el borde de la tarjeta.
+// - En tablet el relleno baja a tarjetaFoto.rellenoTablet (spacing-40, unos
+//   20 a 24 px en vez de 33 a 47): con las tarjetas de 300 px el texto
+//   ocupaba casi toda la tarjeta y la foto no se veía (09/12/2026).
+// - Laptop y desktop (elegido por el usuario el 09/12/2026: "escala como las
+//   otras" y, en 1920, "como el Figma"): la letra sigue la escala de las
+//   otras secciones y crece hasta el Figma en 1920: título
+//   tarjetaFoto.escritorio.titulo (20 px en 1200 a 26 en 1920), texto
+//   escritorio.texto (16 a 18) y "Ver soluciones" escritorio.enlace (16). El
+//   bloque de texto es compacto, como el Figma: renglones del texto a
+//   escritorio.alturaLinea (1,5), enlace a alturaLineaEnlace (1,2) y
+//   escritorio.separacion (8 px) entre título, texto y enlace. El relleno,
+//   tarjetaFoto.escritorio.relleno, va de 24 px en 1280 a 30 en 1920 (en el
+//   Figma, el 6 % del ancho de la tarjeta; antes eran 48).
+// - Tarjetas en fila (iPad acostado y desde laptop; elegido por el usuario el
+//   09/12/2026: "todo alineado"): los títulos, los textos y los enlaces de
+//   las tarjetas de una misma fila quedan a la misma altura entre sí, con
+//   subgrid. Cada tarjeta ocupa cuatro filas de la grilla de afuera (aire,
+//   título, texto y enlace) y las comparte con sus vecinas, así cada fila
+//   mide lo que el más largo. El título va al pie de su fila (pegado a su
+//   texto, si otro título ocupa dos renglones) y, si un texto es más corto,
+//   el aire queda entre el texto y el enlace. La fila del aire es 1fr: toma
+//   lo que sobra para que la tarjeta mida su proporción. Una subgrilla no
+//   aporta su propio alto, así que la proporción la da un ::after vacío que
+//   ocupa las cuatro filas (con margen negativo del relleno, para medir la
+//   tarjeta entera); si el texto no entra, la tarjeta crece igual. Supone
+//   que la tarjeta termina en título, texto y enlace (los tres últimos
+//   bloques), como en "Soluciones".
+.wp-block-group.is-style-tarjeta-foto {
+	--grivalmar-relleno: var(--wp--custom--tarjeta-foto--relleno);
+	--grivalmar-separacion: var(--wp--custom--tarjeta-foto--separacion);
+	position: relative;
+	z-index: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: var(--wp--custom--tarjeta-foto--proporcion);
+	// En una grilla, un elemento con aspect-ratio no se estira solo: sin esto,
+	// si una tarjeta crece por su texto, las otras de la fila quedan más bajas.
+	// Se estira en los dos sentidos: estirada solo a lo alto, el ancho salía
+	// de la proporción y se pasaba de su columna.
+	place-self: stretch;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background: var(--wp--custom--tarjeta-foto--degradado);
+		pointer-events: none;
+	}
+
+	> .wp-block-grivalmar-imagen-responsive {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		margin: 0;
+		border-radius: inherit;
+		overflow: hidden;
+
+		picture,
+		img {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+		}
+
+		img {
+			object-fit: cover;
+		}
+	}
+
+	// La foto no ocupa lugar: el primer bloque de texto no lleva el espacio
+	// entre bloques arriba.
+	> .wp-block-grivalmar-imagen-responsive + * {
+		margin-block-start: 0;
+	}
+
+	.is-style-enlace-flecha a {
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	&:has(.is-style-enlace-flecha a:focus-visible) {
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: var(--wp--custom--foco--separacion);
+	}
+}
+
+@media (--tablet) and (not (--desktop)) {
+
+	.wp-block-group.is-style-tarjeta-foto {
+		--grivalmar-relleno: var(--wp--custom--tarjeta-foto--relleno-tablet);
+		padding: var(--grivalmar-relleno);
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-tarjeta-foto {
+		--grivalmar-relleno: var(--wp--custom--tarjeta-foto--escritorio--relleno);
+		--grivalmar-separacion: var(--wp--custom--tarjeta-foto--escritorio--separacion);
+		padding: var(--grivalmar-relleno);
+
+		h3 {
+			font-size: var(--wp--custom--tarjeta-foto--escritorio--titulo);
+		}
+
+		p {
+			font-size: var(--wp--custom--escritorio--texto);
+			line-height: var(--wp--custom--tarjeta-foto--escritorio--altura-linea);
+		}
+
+		.is-style-enlace-flecha {
+			font-size: var(--wp--custom--tarjeta-foto--escritorio--enlace);
+			line-height: var(--wp--custom--tarjeta-foto--escritorio--altura-linea-enlace);
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.is-layout-grid:has(> .wp-block-group.is-style-tarjeta-foto) {
+		grid-template-rows: none;
+		grid-auto-rows: 1fr auto auto auto;
+	}
+
+	.is-layout-grid > .wp-block-group.is-style-tarjeta-foto {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: var(--grivalmar-separacion);
+		aspect-ratio: auto;
+
+		// El texto en la misma columna: el ::after ya ocupa las cuatro filas y,
+		// sin columna fija, el texto se iría a una segunda. La foto no: con
+		// una ubicación en la grilla, su caja absoluta se mediría desde esa
+		// celda (sin el relleno) y no cubriría la tarjeta entera.
+		> :not(.wp-block-grivalmar-imagen-responsive) {
+			grid-column: 1;
+			margin-block: 0;
+		}
+
+		&::after {
+			content: "";
+			grid-row: 1 / -1;
+			grid-column: 1;
+			// Con aspect-ratio, un elemento de grilla no se estira solo a lo
+			// ancho: se estira explícito y el alto sale de la proporción.
+			place-self: start stretch;
+			aspect-ratio: var(--wp--custom--tarjeta-foto--proporcion);
+			margin: calc(-1 * var(--grivalmar-relleno));
+			pointer-events: none;
+		}
+
+		> :nth-last-child(3) {
+			grid-row: 2;
+			align-self: end;
+		}
+
+		> :nth-last-child(2) {
+			grid-row: 3;
+		}
+
+		> :last-child {
+			grid-row: 4;
+		}
+	}
+}

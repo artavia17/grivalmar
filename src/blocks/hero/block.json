@@ -6,10 +6,15 @@
 	"title": "Hero",
 	"category": "grivalmar",
 	"icon": "cover-image",
-	"description": "Portada a ancho completo: foto de fondo por dispositivo, capa de color y contenido en dos columnas (marca, título, texto y botones).",
+	"description": "Portada a ancho completo con foto de fondo por dispositivo y capa de color. Dos diseños: \"Portada\" (marca, título, texto y botones en dos columnas) y \"Producto\" (logo e ilustración del producto, contenido y ficha de datos).",
 	"keywords": [ "portada", "banner", "hero", "encabezado", "fondo" ],
 	"textdomain": "grivalmar",
 	"attributes": {
+		"diseno": {
+			"type": "string",
+			"enum": [ "portada", "producto" ],
+			"default": "portada"
+		},
 		"imagen": {
 			"type": "object",
 			"default": {

@@ -44,6 +44,11 @@
 					"color": "#FFCC18"
 				},
 				{
+					"name": "Acento azul sobre oscuro",
+					"slug": "acento-azul-oscuro",
+					"color": "#6FA0FF"
+				},
+				{
 					"name": "Acción (botones)",
 					"slug": "accion",
 					"color": "#0C8843"
@@ -72,6 +77,21 @@
 					"name": "Texto suave sobre oscuro",
 					"slug": "texto-suave-oscuro",
 					"color": "#D5D5DD"
+				},
+				{
+					"name": "Superficie sobre oscuro",
+					"slug": "superficie-oscura",
+					"color": "#162645"
+				},
+				{
+					"name": "Naranja (página actual)",
+					"slug": "naranja",
+					"color": "#DD3600"
+				},
+				{
+					"name": "Error",
+					"slug": "error",
+					"color": "#B42318"
 				},
 				{
 					"name": "Borde",
@@ -141,6 +161,16 @@
 					"name": "3XL",
 					"slug": "80",
 					"size": "clamp(3.5rem, 1.57rem + 7.9vw, 7.5rem)"
+				},
+				{
+					"name": "Sección",
+					"slug": "seccion",
+					"size": "min(var(--wp--preset--spacing--70), 3rem)"
+				},
+				{
+					"name": "Sección con fondo",
+					"slug": "seccion-fondo",
+					"size": "calc(var(--wp--preset--spacing--seccion) + var(--wp--preset--spacing--40))"
 				}
 			]
 		},
@@ -293,6 +323,12 @@
 				},
 				"mobile": {
 					"anchoLogo": "10rem"
+				},
+				"producto": {
+					"logo": "9.5rem",
+					"proporcionIlustracion": "1977 / 1436",
+					"fundido": "linear-gradient(to bottom, #000 40%, transparent 98%)",
+					"solapeInsignia": "1rem"
 				}
 			},
 			"lectura": {
@@ -313,7 +349,6 @@
 				"escritorio": {
 					"titulo": "min(var(--wp--custom--escritorio--titulo), 12cqi)",
 					"frase": "var(--wp--custom--escritorio--texto)",
-					"aire": "var(--wp--preset--spacing--50)",
 					"ancho": "var(--wp--custom--escritorio--ancho)",
 					"rellenoColumna": "var(--wp--preset--spacing--20)"
 				}
@@ -391,6 +426,170 @@
 			"cierre": {
 				"separacion": "calc(1.5 * var(--wp--preset--spacing--40))"
 			},
+			"tarjetaFoto": {
+				"radio": "1rem",
+				"proporcion": "16 / 15",
+				"relleno": "var(--wp--preset--spacing--50)",
+				"rellenoTablet": "var(--wp--preset--spacing--40)",
+				"escritorio": {
+					"relleno": "clamp(1.5rem, 0.75rem + 0.9375vw, 1.875rem)",
+					"titulo": "clamp(1.25rem, 0.625rem + 0.8333vw, 1.625rem)",
+					"alturaLinea": "1.5",
+					"enlace": "var(--wp--preset--font-size--small)",
+					"alturaLineaEnlace": "1.2",
+					"separacion": "var(--wp--preset--spacing--20)"
+				},
+				"separacion": "var(--wp--preset--spacing--30)",
+				"texto": "var(--wp--preset--color--texto-suave-oscuro)",
+				"degradado": "linear-gradient(to top, color-mix(in srgb, var(--wp--preset--color--contraste) 90%, transparent), color-mix(in srgb, var(--wp--preset--color--contraste) 75%, transparent) 12rem, transparent 20rem)"
+			},
+			"deslizable": {
+				"separacion": "var(--wp--preset--spacing--20)",
+				"recorte": "5%",
+				"radio": "var(--wp--custom--tarjeta-foto--radio)",
+				"holgura": "calc(var(--wp--custom--foco--ancho) + var(--wp--custom--foco--separacion))",
+				"brillo": "0.6",
+				"punto": {
+					"tamano": "0.5rem",
+					"toque": "1.5rem",
+					"separacion": "var(--wp--preset--spacing--20)",
+					"pildora": "calc(2 * var(--wp--custom--deslizable--punto--tamano) + var(--wp--custom--deslizable--punto--separacion))",
+					"aire": "var(--wp--preset--spacing--40)",
+					"color": "color-mix(in srgb, var(--wp--preset--color--texto-suave) 45%, transparent)",
+					"colorActivo": "var(--wp--preset--color--acento-claro)"
+				}
+			},
+			"tarjetaOscura": {
+				"radio": "var(--wp--custom--tarjeta--radio)",
+				"rellenoBloque": "var(--wp--preset--spacing--70)",
+				"rellenoLados": "var(--wp--preset--spacing--50)",
+				"separacion": "var(--wp--preset--spacing--60)",
+				"acento": "var(--wp--preset--color--acento-azul-oscuro)",
+				"escritorio": {
+					"titulo": "var(--wp--custom--mensaje--titulo)",
+					"alturaLinea": "var(--wp--custom--encabezado--altura-linea)",
+					"interletrado": "-0.03em",
+					"separacion": "var(--wp--preset--spacing--50)",
+					"separacionLogos": "calc(var(--wp--custom--tarjeta-oscura--escritorio--titulo) * 1.5)"
+				}
+			},
+			"separador": {
+				"grosor": "1px"
+			},
+			"textoFormulario": {
+				"medida": "var(--wp--custom--mensaje--medida-tablet)",
+				"escritorio": {
+					"proporcionTexto": "620",
+					"proporcionFormulario": "655",
+					"separacion": "clamp(var(--wp--preset--spacing--70), 3rem + 2.5vw, 6rem)",
+					"tituloFormulario": "clamp(var(--wp--preset--font-size--large), 0.875rem + 0.78125vw, 1.8125rem)"
+				}
+			},
+			"pie": {
+				"linea": "color-mix(in srgb, currentcolor 35%, transparent)",
+				"texto": "var(--wp--preset--font-size--small)",
+				"derechos": "var(--wp--preset--font-size--x-small)",
+				"rellenoAbajo": "var(--wp--preset--spacing--50)",
+				"escritorio": {
+					"rellenoAbajo": "calc(var(--wp--preset--spacing--50) - var(--wp--preset--spacing--20))",
+					"anchoMensaje": "33.4%",
+					"logo": "min(15.5vw - 0.93rem, 14.875rem)"
+				}
+			},
+			"panel": {
+				"escritorio": {
+					"relleno": "clamp(2.25rem, 1.25rem + 1.25vw, 2.75rem)"
+				},
+				"radio": "var(--wp--custom--tarjeta--radio)",
+				"relleno": "var(--wp--preset--spacing--50)",
+				"separacion": "var(--wp--preset--spacing--40)"
+			},
+			"formulario": {
+				"separacion": "var(--wp--preset--spacing--40)",
+				"separacionColumnas": "var(--wp--preset--spacing--40)",
+				"separacionEtiqueta": "var(--wp--preset--spacing--20)",
+				"etiqueta": {
+					"tamano": "var(--wp--preset--font-size--small)",
+					"peso": "600",
+					"alturaLinea": "1.4"
+				},
+				"campo": {
+					"alto": "max(var(--wp--custom--toque--minimo), 3rem)",
+					"relleno": "var(--wp--preset--spacing--30)",
+					"rellenoBloque": "var(--wp--preset--spacing--20)",
+					"tamano": "var(--wp--preset--font-size--medium)",
+					"alturaLinea": "1.5",
+					"fondo": "var(--wp--preset--color--superficie)",
+					"fondoFoco": "var(--wp--preset--color--base)",
+					"borde": "1px solid var(--wp--preset--color--borde)",
+					"bordeHover": "var(--wp--preset--color--texto-suave)",
+					"radio": "0.5rem",
+					"altoTexto": "8rem",
+					"icono": "1.25rem"
+				},
+				"requerido": "var(--wp--preset--color--error)",
+				"error": {
+					"color": "var(--wp--preset--color--error)",
+					"tamano": "var(--wp--preset--font-size--x-small)"
+				},
+				"exito": "var(--wp--preset--color--accion)",
+				"escritorio": {
+					"campo": "var(--wp--custom--escritorio--texto)",
+					"alto": "clamp(3rem, 2.375rem + 0.78125vw, 3.3125rem)",
+					"separacionColumnas": "calc(var(--wp--preset--spacing--40) - var(--wp--preset--spacing--10))"
+				},
+				"casilla": {
+					"tamano": "1.25rem",
+					"peso": "400"
+				},
+				"boton": {
+					"fondo": "var(--wp--preset--color--primario)",
+					"texto": "var(--wp--preset--color--base)",
+					"opacidadEnviando": "0.7"
+				}
+			},
+			"perfiles": {
+				"linea": "1px solid color-mix(in srgb, currentColor 16%, transparent)",
+				"relleno": "var(--wp--custom--filas--relleno)",
+				"titulo": "var(--wp--custom--filas--titulo)",
+				"alturaLineaTitulo": "1.3",
+				"separacionTexto": "var(--wp--preset--spacing--20)",
+				"separacionLista": "var(--wp--preset--spacing--40)",
+				"separacionItems": "var(--wp--preset--spacing--10)",
+				"columnas": {
+					"plantilla": "minmax(0, 1fr) minmax(max-content, 1fr)",
+					"separacion": "var(--wp--preset--spacing--50)"
+				},
+				"escritorio": {
+					"titulo": "var(--wp--custom--filas--escritorio--titulo)",
+					"texto": "var(--wp--custom--escritorio--texto)",
+					"alturaLineaLista": "1.7",
+					"separacionItems": "0"
+				}
+			},
+			"llamado": {
+				"separacion": "var(--wp--preset--spacing--40)",
+				"escritorio": {
+					"aire": "calc(var(--wp--preset--spacing--70) - var(--wp--preset--spacing--20))",
+					"separacion": "calc(var(--wp--preset--spacing--40) + var(--wp--preset--spacing--20))"
+				}
+			},
+			"logosCuadros": {
+				"lado": "8.5rem",
+				"porFila": "3",
+				"porFilaTablet": "5",
+				"separacionEscritorio": "calc(var(--wp--custom--logos-cuadros--lado) * 0.48)",
+				"separacion": "var(--wp--preset--spacing--60)"
+			},
+			"logos": {
+				"separacion": "var(--wp--preset--spacing--60)",
+				"proporcion": "14.1",
+				"medida": "calc(var(--wp--preset--font-size--x-large) * var(--wp--custom--logos--proporcion))"
+			},
+			"enlaceFlecha": {
+				"separacion": "var(--wp--preset--spacing--20)",
+				"desplazamiento": "0.25em"
+			},
 			"mensaje": {
 				"titulo": "min(var(--wp--custom--escritorio--titulo), var(--wp--preset--font-size--xx-large))",
 				"alturaLinea": "var(--wp--custom--encabezado--altura-linea)",
@@ -439,10 +638,16 @@
 					"ancho": "1rem",
 					"grosor": "0.09375rem",
 					"separacion": "0.21875rem"
-				}
+				},
+				"enlaceActual": "var(--wp--preset--color--naranja)"
 			},
 			"toque": {
 				"minimo": "2.75rem"
+			},
+			"dato": {
+				"radio": "1rem",
+				"relleno": "var(--wp--preset--spacing--40)",
+				"separacion": "var(--wp--preset--spacing--10)"
 			}
 		}
 	},

@@ -20,7 +20,8 @@
  * 3. Píldora que se arrastra en la barra. Una sola píldora (un <span> que se
  *    agrega a la barra) se desliza al enlace que está bajo el cursor o tiene
  *    el foco. Al salir de la barra, o al pasar por el logo, el idioma o
- *    Contacto, se desvanece; si un enlace es la página actual, vuelve a él.
+ *    Contacto, se desvanece. La página actual no lleva píldora: se marca en
+ *    naranja (cabecera.scss), como el Figma (09/12/2026).
  *    El idioma no tiene píldora (pedido del usuario). Solo con mouse o trackpad (hover: hover). El script pone la
  *    posición y el tamaño del texto; la forma, el color y los tiempos están
  *    en cabecera.scss y theme.json. Sin el script, cada enlace tiene su
@@ -122,20 +123,9 @@ const conMouse = window.matchMedia( '(hover: hover)' );
  * @param {Element|null} elemento Enlace.
  */
 function moverPildora( estado, elemento ) {
-	const { barra, pildora, enlaces } = estado;
+	const { barra, pildora } = estado;
 
 	if ( ! elemento ) {
-		const actual = enlaces.find(
-			( enlace ) =>
-				enlace.getAttribute( 'aria-current' ) === 'page' &&
-				enlace.getClientRects().length
-		);
-
-		if ( actual ) {
-			moverPildora( estado, actual );
-			return;
-		}
-
 		pildora.classList.remove( 'is-visible' );
 		estado.ocultaDesde = Date.now();
 		return;

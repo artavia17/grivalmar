@@ -1,0 +1,138 @@
+/**
+ * Grupo "Pie" (styles/blocks/grupo-pie.json): el pie de página (pattern
+ * grivalmar/pie). La variación trae el fondo `primario`, el texto blanco y los
+ * enlaces sin subrayado (subrayados al pasar el cursor o con el foco).
+ *
+ * - La línea antes de los derechos es el color del texto al 35 %
+ *   (`pie.linea`): en el Figma, #697CA3 sobre #0D2E6B.
+ * - Mobile (elegido por el usuario el 09/12/2026: "apilado, a la
+ *   izquierda"): las columnas se apilan (WordPress) y el botón va a todo el
+ *   ancho, como en el hero y las tarjetas.
+ * - Tablet parado (elegido por el usuario el 09/12/2026: "marca y oficinas
+ *   arriba, mensaje abajo"): con tres columnas de ~209 px el mensaje iba en 10
+ *   renglones y el botón se partía. Las Columnas pasan a una grilla de dos:
+ *   arriba la marca (1.ª columna) y las oficinas (3.ª); abajo, a lo ancho, el
+ *   mensaje (2.ª), de lado a lado (pedido del usuario: primero iba a 50ch,
+ *   unos 540 px) y el botón de su tamaño. Depende del orden de las columnas:
+ *   si se reordenan en el editor, cambia la grilla.
+ * - Tablet acostado y desde laptop ("tres columnas, mensaje centrado"): las
+ *   tres columnas del Figma, con el mensaje y el botón centrados en la del
+ *   medio.
+ * - Laptop y escritorio (09/12/2026, el usuario eligió las tres diferencias
+ *   con el Figma que se le mostraron): las Columnas pasan a una grilla
+ *   `1fr | pie.escritorio.anchoMensaje (33,4 %) | 1fr`: el mensaje mide un
+ *   tercio del pie y queda centrado en la franja, y marca y oficinas miden lo
+ *   mismo a cada lado, a la misma distancia del mensaje (simétricas; 73 % del
+ *   ancho en 1280). Primero las oficinas iban contra el borde derecho, como
+ *   el Figma (~80 %), y el usuario las vio "muy estrechas": eligió
+ *   "simétrica con la marca". El logo mide el 15,5 %
+ *   del ancho del pie, como el Figma (`pie.escritorio.logo`: 183 px en 1280,
+ *   208 en 1440, 238 desde ~1630), más grande que el de la cabecera (175).
+ * - Letra del pie (09/12/2026, elegido por el usuario: "16 px en todas"): la
+ *   frase de la marca y el mensaje van en `pie.texto` (`small`: 15 px en el
+ *   teléfono, 16 desde ~1200) y los derechos en `pie.derechos` (`x-small`,
+ *   13), en todas las pantallas: un paso debajo de los párrafos del contenido
+ *   (18 en 1920). Se probó hacerlos crecer hasta el Figma (18, 15 y 14,5 en
+ *   1920) y al usuario el texto le pareció muy grande. No volver a agrandarlos.
+ * - Relleno de abajo: `pie.rellenoAbajo` (`spacing-50`) y desde laptop
+ *   `pie.escritorio.rellenoAbajo` (40 px, como el Figma); por eso el grupo no
+ *   tiene relleno abajo en el pattern.
+ * - Pegado a una franja de color: si la página termina con una sección a
+ *   todo el ancho con fondo (como "Contacto"), el pie no deja el espacio entre
+ *   bloques de WordPress (16 a 24 px), que quedaba como una tira blanca entre
+ *   las dos franjas. Si la página termina con texto, el espacio se mantiene.
+ *   Solo en el sitio (no en el editor), como la cabecera con el hero.
+ */
+
+.wp-site-blocks:not(.is-root-container) > main:has(> .wp-block-post-content > .alignfull.has-background:last-child) + footer {
+	margin-block-start: 0;
+}
+
+.wp-block-group.is-style-pie .wp-block-separator {
+	color: var(--wp--custom--pie--linea);
+}
+
+.wp-block-group.is-style-pie {
+	padding-block-end: var(--wp--custom--pie--relleno-abajo);
+}
+
+// Frase de la marca y mensaje (sin tamaño elegido en el editor).
+.wp-block-group.is-style-pie > .wp-block-columns > .wp-block-column:is(:nth-child(1), :nth-child(2)) > p:not([class*="-font-size"]) {
+	font-size: var(--wp--custom--pie--texto);
+}
+
+.wp-block-group.is-style-pie .wp-block-grivalmar-derechos:not([class*="-font-size"]) {
+	font-size: var(--wp--custom--pie--derechos);
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-pie .wp-block-buttons {
+		flex-direction: column;
+		align-items: stretch;
+
+		> .wp-block-button,
+		> .wp-block-button > .wp-block-button__link {
+			width: 100%;
+		}
+	}
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-style-pie > .wp-block-columns {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-areas:
+			"marca oficinas"
+			"mensaje mensaje";
+
+		> .wp-block-column:nth-child(1) {
+			grid-area: marca;
+		}
+
+		> .wp-block-column:nth-child(2) {
+			grid-area: mensaje;
+		}
+
+		> .wp-block-column:nth-child(3) {
+			grid-area: oficinas;
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-group.is-style-pie > .wp-block-columns > .wp-block-column:nth-child(2) {
+		text-align: center;
+
+		// Renglones parejos, como todo texto centrado del sitio (theme.css):
+		// sin una palabra sola en el último.
+		> p {
+			text-wrap: balance;
+		}
+
+		> .wp-block-buttons {
+			justify-content: center;
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-pie > .wp-block-columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, var(--wp--custom--pie--escritorio--ancho-mensaje)) minmax(0, 1fr);
+
+	}
+
+	.wp-block-group.is-style-pie {
+		padding-block-end: var(--wp--custom--pie--escritorio--relleno-abajo);
+	}
+
+
+	.wp-block-group.is-style-pie .wp-block-site-logo img {
+		width: var(--wp--custom--pie--escritorio--logo);
+		height: auto;
+	}
+}

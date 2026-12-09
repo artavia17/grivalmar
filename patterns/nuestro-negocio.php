@@ -19,8 +19,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_attr__( 'Nuestro negocio', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-mensaje","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|70"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignwide is-style-mensaje" style="padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"textColor":"acento-claro"} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_attr__( 'Nuestro negocio', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-mensaje","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|seccion"},"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignwide is-style-mensaje" style="padding-bottom:var(--wp--preset--spacing--seccion)"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}},"textColor":"acento-claro"} -->
 <h2 class="wp-block-heading has-text-align-center has-acento-claro-color has-text-color"><?php echo esc_html__( 'Nuestro negocio es que el tuyo siga en marcha.', 'grivalmar' ); ?></h2>
 <!-- /wp:heading -->
 

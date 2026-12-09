@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Dato",
+	"slug": "dato",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|superficie-oscura",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": "var(--wp--custom--dato--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--dato--relleno)",
+				"right": "var(--wp--custom--dato--relleno)",
+				"bottom": "var(--wp--custom--dato--relleno)",
+				"left": "var(--wp--custom--dato--relleno)"
+			},
+			"blockGap": "var(--wp--custom--dato--separacion)"
+		},
+		"blocks": {
+			"core/paragraph": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		}
+	}
+}

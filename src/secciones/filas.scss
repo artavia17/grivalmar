@@ -98,19 +98,13 @@
 //   y lo que sobra queda entre el título y el texto. Mide siempre lo mismo
 //   (inline-size 100 % con el tope), así el borde izquierdo de los textos
 //   coincide en todos los puntos aunque alguno sea corto.
-// - Ancho de la lista: como mucho escritorio.ancho (1424 px, el de la fila de
-//   Diferenciales: 56 px más adentro que la tarjeta de cada lado; en el Figma
-//   la lista mide 1378). Solo se nota desde unos 1520 px. El segundo selector
-//   le gana a la regla de WordPress para el ancho amplio
-//   (.is-layout-constrained > .alignwide), que tiene la misma especificidad
-//   que el primero y se imprime después.
+// - Ancho de la lista: el ancho amplio del sitio (1536 px), el de la barra
+//   del menú y las tarjetas: sus líneas empiezan y terminan donde la barra.
+//   Entre el 07/12 y el 09/12/2026 midió como mucho escritorio.ancho (1424,
+//   el de la fila de Diferenciales y más cerca del Figma, 1378); al verla 56
+//   px más adentro que la barra de cada lado, el usuario pidió alinearla
+//   ("no se está ajustando al nav"). No volver a angostarla.
 @media (--desktop) {
-
-	.wp-block-group.is-style-filas,
-	.is-layout-constrained > .wp-block-group.is-style-filas {
-		max-inline-size: var(--wp--custom--escritorio--ancho);
-		margin-inline: auto;
-	}
 
 	.wp-block-group.is-style-filas > .wp-block-group {
 		grid-template-columns: var(--wp--custom--filas--columnas--plantilla-escritorio);

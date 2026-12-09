@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Panel",
+	"slug": "panel",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|texto"
+		},
+		"border": {
+			"radius": "var(--wp--custom--panel--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--panel--relleno)",
+				"right": "var(--wp--custom--panel--relleno)",
+				"bottom": "var(--wp--custom--panel--relleno)",
+				"left": "var(--wp--custom--panel--relleno)"
+			},
+			"blockGap": "var(--wp--custom--panel--separacion)"
+		}
+	}
+}

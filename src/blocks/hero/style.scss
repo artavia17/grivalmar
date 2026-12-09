@@ -2,8 +2,10 @@
 // - El fondo ocupa todo el ancho (align full); el contenido nunca pasa
 //   el ancho amplio (--wp--style--global--wide-size) y respeta el margen
 //   lateral global (--wp--style--root--padding-*).
-// - Las cuatro zonas internas están en orden fijo (templateLock "all"):
-//   1 Marca · 2 Título · 3 Texto · 4 Acciones.
+// - Las zonas internas están en orden fijo (templateLock "all"). Diseño
+//   "Portada": 1 Marca · 2 Título · 3 Texto · 4 Acciones; las reglas por
+//   posición de zona van con :not(.is-diseno-producto). Diseño "Producto"
+//   (1 Marca · 2 Contenido · 3 Ficha): al final del archivo.
 // - Breakpoints: (--tablet) y (--desktop) los reemplaza postcss.config.js
 //   con los valores de theme.json.
 
@@ -84,8 +86,11 @@
 
 	section.wp-block-grivalmar-hero {
 		--grivalmar-barra-admin: var(--wp-admin--admin-bar--height, 0rem);
-		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin));
 		padding-block: var(--wp--preset--spacing--60);
+	}
+
+	section.wp-block-grivalmar-hero:not(.is-diseno-producto) {
+		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin));
 	}
 
 	.wp-block-grivalmar-hero .wp-block-grivalmar-hero__contenido {
@@ -108,11 +113,12 @@
 			height: auto;
 		}
 
-		// Párrafos de la zona Texto: un punto más chicos. Si el editor les
-		// elige otro tamaño, manda el del editor.
-		> :nth-child(3) p:not(.is-style-eyebrow) {
-			font-size: var(--wp--preset--font-size--small);
-		}
+	}
+
+	// Párrafos de la zona Texto: un punto más chicos. Si el editor les elige
+	// otro tamaño, manda el del editor.
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido > :nth-child(3) p:not(.is-style-eyebrow) {
+		font-size: var(--wp--preset--font-size--small);
 	}
 }
 
@@ -131,7 +137,7 @@
 
 @media not all and (--tablet) {
 
-	section.wp-block-grivalmar-hero:has(+ .wp-block-group.is-style-tarjeta) {
+	section.wp-block-grivalmar-hero:not(.is-diseno-producto):has(+ .wp-block-group.is-style-tarjeta) {
 		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin) + var(--wp--custom--tarjeta--superposicion));
 	}
 }
@@ -145,12 +151,15 @@
 	.wp-block-grivalmar-hero__contenido {
 		row-gap: var(--wp--preset--spacing--60);
 
-		> * {
-			max-width: var(--wp--style--global--content-size);
-		}
-
 		h1 {
 			text-wrap: balance;
+		}
+	}
+
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
+
+		> * {
+			max-width: var(--wp--style--global--content-size);
 		}
 
 		> :nth-child(3) p:not(.is-style-eyebrow) {
@@ -177,7 +186,7 @@
 // en la misma fila y llevan el mismo margen.
 @media (--tablet) and (not (--desktop)) {
 
-	.wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
 		row-gap: 0;
 
 		> :nth-child(2) {
@@ -219,7 +228,7 @@
 		container-type: inline-size;
 	}
 
-	.wp-block-grivalmar-hero__contenido h1 {
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido h1 {
 		font-size: var(--wp--custom--hero--titulo--escritorio);
 		line-height: var(--wp--custom--hero--titulo--altura-linea);
 		text-wrap: wrap;
@@ -248,7 +257,7 @@
 
 @media (--tablet) and (orientation: landscape) {
 
-	.wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: var(--wp--preset--spacing--50);
 
@@ -279,7 +288,7 @@
 //   Texto (6)      | Acciones (6, abajo a la derecha)
 @media (--desktop) {
 
-	.wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		column-gap: var(--wp--preset--spacing--50);
 
@@ -328,5 +337,96 @@
 
 	.wp-block-grivalmar-hero.has-animacion-entrada .wp-block-grivalmar-hero__contenido {
 		animation: grivalmar-fundido var(--wp--custom--animacion--fundido) var(--wp--custom--animacion--curva) both;
+	}
+}
+
+// -------------------------------------------------------------------------
+// Diseño "Producto" (09/12/2026, página Grillo MÁS)
+// Tres zonas en orden fijo: 1 Marca (logo del producto e ilustración) ·
+// 2 Contenido (insignias, H1, párrafo, botón y nota) · 3 Ficha (antetítulo,
+// insignia y Grupos "Dato"). Mide lo que mide su contenido: nunca la
+// pantalla completa. El fondo es la capa (la variación la trae en
+// `contraste` al 100 %); la ilustración no es la imagen de fondo del hero
+// sino una Imagen responsive dentro de la Marca, para que ocupe su lugar.
+// Mobile (elegido por el usuario: "ilustración arriba"): el logo, el camarón a
+// todo el ancho apagándose hacia abajo (máscara `hero.producto.fundido`: la
+// imagen es estática, así que la máscara no da el salto que daba en Safari
+// con una foto animada), el contenido y la ficha, uno debajo del otro.
+// Tablet y escritorio: pendientes (por ahora, el mismo orden).
+// -------------------------------------------------------------------------
+
+.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido {
+	row-gap: var(--wp--preset--spacing--60);
+
+	// Dentro de cada zona, el espacio lo pone cada regla de abajo.
+	> * {
+		gap: 0;
+	}
+
+	> * > * + * {
+		margin-block-start: var(--wp--preset--spacing--40);
+	}
+
+	// 1. Marca: logo y, debajo, la ilustración.
+	> :nth-child(1) {
+
+		> .wp-block-image {
+			margin-block: 0;
+
+			img {
+				inline-size: var(--wp--custom--hero--producto--logo);
+				height: auto;
+			}
+		}
+
+		> .wp-block-grivalmar-imagen-responsive {
+			margin-inline: 0;
+
+			img {
+				inline-size: 100%;
+				height: auto;
+				aspect-ratio: var(--wp--custom--hero--producto--proporcion-ilustracion);
+				-webkit-mask-image: var(--wp--custom--hero--producto--fundido);
+				mask-image: var(--wp--custom--hero--producto--fundido);
+			}
+		}
+	}
+
+	// 2. Contenido: insignias, título, párrafo (un punto más chico, como en la
+	// portada), botón y nota.
+	> :nth-child(2) {
+
+		> p:not([class*="-font-size"]) {
+			font-size: var(--wp--preset--font-size--small);
+		}
+
+		> .wp-block-buttons + p {
+			margin-block-start: var(--wp--preset--spacing--30);
+		}
+	}
+
+	// 3. Ficha: la insignia monta sobre el borde de arriba del primer dato
+	// (`hero.producto.solapeInsignia`), como en el Figma; ese dato suma el
+	// mismo alto arriba, así su texto no queda debajo de la insignia.
+	> :nth-child(3) {
+
+		> .wp-block-grivalmar-badge {
+			position: relative;
+			z-index: 1;
+			align-self: flex-start;
+			margin-block-end: calc(-1 * var(--wp--custom--hero--producto--solape-insignia));
+		}
+
+		> .wp-block-grivalmar-badge + .wp-block-group {
+			margin-block-start: 0;
+
+			> .is-style-dato:first-child {
+				padding-block-start: calc(var(--wp--custom--dato--relleno) + var(--wp--custom--hero--producto--solape-insignia));
+			}
+		}
+
+		> .wp-block-group > * + * {
+			margin-block-start: var(--wp--preset--spacing--30);
+		}
 	}
 }

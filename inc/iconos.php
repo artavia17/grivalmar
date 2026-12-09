@@ -29,8 +29,10 @@ function grivalmar_iconos() {
 	return array(
 		'calendario-check' => __( 'Calendario con check', 'grivalmar' ),
 		'camion'           => __( 'Camión', 'grivalmar' ),
+		'chevron-abajo'    => __( 'Flecha hacia abajo', 'grivalmar' ),
 		'documento'        => __( 'Documento', 'grivalmar' ),
 		'escudo-check'     => __( 'Escudo con check', 'grivalmar' ),
+		'flecha-derecha'   => __( 'Flecha a la derecha', 'grivalmar' ),
 		'matraz'           => __( 'Matraz', 'grivalmar' ),
 		'mensaje'          => __( 'Mensaje', 'grivalmar' ),
 	);

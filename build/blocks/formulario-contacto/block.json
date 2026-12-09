@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "grivalmar/formulario-contacto",
+  "version": "0.2.0",
+  "title": "Formulario de contacto",
+  "category": "grivalmar",
+  "icon": "email-alt",
+  "description": "Formulario que envía el mensaje por correo y guarda una copia en Mensajes. Cada campo es un bloque \"Campo de formulario\": se agregan, quitan y ordenan como cualquier bloque. El destino y el aviso de envío van en la barra lateral; la verificación antibots y el botón, al final.",
+  "keywords": [
+    "contacto",
+    "formulario",
+    "correo",
+    "mensaje",
+    "contact",
+    "form"
+  ],
+  "textdomain": "grivalmar",
+  "attributes": {
+    "destinatario": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "textoBoton": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "mensajeEnviado": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    }
+  },
+  "supports": {
+    "html": false,
+    "multiple": true,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "allowedBlocks": [
+    "grivalmar/campo-formulario"
+  ]
+}

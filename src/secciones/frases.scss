@@ -1,8 +1,9 @@
 // Grupo "Frases" (styles/blocks/grupo-frases.json): sección de frases cortas
 // en columnas, como "Diferenciales" (patterns/diferenciales.php).
-// La variación solo trae el aire de arriba y abajo de la sección (spacing-70):
-// WordPress no registra una variación sin estilos. En tablet y desktop no hay
-// nada más: las columnas centradas, como el Figma.
+// La variación solo trae el aire de arriba y abajo de la sección (el espaciado
+// "Sección", el mismo de todas las secciones: ver CLAUDE.md, "Ritmo entre
+// secciones"): WordPress no registra una variación sin estilos. En tablet y
+// desktop no hay nada más: las columnas centradas, como el Figma.
 // En mobile (07/12/2026, elegido por el usuario) las columnas, ya apiladas y
 // centradas, van separadas por una línea fina a todo el ancho, con el mismo
 // aire arriba y abajo de cada línea (frases.separacion). La primera no lleva
@@ -62,9 +63,9 @@
 //   de su columna (la regla de tablet).
 // - Frases (frases.escritorio.frase): 16 px en 1280 → 18 en 1920. Si el
 //   editor les elige un tamaño, manda el del editor.
-// - Aire arriba y abajo (frases.escritorio.aire, spacing-50): 48 px en vez
-//   de los 80 de la variación; con los 24 de separación entre bloques
-//   quedan 72 desde la tarjeta y hasta el pie (antes 104).
+// - El aire de arriba y abajo ya no se cambia acá: el usuario pidió 72 px
+//   (en vez de 104) y el 08/12/2026 eso pasó a ser el ritmo de todas las
+//   secciones (espaciado "Sección").
 // - Líneas verticales entre las columnas, como las horizontales de mobile,
 //   centradas en el hueco: el hueco entre columnas pasa a 0 y cada columna
 //   lleva frases.escritorio.rellenoColumna (spacing-20) a cada lado (todas
@@ -79,7 +80,6 @@
 @media (--desktop) {
 
 	.wp-block-group.is-style-frases {
-		padding-block: var(--wp--custom--frases--escritorio--aire);
 
 		> .wp-block-columns {
 			column-gap: 0;

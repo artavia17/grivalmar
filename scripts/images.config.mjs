@@ -56,6 +56,16 @@ export default {
 				},
 			},
 		},
+		// Fotos de "Soluciones" del Home (tres tarjetas con foto de fondo,
+		// 08/12/2026). Contenido de la Biblioteca: se procesan con --src/--dist.
+		// En el Figma cada tarjeta mide unos 500 × 466 px; los PNG del diseño
+		// miden 789 × 740 (la misma proporción), así que quedan en 789 (no se
+		// agrandan). PROVISORIAS: las tres tienen marca de agua de iStock.
+		'soluciones-acuicola-piscinas-camaron.png': { anchoMostrado: 500 },
+		'soluciones-nutricion-animal-camarones.png': { anchoMostrado: 500 },
+		'soluciones-productos-quimicos-bodega-sacos.png': {
+			anchoMostrado: 500,
+		},
 	},
 
 	// Archivos derivados de otro: icono del sitio e imagen para redes sociales.

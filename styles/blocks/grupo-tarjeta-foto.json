@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta con foto",
+	"slug": "tarjeta-foto",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|contraste",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": "var(--wp--custom--tarjeta-foto--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta-foto--relleno)",
+				"right": "var(--wp--custom--tarjeta-foto--relleno)",
+				"bottom": "var(--wp--custom--tarjeta-foto--relleno)",
+				"left": "var(--wp--custom--tarjeta-foto--relleno)"
+			},
+			"blockGap": "var(--wp--custom--tarjeta-foto--separacion)"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var:preset|color|base"
+				}
+			}
+		},
+		"blocks": {
+			"core/paragraph": {
+				"color": {
+					"text": "var(--wp--custom--tarjeta-foto--texto)"
+				}
+			}
+		}
+	}
+}
