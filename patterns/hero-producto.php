@@ -14,7 +14,9 @@
  * título lleva el formato "Acento" (en amarillo, por el fondo oscuro). Las
  * insignias "Producto estrella" y "Disponibilidad inmediata" llevan el estilo
  * "Azul"; los datos, el estilo de Grupo "Dato". Para sumar un dato, duplicar
- * uno. El botón lleva al WhatsApp de Ecuador, como el de "Contacto".
+ * uno. El botón lleva a la página Contacto con "Requerimiento de producto"
+ * elegido y el pedido de la ficha técnica escrito (grivalmar_url_contacto(),
+ * 09/12/2026; antes iba al WhatsApp de Ecuador).
  *
  * @package Grivalmar
  */
@@ -40,11 +42,11 @@ $grivalmar_datos = array(
 ?>
 <!-- wp:grivalmar/hero {"diseno":"producto","capaOpacidad":100,"metadata":{"name":"<?php echo esc_attr__( 'Hero de producto', 'grivalmar' ); ?>"}} -->
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Marca', 'grivalmar' ); ?>"},"templateLock":false,"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:image {"sizeSlug":"full","metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"}} -->
-<figure class="wp-block-image size-full"><img alt=""/></figure>
+<div class="wp-block-group"><!-- wp:image {"sizeSlug":"full","metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"},"className":"is-ampliable"} -->
+<figure class="wp-block-image size-full is-ampliable"><img alt=""/></figure>
 <!-- /wp:image -->
 
-<!-- wp:grivalmar/imagen-responsive {"metadata":{"name":"<?php echo esc_attr__( 'Ilustración', 'grivalmar' ); ?>"}} /--></div>
+<!-- wp:grivalmar/imagen-responsive {"metadata":{"name":"<?php echo esc_attr__( 'Ilustración', 'grivalmar' ); ?>"},"className":"is-ampliable"} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Contenido', 'grivalmar' ); ?>"},"templateLock":false,"layout":{"type":"default"}} -->
@@ -64,7 +66,7 @@ $grivalmar_datos = array(
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-primario has-icono-mensaje"} -->
-<div class="wp-block-button is-style-primario has-icono-mensaje"><a class="wp-block-button__link wp-element-button" href="https://wa.me/593985808909" target="_blank" rel="noreferrer noopener"><?php echo esc_html__( 'Pide la ficha técnica', 'grivalmar' ); ?></a></div>
+<div class="wp-block-button is-style-primario has-icono-mensaje"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto( array( 'tipo' => __( 'Requerimiento de producto', 'grivalmar' ), 'mensaje' => __( 'Hola, quisiera recibir la ficha técnica de Grillo MÁS.', 'grivalmar' ) ) ) ); ?>"><?php echo esc_html__( 'Pide la ficha técnica', 'grivalmar' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 

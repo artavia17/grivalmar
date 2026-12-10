@@ -1,0 +1,156 @@
+/**
+ * Columnas "Foto y texto" (styles/blocks/columnas-foto-texto.json,
+ * 09/12/2026): la primera columna lleva un encabezado (logo, título…) y,
+ * al final, una foto (Imagen responsive); la segunda, el texto. Como
+ * "Calificación y etiqueta" en Grillo MÁS.
+ *
+ * - Mobile: WordPress apila las columnas.
+ * - Tablet parado (elegido por el usuario el 09/12/2026: "foto apaisada,
+ *   etiqueta en dos columnas"): las columnas se apilan; la foto va a lo
+ *   ancho, recortada a `fotoTexto.proporcionApaisada` (16:9), y si la
+ *   segunda columna tiene un Grupo "Ejemplo", se parte en dos columnas
+ *   de texto: lo anterior al ejemplo a la izquierda y el ejemplo con lo que
+ *   sigue a la derecha. Antes (primera versión del mismo día) la foto iba al
+ *   lado de la segunda columna estirada a su alto (344 × 676) y quedaba muy
+ *   recortada; al usuario no le gustó.
+ * - Tablet acostado y desde laptop ("foto apaisada como el Figma"): dos
+ *   columnas, con la foto recortada a `fotoTexto.proporcion` (4:3; en el
+ *   Figma ~1,27) en vez de su proporción (casi cuadrada): así las dos
+ *   columnas quedan de un alto parecido.
+ * - Textos: los párrafos y las listas sin tamaño elegido van en
+ *   `fotoTexto.texto` (`small`) y desde laptop en la escala del sitio
+ *   (`fotoTexto.escritorio.texto` = `escritorio.texto`, 16 → 18; elegido por
+ *   el usuario: "textos como las otras secciones"). Por eso en el pattern no
+ *   tienen tamaño: el de WordPress lleva `!important` y no dejaría escalarlos.
+ * - Desde laptop: la imagen de la segunda columna (el diagrama) mide como
+ *   mucho `fotoTexto.escritorio.diagrama` (26,25rem, 420 px) y va centrada,
+ *   y los puntos de la lista van separados `escritorio.separacionLista`
+ *   (`spacing-30`), como el Figma. La marca (logo y "ECUADOR S.A.S.") queda
+ *   del tamaño de mobile en todas las pantallas.
+ * - Desde 1440 (`--amplio`; pedido del usuario el 09/12/2026: "en el Figma
+ *   se ve menos ancha la parte derecha"): columnas en la proporción del
+ *   Figma, `fotoTexto.amplio.proporcionFoto` 756 : `proporcionTexto` 521
+ *   (con `flex-grow`). En laptop (1200–1439) siguen iguales: ahí el usuario
+ *   no la había elegido. Con la columna más ancha, la foto en 4:3 quedaba
+ *   "gigante" (862 × 646 en 1920, ~160 px más abajo que el texto): desde
+ *   1440 llena lo que queda de su columna hasta donde termina la de texto
+ *   (la primera columna es flex en vertical y la foto crece, con la imagen
+ *   absoluta y recortada), y nunca es más baja que
+ *   `fotoTexto.amplio.proporcionMinima` (16:9). Así las dos columnas terminan
+ *   juntas.
+ * - Descartado al verlo (09/12/2026, "se ve feo, se ve muy grande"): el logo
+ *   grande como el Figma (356 px en 1920, con "ECUADOR S.A.S." de 27), más
+ *   aire debajo de la marca y del botón (88 px en 1920), renglones de 1,9 en
+ *   el texto de la derecha y el diagrama de hasta 540 px. No volver a eso.
+ */
+
+.wp-block-columns.is-style-foto-texto :is(p, ul, ol):not([class*="-font-size"]) {
+	font-size: var(--wp--custom--foto-texto--texto);
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	// Apiladas: una grilla de una columna (WordPress las pone lado a lado
+	// desde 782 px, con `!important` en el `flex-wrap`). El espacio entre
+	// las dos es el de filas del bloque (`gap`).
+	.wp-block-columns.is-style-foto-texto {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+
+		> .wp-block-column:first-child > .wp-block-grivalmar-imagen-responsive:last-child img {
+			inline-size: 100%;
+			height: auto;
+			aspect-ratio: var(--wp--custom--foto-texto--proporcion-apaisada);
+			object-fit: cover;
+		}
+
+		// Texto en dos columnas, cortado antes del ejemplo. Cada bloque va
+		// entero en su columna. El margen de arriba del ejemplo se quita: en
+		// un salto forzado de columna el navegador lo conserva y el ejemplo
+		// quedaba más abajo que el botón de la izquierda.
+		> .wp-block-column:last-child:has(> .is-style-ejemplo) {
+			columns: 2;
+			column-gap: var(--wp--custom--foto-texto--separacion-texto);
+
+			> * {
+				break-inside: avoid;
+			}
+
+			> .is-style-ejemplo {
+				break-before: column;
+				margin-block-start: 0;
+			}
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-columns.is-style-foto-texto > .wp-block-column:first-child > .wp-block-grivalmar-imagen-responsive:last-child img {
+		inline-size: 100%;
+		height: auto;
+		aspect-ratio: var(--wp--custom--foto-texto--proporcion);
+		object-fit: cover;
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-columns.is-style-foto-texto {
+
+		:is(p, ul, ol):not([class*="-font-size"]) {
+			font-size: var(--wp--custom--foto-texto--escritorio--texto);
+		}
+
+		// La marca conserva el tamaño de mobile.
+		> .wp-block-column:first-child > .wp-block-group:has(> .wp-block-site-logo) > p:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--foto-texto--texto);
+		}
+
+		> .wp-block-column:last-child {
+
+			> .wp-block-image {
+				max-inline-size: var(--wp--custom--foto-texto--escritorio--diagrama);
+				margin-inline: auto;
+			}
+
+			> :is(ul, ol) > li + li {
+				margin-block-start: var(--wp--custom--foto-texto--escritorio--separacion-lista);
+			}
+		}
+	}
+}
+
+@media (--amplio) {
+
+	.wp-block-columns.is-style-foto-texto {
+
+		> .wp-block-column:first-child {
+			display: flex;
+			flex-direction: column;
+			flex-grow: var(--wp--custom--foto-texto--amplio--proporcion-foto);
+
+			> .wp-block-grivalmar-imagen-responsive:last-child {
+				position: relative;
+				flex-grow: 1;
+				aspect-ratio: var(--wp--custom--foto-texto--amplio--proporcion-minima);
+
+				picture {
+					position: absolute;
+					inset: 0;
+				}
+
+				img {
+					inline-size: 100%;
+					height: 100%;
+					aspect-ratio: auto;
+					object-fit: cover;
+				}
+			}
+		}
+
+		> .wp-block-column:last-child {
+			flex-grow: var(--wp--custom--foto-texto--amplio--proporcion-texto);
+		}
+	}
+}

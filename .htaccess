@@ -1,0 +1,9 @@
+# Grivalmar (09/12/2026): las carpetas de desarrollo del tema no se pueden
+# abrir desde el navegador: dependencias (node_modules), código fuente (src:
+# el sitio usa lo compilado en build), scripts y git. Lo leen Apache y
+# LiteSpeed; en nginx (Local) no se usa. Los .md y los archivos de
+# configuración se cierran en wp-content/.htaccess.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^(node_modules|src|scripts|\.git)(/|$) - [F,L]
+</IfModule>

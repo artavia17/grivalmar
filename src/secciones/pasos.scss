@@ -1,0 +1,74 @@
+/**
+ * Grupo "Pasos" (styles/blocks/grupo-pasos.json, 09/12/2026): una lista de
+ * pasos numerados separados por líneas finas, como "Escuchamos /
+ * Coordinamos / Damos seguimiento" en Quiénes somos. Cada paso es un Grupo
+ * con un párrafo con el número ("01"), un título (H3) y un párrafo.
+ *
+ * - Cada paso es una grilla: el número en una columna de
+ *   `pasos.numero.ancho` y el título y el texto en la otra, alineados por la
+ *   primera línea (el número y el título comparten la línea de base).
+ * - Línea `pasos.linea` (la de "Frases") arriba de cada paso y abajo del
+ *   último; `pasos.relleno` (`spacing-40`) arriba y abajo de cada paso.
+ * - Número en `pasos.numero.tamano` (`x-small`), peso 600, del color del
+ *   acento; título en `pasos.titulo` (= `filas.titulo`, 20 → 22 px), peso
+ *   600; texto en `pasos.texto` (`small`), a `pasos.separacionTexto` del
+ *   título. Desde laptop, título en `pasos.escritorio.titulo` (=
+ *   `filas.escritorio.titulo`: 20 en 1280, 20,5 en 1440 —como el Figma—, 22
+ *   en 1920) y texto en `escritorio.texto` (16 → 18). Sin tamaño elegido en
+ *   el editor (si se elige uno, manda el del editor).
+ * - Para sumar un paso, se duplica uno y se cambia su número.
+ */
+
+.wp-block-group.is-style-pasos > * {
+	display: grid;
+	grid-template-columns: var(--wp--custom--pasos--numero--ancho) minmax(0, 1fr);
+	row-gap: var(--wp--custom--pasos--separacion-texto);
+	align-items: baseline;
+	margin-block: 0;
+	padding-block: var(--wp--custom--pasos--relleno);
+	border-block-start: var(--wp--custom--pasos--linea);
+
+	> * {
+		grid-column: 2;
+		margin-block: 0;
+	}
+
+	> :first-child {
+		grid-column: 1;
+	}
+
+	> p:last-child:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--pasos--texto);
+	}
+
+	> h3:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--pasos--titulo);
+		font-weight: 600;
+		line-height: var(--wp--custom--pasos--altura-linea-titulo);
+	}
+
+	> p:first-child:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--pasos--numero--tamano);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--wp--custom--color--acento);
+	}
+}
+
+.wp-block-group.is-style-pasos > :last-child {
+	border-block-end: var(--wp--custom--pasos--linea);
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-pasos > * {
+
+		> p:last-child:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--pasos--escritorio--texto);
+		}
+
+		> h3:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--pasos--escritorio--titulo);
+		}
+	}
+}

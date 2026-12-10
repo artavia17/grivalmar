@@ -1,0 +1,97 @@
+/**
+ * Columnas "Foto lateral" (styles/blocks/columnas-foto-lateral.json,
+ * 09/12/2026): una foto sola en una columna (Imagen responsive) y el texto
+ * en la otra, como "Cómo trabajamos contigo" en Quiénes somos. La foto puede
+ * ir a la izquierda o a la derecha (Soluciones las alterna): la columna de
+ * la foto es la que tiene la Imagen responsive. Apiladas (mobile y tablet
+ * parado), la foto va siempre primero.
+ *
+ * - Mobile: WordPress apila las columnas; la foto en su proporción.
+ * - Tablet parado: apiladas también en 820 (WordPress las pone lado a lado
+ *   desde 782, con `!important`), con la foto a lo ancho en
+ *   `fotoLateral.proporcionApaisada` (16:9), como las otras secciones.
+ * - Tablet acostado y desde laptop: lado a lado, como el Figma. La foto llena
+ *   todo el alto de su columna (el del texto), recortada; si el texto es más
+ *   bajo, la foto no baja de `fotoLateral.proporcionMinima` (4:3). La
+ *   primera columna es flex en vertical y la foto crece (`flex-grow`), con la
+ *   imagen absoluta.
+ * - Insignia sobre la foto (09/12/2026, "Acuicultura" en Soluciones): una
+ *   Insignia (grivalmar/badge) después de la foto, en la misma columna, va
+ *   abajo a la izquierda de la foto, a `fotoLateral.insignia` (`spacing-40`)
+ *   de los bordes, en todos los tamaños.
+ * - Laptop y escritorio: el título (H2) de la columna de texto en
+ *   `fotoLateral.escritorio.titulo` (= `mensaje.titulo`: 36 px en 1280, 41 en
+ *   1440 —en el Figma ~40—, 48 desde ~1700). Si el editor le elige un
+ *   tamaño, manda el del editor.
+ */
+
+.wp-block-columns.is-style-foto-lateral > .wp-block-column:has(> .wp-block-grivalmar-imagen-responsive) {
+	position: relative;
+
+	> .wp-block-grivalmar-badge {
+		position: absolute;
+		inset-block-end: var(--wp--custom--foto-lateral--insignia);
+		inset-inline-start: var(--wp--custom--foto-lateral--insignia);
+		z-index: 1;
+		margin: 0;
+	}
+}
+
+@media not all and (--tablet), (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-columns.is-style-foto-lateral > .wp-block-column:has(> .wp-block-grivalmar-imagen-responsive) {
+		order: -1;
+	}
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-columns.is-style-foto-lateral {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+
+		> .wp-block-column:has(> .wp-block-grivalmar-imagen-responsive) > .wp-block-grivalmar-imagen-responsive img {
+			inline-size: 100%;
+			height: auto;
+			aspect-ratio: var(--wp--custom--foto-lateral--proporcion-apaisada);
+			object-fit: cover;
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-columns.is-style-foto-lateral > .wp-block-column:has(> .wp-block-grivalmar-imagen-responsive) {
+		display: flex;
+		flex-direction: column;
+		align-self: stretch;
+
+		> .wp-block-grivalmar-imagen-responsive {
+			position: relative;
+			flex-grow: 1;
+			aspect-ratio: var(--wp--custom--foto-lateral--proporcion-minima);
+
+			picture {
+				position: absolute;
+				inset: 0;
+			}
+
+			img {
+				inline-size: 100%;
+				height: 100%;
+				aspect-ratio: auto;
+				object-fit: cover;
+			}
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-columns.is-style-foto-lateral h2:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--foto-lateral--escritorio--titulo);
+	}
+}

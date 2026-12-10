@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Grivalmar 0.9.38\n"
+"Project-Id-Version: Grivalmar 0.13.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/grivalmar\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T16:18:09+00:00\n"
+"POT-Creation-Date: 2026-12-09T23:00:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: grivalmar\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: style.css
 #: inc/blocks.php:40
 #: inc/blocks.php:59
-#: inc/iconos.php:52
+#: inc/iconos.php:57
 msgid "Grivalmar"
 msgstr ""
 
@@ -50,230 +50,323 @@ msgstr ""
 msgid "Para saber que no eres un robot: ¿cuánto es %s?"
 msgstr ""
 
+#: inc/acceso.php:192
+msgid "Dirección de ingreso al panel"
+msgstr ""
+
+#: inc/acceso.php:212
+msgid "Esa dirección de ingreso está reservada; se dejó la anterior."
+msgstr ""
+
+#: inc/acceso.php:226
+msgid "Dirección para entrar al panel. Con una dirección, /wp-admin y /wp-login.php muestran la página 404 a quien no inició sesión: anótala antes de guardar. Vacía, se vuelve a entrar por /wp-login.php."
+msgstr ""
+
 #: inc/blocks.php:60
 msgid "Secciones del sitio de Grivalmar."
 msgstr ""
 
-#: inc/contacto.php:288
-#: patterns/contacto.php:36
+#: inc/contacto.php:279
+msgctxt "Dirección de la página Contacto"
+msgid "/contacto/"
+msgstr ""
+
+#: inc/contacto.php:360
+#: patterns/contacto.php:39
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Enviar mensaje"
 msgstr ""
 
-#: inc/contacto.php:289
-#: patterns/contacto.php:37
+#: inc/contacto.php:361
+#: patterns/contacto.php:40
 #: build/blocks/formulario-contacto/index.js:1
 msgid "¡Gracias! Recibimos tu mensaje y te contactaremos pronto."
 msgstr ""
 
-#: inc/contacto.php:311
+#: inc/contacto.php:383
 msgid "Completa este campo."
 msgstr ""
 
-#: inc/contacto.php:312
+#: inc/contacto.php:384
 msgid "Elige una opción."
 msgstr ""
 
-#: inc/contacto.php:313
+#: inc/contacto.php:385
 msgid "Marca esta casilla para continuar."
 msgstr ""
 
-#: inc/contacto.php:314
+#: inc/contacto.php:386
 msgid "Escribe un correo válido, por ejemplo nombre@empresa.com."
 msgstr ""
 
-#: inc/contacto.php:315
+#: inc/contacto.php:387
 msgid "Escribe un teléfono válido: solo números, espacios y los signos + - ( )."
 msgstr ""
 
-#: inc/contacto.php:316
+#: inc/contacto.php:388
 msgid "Escribe solo números, sin puntos ni espacios."
 msgstr ""
 
 #. translators: %s: cantidad máxima de caracteres.
-#: inc/contacto.php:318
+#: inc/contacto.php:390
 #, php-format
 msgid "Puedes escribir hasta %s caracteres."
 msgstr ""
 
-#: inc/contacto.php:319
+#: inc/contacto.php:391
 msgid "Escribe el resultado de la operación, en números."
 msgstr ""
 
-#: inc/contacto.php:320
+#: inc/contacto.php:392
 msgid "El resultado no es correcto. Resuelve la nueva operación."
 msgstr ""
 
-#: inc/contacto.php:321
+#: inc/contacto.php:393
 msgid "La operación venció. Resuelve la nueva."
 msgstr ""
 
-#: inc/contacto.php:322
+#: inc/contacto.php:394
 msgid "Revisa los campos marcados."
 msgstr ""
 
-#: inc/contacto.php:323
+#: inc/contacto.php:395
 msgid "Enviando…"
 msgstr ""
 
-#: inc/contacto.php:324
+#: inc/contacto.php:396
 msgid "No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos."
 msgstr ""
 
-#: inc/contacto.php:325
+#: inc/contacto.php:397
 msgid "Recibimos varios intentos seguidos desde tu conexión. Inténtalo de nuevo en unos minutos."
 msgstr ""
 
-#: inc/contacto.php:843
-#: inc/contacto.php:1085
-#: inc/contacto.php:1141
+#: inc/contacto.php:915
+#: inc/contacto.php:1157
+#: inc/contacto.php:1213
 #: inc/idiomas/admin.php:260
 msgid "Sí"
 msgstr ""
 
-#: inc/contacto.php:843
+#: inc/contacto.php:915
 msgid "No"
 msgstr ""
 
-#: inc/contacto.php:846
+#: inc/contacto.php:918
 msgid "(sin completar)"
 msgstr ""
 
 #. translators: 1: nombre del sitio, 2: tipo de consulta, 3: nombre de la persona.
-#: inc/contacto.php:899
+#: inc/contacto.php:971
 #, php-format
 msgid "[%1$s] %2$s: %3$s"
 msgstr ""
 
-#: inc/contacto.php:901
+#: inc/contacto.php:973
 msgid "Nuevo mensaje"
 msgstr ""
 
-#: inc/contacto.php:902
+#: inc/contacto.php:974
 msgid "formulario de contacto"
 msgstr ""
 
-#: inc/contacto.php:905
+#: inc/contacto.php:977
 msgid "Nuevo mensaje desde el formulario de contacto."
 msgstr ""
 
 #. translators: %s: código del idioma de la página (ES, EN…).
-#: inc/contacto.php:924
+#: inc/contacto.php:996
 #, php-format
 msgid "Idioma de la página: %s"
 msgstr ""
 
 #. translators: %s: dirección de la página.
-#: inc/contacto.php:926
+#: inc/contacto.php:998
 #, php-format
 msgid "Página: %s"
 msgstr ""
 
-#: inc/contacto.php:986
-#: inc/contacto.php:1013
-#: inc/contacto.php:1016
-#: inc/contacto.php:1135
-#: inc/iconos.php:37
-#: patterns/pie.php:53
+#: inc/contacto.php:1058
+#: inc/contacto.php:1085
+#: inc/contacto.php:1088
+#: inc/contacto.php:1207
+#: inc/iconos.php:40
+#: patterns/pie.php:58
 msgid "Mensaje"
 msgstr ""
 
-#: inc/contacto.php:1012
-#: inc/contacto.php:1014
+#: inc/contacto.php:1084
+#: inc/contacto.php:1086
 msgid "Mensajes"
 msgstr ""
 
-#: inc/contacto.php:1015
+#: inc/contacto.php:1087
 msgid "Todos los mensajes"
 msgstr ""
 
-#: inc/contacto.php:1017
+#: inc/contacto.php:1089
 msgid "Buscar mensajes"
 msgstr ""
 
-#: inc/contacto.php:1018
+#: inc/contacto.php:1090
 msgid "Todavía no llegó ningún mensaje."
 msgstr ""
 
-#: inc/contacto.php:1019
+#: inc/contacto.php:1091
 msgid "No hay mensajes en la papelera."
 msgstr ""
 
-#: inc/contacto.php:1021
+#: inc/contacto.php:1093
 msgid "Copia de los mensajes del formulario de contacto."
 msgstr ""
 
-#: inc/contacto.php:1066
+#: inc/contacto.php:1138
 msgid "Nombre y tipo de consulta"
 msgstr ""
 
-#: inc/contacto.php:1067
-#: patterns/contacto.php:115
+#: inc/contacto.php:1139
+#: patterns/contacto.php:118
 msgid "Correo"
 msgstr ""
 
-#: inc/contacto.php:1068
-#: inc/contacto.php:1141
+#: inc/contacto.php:1140
+#: inc/contacto.php:1213
 msgid "Correo enviado"
 msgstr ""
 
-#: inc/contacto.php:1085
-#: inc/contacto.php:1141
+#: inc/contacto.php:1157
+#: inc/contacto.php:1213
 msgid "No (solo guardado aquí)"
 msgstr ""
 
-#: inc/contacto.php:1094
+#: inc/contacto.php:1166
 msgid "Datos del mensaje"
 msgstr ""
 
-#: inc/contacto.php:1127
-#: patterns/contacto.php:42
+#: inc/contacto.php:1199
+#: patterns/contacto.php:45
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Nombre y apellido"
 msgstr ""
 
-#: inc/contacto.php:1128
-#: patterns/contacto.php:50
+#: inc/contacto.php:1200
+#: patterns/contacto.php:53
 #: build/blocks/campo-formulario/index.js:2
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Empresa"
 msgstr ""
 
-#: inc/contacto.php:1129
-#: patterns/contacto.php:57
-#: patterns/contacto.php:117
+#: inc/contacto.php:1201
+#: patterns/contacto.php:60
+#: patterns/contacto.php:120
 #: build/blocks/campo-formulario/index.js:1
 #: build/blocks/campo-formulario/index.js:2
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Correo electrónico"
 msgstr ""
 
-#: inc/contacto.php:1130
-#: patterns/contacto.php:64
-#: patterns/contacto.php:125
-#: patterns/contacto.php:127
+#: inc/contacto.php:1202
+#: patterns/contacto.php:67
+#: patterns/contacto.php:128
+#: patterns/contacto.php:130
 #: build/blocks/campo-formulario/index.js:1
 #: build/blocks/campo-formulario/index.js:2
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Teléfono"
 msgstr ""
 
-#: inc/contacto.php:1131
-#: patterns/contacto.php:70
+#: inc/contacto.php:1203
+#: patterns/contacto.php:73
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Tipo de consulta"
 msgstr ""
 
-#: inc/contacto.php:1138
+#: inc/contacto.php:1210
 msgid "Idioma de la página"
 msgstr ""
 
-#: inc/contacto.php:1139
+#: inc/contacto.php:1211
 msgid "Página"
 msgstr ""
 
-#: inc/contacto.php:1140
+#: inc/contacto.php:1212
 msgid "Enviado a"
+msgstr ""
+
+#: inc/cookies.php:71
+msgctxt "Dirección de la página Política de cookies"
+msgid "/politica-de-cookies/"
+msgstr ""
+
+#: inc/cookies.php:119
+#: patterns/politica-cookies.php:45
+msgid "Necesarias"
+msgstr ""
+
+#: inc/cookies.php:120
+#: patterns/politica-cookies.php:45
+msgid "Guardan el idioma que elegiste y tu elección sobre las cookies. Sin ellas el sitio no funciona bien."
+msgstr ""
+
+#: inc/cookies.php:123
+#: patterns/politica-cookies.php:46
+msgid "Análisis"
+msgstr ""
+
+#: inc/cookies.php:124
+#: patterns/politica-cookies.php:46
+msgid "Nos dicen, de forma anónima, cuántas personas visitan el sitio y qué páginas usan, para mejorarlo."
+msgstr ""
+
+#: inc/cookies.php:127
+#: patterns/politica-cookies.php:47
+msgid "Marketing"
+msgstr ""
+
+#: inc/cookies.php:128
+#: patterns/politica-cookies.php:47
+msgid "Permiten mostrarte contenido y anuncios relacionados con Grivalmar en otros sitios."
+msgstr ""
+
+#: inc/cookies.php:133
+msgid "Usamos cookies"
+msgstr ""
+
+#: inc/cookies.php:135
+msgid "Usamos cookies necesarias para que el sitio funcione y, si nos das permiso, cookies de análisis y marketing para mejorarlo. Puedes cambiar tu elección cuando quieras."
+msgstr ""
+
+#: inc/cookies.php:136
+#: patterns/pie.php:106
+#: patterns/politica-cookies.php:63
+msgid "Política de cookies"
+msgstr ""
+
+#: inc/cookies.php:141
+#: patterns/politica-cookies.php:76
+#: patterns/politica-cookies.php:81
+msgid "Tipos de cookies"
+msgstr ""
+
+#: inc/cookies.php:147
+#: patterns/politica-cookies.php:45
+msgid "Siempre activas"
+msgstr ""
+
+#: inc/cookies.php:160
+msgid "Rechazar"
+msgstr ""
+
+#: inc/cookies.php:161
+msgid "Aceptar todas"
+msgstr ""
+
+#: inc/cookies.php:162
+msgid "Guardar mi elección"
+msgstr ""
+
+#: inc/cookies.php:164
+msgid "Configurar"
 msgstr ""
 
 #: inc/iconos.php:30
@@ -285,28 +378,48 @@ msgid "Camión"
 msgstr ""
 
 #: inc/iconos.php:32
-msgid "Flecha hacia abajo"
+msgid "Check"
 msgstr ""
 
 #: inc/iconos.php:33
-msgid "Documento"
+msgid "Flecha hacia abajo"
 msgstr ""
 
 #: inc/iconos.php:34
+msgid "Corazón"
+msgstr ""
+
+#: inc/iconos.php:35
+msgid "Cubiertos"
+msgstr ""
+
+#: inc/iconos.php:36
+msgid "Documento"
+msgstr ""
+
+#: inc/iconos.php:37
 #: build/blocks/badge/index.js:1
 #: build/editor/index.js:4
 msgid "Escudo con check"
 msgstr ""
 
-#: inc/iconos.php:35
+#: inc/iconos.php:38
 msgid "Flecha a la derecha"
 msgstr ""
 
-#: inc/iconos.php:36
+#: inc/iconos.php:39
 msgid "Matraz"
 msgstr ""
 
-#: inc/iconos.php:53
+#: inc/iconos.php:41
+msgid "Regalo"
+msgstr ""
+
+#: inc/iconos.php:42
+msgid "Ubicación"
+msgstr ""
+
+#: inc/iconos.php:58
 msgid "Íconos de línea del tema."
 msgstr ""
 
@@ -363,6 +476,7 @@ msgid "Idioma principal"
 msgstr ""
 
 #: inc/idiomas/admin.php:229
+#: patterns/calificacion-etiqueta.php:67
 msgid "Código"
 msgstr ""
 
@@ -375,6 +489,7 @@ msgid "Principal"
 msgstr ""
 
 #: inc/idiomas/nucleo.php:74
+#: patterns/politica-cookies.php:52
 #: build/editor/index.js:2
 msgid "Idioma"
 msgstr ""
@@ -449,8 +564,16 @@ msgstr ""
 msgid "Hero (1920 px)"
 msgstr ""
 
-#: inc/security.php:66
+#: inc/security.php:75
 msgid "XML-RPC está desactivado en este sitio."
+msgstr ""
+
+#: inc/security.php:127
+msgid "No disponible."
+msgstr ""
+
+#: inc/security.php:182
+msgid "El usuario o la contraseña no son correctos."
 msgstr ""
 
 #: inc/svg.php:78
@@ -509,16 +632,169 @@ msgctxt "Pattern description"
 msgid "Contenido de la plantilla 404. Se edita desde Editor del sitio → Plantillas → Página 404."
 msgstr ""
 
-#: patterns/404.php:15
-msgid "Página no encontrada"
+#: patterns/404.php:23
+#: patterns/hero-pagina.php:25
+#: patterns/quienes-somos.php:21
+#: patterns/quienes-somos.php:29
+msgid "Quiénes somos"
 msgstr ""
 
-#: patterns/404.php:19
-msgid "La página que busca no existe o cambió de dirección."
+#: patterns/404.php:23
+msgctxt "Dirección de la página Quiénes somos"
+msgid "/quienes-somos/"
+msgstr ""
+
+#: patterns/404.php:24
+#: patterns/soluciones.php:26
+#: patterns/soluciones.php:27
+msgid "Soluciones"
+msgstr ""
+
+#: patterns/404.php:24
+#: patterns/soluciones.php:40
+#: patterns/soluciones.php:56
+#: patterns/soluciones.php:72
+msgctxt "Dirección de la página Soluciones"
+msgid "/soluciones/"
 msgstr ""
 
 #: patterns/404.php:25
+msgctxt "Dirección de la página Grillo MÁS"
+msgid "/grillo-mas/"
+msgstr ""
+
+#: patterns/404.php:26
+msgid "Responsabilidad social"
+msgstr ""
+
+#: patterns/404.php:26
+msgctxt "Dirección de la página Responsabilidad social"
+msgid "/responsabilidad-social/"
+msgstr ""
+
+#: patterns/404.php:27
+#: patterns/cabecera-acciones.php:29
+#: patterns/contacto.php:96
+msgid "Contacto"
+msgstr ""
+
+#: patterns/404.php:30
+msgid "Página no encontrada"
+msgstr ""
+
+#: patterns/404.php:32
+#: patterns/apoyo-destacado.php:23
+#: patterns/contacto.php:98
+#: patterns/equipo-pasos.php:28
+#: patterns/hero-principal.php:38
+#: patterns/historia-foto.php:27
+#: patterns/industria.php:31
+#: patterns/llamado-conocernos.php:26
+#: patterns/llamado-producto.php:34
+#: patterns/oficinas.php:36
+#: patterns/politica-cookies.php:90
+#: patterns/politica-cookies.php:153
+#: patterns/quienes-somos.php:27
+#: build/blocks/hero/index.js:5
+msgid "Texto"
+msgstr ""
+
+#: patterns/404.php:34
+msgid "Error 404"
+msgstr ""
+
+#: patterns/404.php:38
+msgid "No encontramos esta página. <span class=\"grivalmar-acento\">Te ayudamos a seguir.</span>"
+msgstr ""
+
+#: patterns/404.php:42
+msgid "Puede que la dirección esté mal escrita o que la página ya no exista. Vuelve al inicio o elige una de estas páginas."
+msgstr ""
+
+#: patterns/404.php:47
 msgid "Volver al inicio"
+msgstr ""
+
+#: patterns/404.php:52
+msgid "Páginas"
+msgstr ""
+
+#: patterns/404.php:53
+#: patterns/contacto.php:141
+msgid "Panel"
+msgstr ""
+
+#: patterns/404.php:55
+msgid "Quizás buscabas"
+msgstr ""
+
+#: patterns/acciones.php
+msgctxt "Pattern title"
+msgid "Acciones (franja gris con tarjetas blancas)"
+msgstr ""
+
+#: patterns/acciones.php
+msgctxt "Pattern description"
+msgid "Franja gris con un antetítulo y un título, y tres tarjetas blancas con un ícono en un cuadro celeste, un título y un texto. En el teléfono, un slider."
+msgstr ""
+
+#: patterns/acciones.php:22
+#: patterns/acciones.php:25
+msgid "Cómo ayudamos"
+msgstr ""
+
+#: patterns/acciones.php:23
+#: patterns/alianzas.php:61
+#: patterns/como-trabajamos.php:22
+#: patterns/contacto.php:142
+#: patterns/mision-vision.php:25
+#: patterns/oficinas.php:24
+#: patterns/politica-cookies.php:56
+#: patterns/politica-cookies.php:78
+msgid "Encabezado"
+msgstr ""
+
+#: patterns/acciones.php:29
+msgid "Acciones concretas durante todo el año"
+msgstr ""
+
+#: patterns/acciones.php:33
+#: patterns/mision-vision.php:35
+#: patterns/oficinas.php:43
+#: patterns/politica-cookies.php:97
+#: patterns/politica-cookies.php:123
+#: patterns/soluciones.php:27
+msgid "Tarjetas"
+msgstr ""
+
+#: patterns/acciones.php:34
+#: patterns/acciones.php:46
+#: patterns/acciones.php:58
+msgid "Acción"
+msgstr ""
+
+#: patterns/acciones.php:38
+msgid "Fiesta anual"
+msgstr ""
+
+#: patterns/acciones.php:42
+msgid "Un espacio de alegría, juego y celebración para los niños de la fundación, que busca regalarles momentos de felicidad y demostrarles que no están solos."
+msgstr ""
+
+#: patterns/acciones.php:50
+msgid "Almuerzo Benéfico de AMAS"
+msgstr ""
+
+#: patterns/acciones.php:54
+msgid "Contribuimos con donaciones para este evento, que reúne apoyo para la fundación."
+msgstr ""
+
+#: patterns/acciones.php:62
+msgid "Campañas de la fundación"
+msgstr ""
+
+#: patterns/acciones.php:66
+msgid "Participamos activamente en las diferentes campañas que organiza la Fundación AMAS a lo largo del año."
 msgstr ""
 
 #: patterns/alianzas.php
@@ -544,6 +820,7 @@ msgid "Suministro directo de Grillo MÁS"
 msgstr ""
 
 #: patterns/alianzas.php:36
+#: patterns/industria.php:50
 msgid "Asesoría técnica para tu proceso"
 msgstr ""
 
@@ -584,6 +861,7 @@ msgid "Representación comercial en la región"
 msgstr ""
 
 #: patterns/alianzas.php:54
+#: patterns/oficinas.php:31
 msgid "Oficinas en Estados Unidos y Ecuador"
 msgstr ""
 
@@ -594,12 +872,6 @@ msgstr ""
 #: patterns/alianzas.php:60
 #: patterns/alianzas.php:63
 msgid "Alianzas comerciales"
-msgstr ""
-
-#: patterns/alianzas.php:61
-#: patterns/como-trabajamos.php:22
-#: patterns/contacto.php:139
-msgid "Encabezado"
 msgstr ""
 
 #: patterns/alianzas.php:67
@@ -631,6 +903,16 @@ msgid "Llamado"
 msgstr ""
 
 #: patterns/alianzas.php:96
+#: patterns/contacto.php:82
+#: patterns/hero-principal.php:59
+#: patterns/llamado-producto.php:45
+#: patterns/producto-estrella.php:58
+#: patterns/producto-estrella.php:90
+#: build/blocks/formulario-contacto/index.js:1
+msgid "Alianza comercial"
+msgstr ""
+
+#: patterns/alianzas.php:96
 msgid "Proponer una alianza"
 msgstr ""
 
@@ -648,6 +930,50 @@ msgstr ""
 msgid "Logo"
 msgstr ""
 
+#: patterns/apoyo-destacado.php
+msgctxt "Pattern title"
+msgid "Texto con tarjeta destacada"
+msgstr ""
+
+#: patterns/apoyo-destacado.php
+msgctxt "Pattern description"
+msgid "Un antetítulo, un título y un texto a la izquierda, y una tarjeta oscura destacada a la derecha con un antetítulo, un título y un texto."
+msgstr ""
+
+#: patterns/apoyo-destacado.php:21
+#: patterns/apoyo-destacado.php:26
+msgid "A quién apoyamos"
+msgstr ""
+
+#: patterns/apoyo-destacado.php:30
+msgid "Apoyamos de forma constante a la Fundación AMAS"
+msgstr ""
+
+#: patterns/apoyo-destacado.php:34
+msgid "AMAS dirige sus esfuerzos hacia la Aldea de Niños Cristo Rey, que acoge a niños en situación de vulnerabilidad. Nuestro respaldo se traduce en acciones concretas a lo largo del año."
+msgstr ""
+
+#: patterns/apoyo-destacado.php:39
+#: patterns/llamado-conocernos.php:24
+#: patterns/llamado-producto.php:26
+#: patterns/politica-cookies.php:145
+#: patterns/productos-respaldados.php:26
+#: patterns/valores-destacados.php:22
+msgid "Tarjeta"
+msgstr ""
+
+#: patterns/apoyo-destacado.php:42
+msgid "Desde 2025"
+msgstr ""
+
+#: patterns/apoyo-destacado.php:46
+msgid "Una fiesta anual dedicada a los niños de la fundación"
+msgstr ""
+
+#: patterns/apoyo-destacado.php:50
+msgid "Una iniciativa que queremos repetir cada año, junto con donaciones y campañas de apoyo."
+msgstr ""
+
 #: patterns/cabecera-acciones.php
 msgctxt "Pattern title"
 msgid "Acciones de la cabecera"
@@ -658,9 +984,156 @@ msgctxt "Pattern description"
 msgid "Selector de idioma y botón Contacto. Es una sola parte de plantilla que se muestra en la barra (desktop) y en el menú móvil: se edita una vez en Editor del sitio → Patrones → Partes de plantilla → Acciones de la cabecera."
 msgstr ""
 
-#: patterns/cabecera-acciones.php:28
-#: patterns/contacto.php:93
-msgid "Contacto"
+#: patterns/calificacion-etiqueta.php
+msgctxt "Pattern title"
+msgid "Calificación y etiqueta (Grillo MÁS)"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php
+msgctxt "Pattern description"
+msgid "Dos columnas: el logo de Grivalmar Ecuador, un título sobre la calificación del producto y una foto; y un botón al documento de nomenclatura, un texto, el diagrama de la etiqueta, un ejemplo de lote e intralote y una lista."
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:29
+msgid "Calificación y etiqueta"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:31
+msgid "Calificación"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:32
+#: patterns/hero-principal.php:26
+#: patterns/hero-producto.php:44
+#: patterns/pie.php:42
+#: build/blocks/hero/index.js:5
+msgid "Marca"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:41
+msgid "Estamos calificados por el Ministerio del Interior para comercializar este producto, cumpliendo las normativas y requisitos de la entidad gubernamental correspondiente."
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:44
+#: patterns/equipo-pasos.php:24
+#: patterns/equipo-pasos.php:25
+#: patterns/historia-foto.php:23
+#: patterns/historia-foto.php:24
+#: patterns/industria.php:25
+#: patterns/industria.php:26
+#: patterns/quienes-somos.php:23
+msgid "Foto"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:47
+#: build/blocks/hero/index.js:5
+msgid "Etiqueta"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:50
+msgid "Nomenclatura de empaques"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:55
+msgid "Esta calificación respalda que el producto cumple los requisitos para comercializarse en Ecuador. Por eso cada saco va identificado y puedes rastrear su origen."
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:59
+msgid "Así se lee la etiqueta:"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:62
+msgid "Diagrama de la etiqueta"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:66
+msgid "Ejemplo"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:69
+msgid "LOTE: GFI1560405-25"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:73
+msgid "INTRALOTE: 42/49"
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:78
+msgid "Saco de metabisulfito de sodio de 25 kg, lote GFI1560405-25. El lote tiene 49 unidades y este saco es el número 42."
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:84
+msgid "El intralote va del 1 al 49: cada pallet tiene 49 sacos."
+msgstr ""
+
+#: patterns/calificacion-etiqueta.php:88
+msgid "Cada saco lleva una identificación única."
+msgstr ""
+
+#: patterns/cifras.php
+msgctxt "Pattern title"
+msgid "Cifras (fila de datos)"
+msgstr ""
+
+#: patterns/cifras.php
+msgctxt "Pattern description"
+msgid "Una fila de datos cortos (valor y descripción) separados por líneas finas, con una línea abajo."
+msgstr ""
+
+#: patterns/cifras.php:23
+msgid "Cifras"
+msgstr ""
+
+#: patterns/cifras.php:23
+#: patterns/cifras.php:24
+msgid "Grivalmar en cifras"
+msgstr ""
+
+#: patterns/cifras.php:24
+#: patterns/indice.php:23
+msgid "Lista"
+msgstr ""
+
+#: patterns/cifras.php:25
+#: patterns/cifras.php:35
+#: patterns/cifras.php:45
+#: patterns/cifras.php:55
+msgid "Cifra"
+msgstr ""
+
+#: patterns/cifras.php:27
+msgid "+15 años"
+msgstr ""
+
+#: patterns/cifras.php:31
+msgid "de experiencia combinada en el equipo"
+msgstr ""
+
+#: patterns/cifras.php:37
+msgid "2 oficinas"
+msgstr ""
+
+#: patterns/cifras.php:41
+msgid "en Estados Unidos y Ecuador"
+msgstr ""
+
+#: patterns/cifras.php:47
+#: patterns/hero-producto.php:56
+#: patterns/producto-estrella.php:28
+#: patterns/producto-estrella.php:64
+msgid "Distribuidor oficial"
+msgstr ""
+
+#: patterns/cifras.php:51
+msgid "de Grillo MÁS"
+msgstr ""
+
+#: patterns/cifras.php:57
+msgid "4 industrias"
+msgstr ""
+
+#: patterns/cifras.php:61
+msgid "acuicultura, alimentos y nutrición animal"
 msgstr ""
 
 #: patterns/como-trabajamos.php
@@ -749,67 +1222,55 @@ msgctxt "Pattern description"
 msgid "Franja gris a todo el ancho con un título, un texto, un botón de WhatsApp y los datos de contacto, y al lado una tarjeta blanca con el formulario de contacto."
 msgstr ""
 
-#: patterns/contacto.php:77
+#: patterns/contacto.php:80
+#: patterns/hero-producto.php:69
+#: patterns/producto-estrella.php:54
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Requerimiento de producto"
 msgstr ""
 
-#: patterns/contacto.php:78
+#: patterns/contacto.php:81
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Asesoría técnica"
 msgstr ""
 
-#: patterns/contacto.php:79
-#: build/blocks/formulario-contacto/index.js:1
-msgid "Alianza comercial"
-msgstr ""
-
-#: patterns/contacto.php:80
+#: patterns/contacto.php:83
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Otra consulta"
 msgstr ""
 
-#: patterns/contacto.php:86
+#: patterns/contacto.php:89
 #: build/blocks/formulario-contacto/index.js:1
 msgid "Cuéntanos qué necesitas"
 msgstr ""
 
-#: patterns/contacto.php:95
-#: patterns/hero-principal.php:38
-#: patterns/quienes-somos.php:27
-#: build/blocks/hero/index.js:5
-msgid "Texto"
-msgstr ""
-
-#: patterns/contacto.php:97
+#: patterns/contacto.php:100
 msgid "Cuéntanos qué necesitas. <span class=\"grivalmar-acento\">Estamos para ayudarte.</span>"
 msgstr ""
 
-#: patterns/contacto.php:101
+#: patterns/contacto.php:104
 msgid "¿Buscas un producto, necesitas asesoría o tienes algo urgente que resolver? Escríbenos cuando lo necesites. En Grivalmar hablas directamente con personas que conocen la industria y se movilizan para ayudarte a encontrar una solución."
 msgstr ""
 
-#: patterns/contacto.php:106
+#: patterns/contacto.php:109
+#: patterns/hero-pagina.php:38
+#: patterns/llamado-producto.php:41
 msgid "¿Lo conversamos?"
 msgstr ""
 
-#: patterns/contacto.php:114
+#: patterns/contacto.php:117
 msgid "Datos de contacto"
 msgstr ""
 
-#: patterns/contacto.php:137
+#: patterns/contacto.php:140
 msgid "Formulario"
 msgstr ""
 
-#: patterns/contacto.php:138
-msgid "Panel"
-msgstr ""
-
-#: patterns/contacto.php:141
+#: patterns/contacto.php:144
 msgid "O déjanos tu mensaje"
 msgstr ""
 
-#: patterns/contacto.php:145
+#: patterns/contacto.php:148
 msgid "Te contactamos para coordinar una solución contigo."
 msgstr ""
 
@@ -851,6 +1312,89 @@ msgstr ""
 msgid "antes, durante y después de la entrega"
 msgstr ""
 
+#: patterns/equipo-pasos.php
+msgctxt "Pattern title"
+msgid "Cómo trabajamos contigo (foto y pasos)"
+msgstr ""
+
+#: patterns/equipo-pasos.php
+msgctxt "Pattern description"
+msgid "Una foto a la izquierda y, a la derecha, un antetítulo, un título y una lista de pasos numerados separados por líneas."
+msgstr ""
+
+#: patterns/equipo-pasos.php:22
+#: patterns/equipo-pasos.php:30
+msgid "Cómo trabajamos contigo"
+msgstr ""
+
+#: patterns/equipo-pasos.php:34
+msgid "Somos un equipo que escucha, coordina y da seguimiento"
+msgstr ""
+
+#: patterns/equipo-pasos.php:37
+msgid "Pasos"
+msgstr ""
+
+#: patterns/equipo-pasos.php:38
+#: patterns/equipo-pasos.php:52
+#: patterns/equipo-pasos.php:66
+msgid "Paso"
+msgstr ""
+
+#: patterns/equipo-pasos.php:44
+msgid "Escuchamos"
+msgstr ""
+
+#: patterns/equipo-pasos.php:48
+msgid "Cuéntanos qué necesitas y para cuándo. Nos interesa entender cómo trabaja tu operación."
+msgstr ""
+
+#: patterns/equipo-pasos.php:58
+msgid "Coordinamos"
+msgstr ""
+
+#: patterns/equipo-pasos.php:62
+msgid "Planteamos las opciones de suministro y coordinamos la entrega contigo."
+msgstr ""
+
+#: patterns/equipo-pasos.php:72
+msgid "Damos seguimiento"
+msgstr ""
+
+#: patterns/equipo-pasos.php:76
+msgid "Te acompañamos antes, durante y después de la entrega. Si surge un imprevisto, buscamos alternativas."
+msgstr ""
+
+#: patterns/hero-pagina.php
+msgctxt "Pattern title"
+msgid "Hero de página (Quiénes somos)"
+msgstr ""
+
+#: patterns/hero-pagina.php
+msgctxt "Pattern description"
+msgid "Portada de una página interna con foto de fondo: antetítulo, título con una parte resaltada, texto y un botón, en una columna a la izquierda."
+msgstr ""
+
+#: patterns/hero-pagina.php:23
+#: patterns/hero-producto.php:52
+#: patterns/producto-estrella.php:35
+#: patterns/producto-estrella.php:67
+#: build/blocks/hero/index.js:5
+msgid "Contenido"
+msgstr ""
+
+#: patterns/hero-pagina.php:29
+msgid "Comercializamos químicos y materias primas."
+msgstr ""
+
+#: patterns/hero-pagina.php:29
+msgid "Nos involucramos para que tu operación siga en marcha."
+msgstr ""
+
+#: patterns/hero-pagina.php:33
+msgid "Cuéntanos qué necesitas y para cuándo: te atendemos directamente y coordinamos el suministro contigo. Si surge una urgencia, nos movemos para buscar una solución."
+msgstr ""
+
 #: patterns/hero-principal.php
 msgctxt "Pattern title"
 msgid "Hero principal"
@@ -870,14 +1414,9 @@ msgstr ""
 msgid "Hero principal"
 msgstr ""
 
-#: patterns/hero-principal.php:26
-#: patterns/hero-producto.php:42
-#: patterns/pie.php:37
-#: build/blocks/hero/index.js:5
-msgid "Marca"
-msgstr ""
-
 #: patterns/hero-principal.php:32
+#: patterns/llamado-producto.php:28
+#: patterns/politica-cookies.php:147
 #: build/blocks/hero/index.js:5
 msgid "Título"
 msgstr ""
@@ -923,104 +1462,313 @@ msgctxt "Pattern description"
 msgid "Portada de un producto sobre fondo oscuro: logo e ilustración del producto, insignias, título, texto, botón con una nota y una ficha con tres datos."
 msgstr ""
 
-#: patterns/hero-producto.php:36
+#: patterns/hero-producto.php:38
 #: patterns/producto-estrella.php:49
 msgid "Origen"
 msgstr ""
 
-#: patterns/hero-producto.php:36
+#: patterns/hero-producto.php:38
 #: patterns/producto-estrella.php:49
 msgid "Fabricado 100% en Alemania"
 msgstr ""
 
-#: patterns/hero-producto.php:37
+#: patterns/hero-producto.php:39
 msgid "Presentación"
 msgstr ""
 
-#: patterns/hero-producto.php:37
+#: patterns/hero-producto.php:39
 msgid "Saco de 25 kg"
 msgstr ""
 
-#: patterns/hero-producto.php:38
+#: patterns/hero-producto.php:40
 msgid "Trazabilidad"
 msgstr ""
 
-#: patterns/hero-producto.php:38
+#: patterns/hero-producto.php:40
 msgid "Lote e intralote en cada saco"
 msgstr ""
 
-#: patterns/hero-producto.php:41
+#: patterns/hero-producto.php:43
 #: build/blocks/hero/index.js:5
 msgid "Hero de producto"
 msgstr ""
 
-#: patterns/hero-producto.php:43
+#: patterns/hero-producto.php:45
 #: patterns/producto-estrella.php:36
 #: patterns/producto-estrella.php:68
 msgid "Logo del producto"
 msgstr ""
 
-#: patterns/hero-producto.php:47
+#: patterns/hero-producto.php:49
 msgid "Ilustración"
 msgstr ""
 
-#: patterns/hero-producto.php:50
-#: patterns/producto-estrella.php:35
-#: patterns/producto-estrella.php:67
-#: build/blocks/hero/index.js:5
-msgid "Contenido"
-msgstr ""
-
-#: patterns/hero-producto.php:51
+#: patterns/hero-producto.php:53
+#: patterns/valores-destacados.php:31
 #: build/blocks/hero/index.js:5
 msgid "Insignias"
 msgstr ""
 
-#: patterns/hero-producto.php:52
+#: patterns/hero-producto.php:54
 #: patterns/producto-estrella.php:26
 #: patterns/producto-estrella.php:28
 #: patterns/producto-estrella.php:32
 msgid "Producto estrella"
 msgstr ""
 
-#: patterns/hero-producto.php:54
-#: patterns/producto-estrella.php:28
-#: patterns/producto-estrella.php:64
-msgid "Distribuidor oficial"
-msgstr ""
-
-#: patterns/hero-producto.php:58
+#: patterns/hero-producto.php:60
 msgid "Metabisulfito de sodio para cuidar tu camarón <span class=\"grivalmar-acento\">desde la cosecha</span>"
 msgstr ""
 
-#: patterns/hero-producto.php:62
+#: patterns/hero-producto.php:64
 msgid "Grillo MÁS está diseñado para la industria camaronera: optimiza el tratamiento del camarón y ayuda a prevenir la melanosis. Como distribuidores oficiales, te asesoramos en su uso y coordinamos las entregas según tu calendario de cosecha."
 msgstr ""
 
-#: patterns/hero-producto.php:67
+#: patterns/hero-producto.php:69
+#: patterns/producto-estrella.php:54
+msgid "Hola, quisiera recibir la ficha técnica de Grillo MÁS."
+msgstr ""
+
+#: patterns/hero-producto.php:69
 msgid "Pide la ficha técnica"
 msgstr ""
 
-#: patterns/hero-producto.php:72
+#: patterns/hero-producto.php:74
+#: patterns/llamado-producto.php:50
 msgid "Hablas directamente con una persona del equipo que da seguimiento a tu pedido."
 msgstr ""
 
-#: patterns/hero-producto.php:76
+#: patterns/hero-producto.php:78
 #: build/blocks/hero/index.js:5
 msgid "Ficha"
 msgstr ""
 
-#: patterns/hero-producto.php:78
+#: patterns/hero-producto.php:80
 msgid "Ficha del producto"
 msgstr ""
 
-#: patterns/hero-producto.php:81
+#: patterns/hero-producto.php:83
 msgid "Disponibilidad inmediata"
 msgstr ""
 
-#: patterns/hero-producto.php:83
+#: patterns/hero-producto.php:85
 #: build/blocks/hero/index.js:5
 msgid "Datos"
+msgstr ""
+
+#: patterns/historia-foto.php
+msgctxt "Pattern title"
+msgid "Foto con texto (antetítulo, título y párrafo)"
+msgstr ""
+
+#: patterns/historia-foto.php
+msgctxt "Pattern description"
+msgid "Una foto a la izquierda y, a la derecha, un antetítulo, un título y un párrafo."
+msgstr ""
+
+#: patterns/historia-foto.php:21
+msgid "Nueva tradición"
+msgstr ""
+
+#: patterns/historia-foto.php:33
+msgid "Iniciamos una nueva tradición"
+msgstr ""
+
+#: patterns/historia-foto.php:37
+msgid "Organizamos la primera fiesta dedicada exclusivamente a los niños de la fundación. Nuestra idea es repetir esta celebración cada año y consolidarla como parte permanente de nuestro compromiso con AMAS."
+msgstr ""
+
+#: patterns/indice.php
+msgctxt "Pattern title"
+msgid "Índice de la página (fila numerada)"
+msgstr ""
+
+#: patterns/indice.php
+msgctxt "Pattern description"
+msgid "Una fila de enlaces numerados a las secciones de la página, separados por líneas finas, con una línea abajo."
+msgstr ""
+
+#: patterns/indice.php:22
+msgid "Índice"
+msgstr ""
+
+#: patterns/indice.php:22
+#: patterns/indice.php:23
+msgid "Industrias"
+msgstr ""
+
+#: patterns/indice.php:24
+#: patterns/indice.php:34
+#: patterns/indice.php:44
+msgid "Ítem"
+msgstr ""
+
+#: patterns/indice.php:30
+#: patterns/industria.php:23
+#: patterns/industria.php:28
+msgid "Acuicultura"
+msgstr ""
+
+#: patterns/indice.php:40
+#: patterns/soluciones.php:44
+#: patterns/soluciones.php:48
+msgid "Nutrición animal"
+msgstr ""
+
+#: patterns/indice.php:50
+msgid "Alimentos y procesos industriales"
+msgstr ""
+
+#: patterns/industria.php
+msgctxt "Pattern title"
+msgid "Industria (foto con insignia y texto con checks)"
+msgstr ""
+
+#: patterns/industria.php
+msgctxt "Pattern description"
+msgid "Una foto con una insignia a la izquierda y, a la derecha, un antetítulo numerado, un título, un texto, una lista con checks y un enlace con flecha."
+msgstr ""
+
+#: patterns/industria.php:33
+msgid "01 · Acuicultura"
+msgstr ""
+
+#: patterns/industria.php:37
+msgid "Insumos para el tratamiento del camarón en cosecha y proceso"
+msgstr ""
+
+#: patterns/industria.php:41
+msgid "En acuicultura, Grillo MÁS se utiliza en el tratamiento del camarón durante la cosecha y el proceso. Lo vendemos directamente, con disponibilidad inmediata en Ecuador."
+msgstr ""
+
+#: patterns/industria.php:46
+msgid "Distribuidores oficiales de Grillo MÁS"
+msgstr ""
+
+#: patterns/industria.php:54
+msgid "Entregas según tu calendario de cosecha"
+msgstr ""
+
+#: patterns/industria.php:59
+msgid "Conoce Grillo MÁS"
+msgstr ""
+
+#: patterns/llamado-conocernos.php
+msgctxt "Pattern title"
+msgid "Llamado a la acción en fila (tarjeta oscura)"
+msgstr ""
+
+#: patterns/llamado-conocernos.php
+msgctxt "Pattern description"
+msgid "Tarjeta oscura con un título y un texto a la izquierda y un botón a la derecha."
+msgstr ""
+
+#: patterns/llamado-conocernos.php:23
+#: patterns/llamado-producto.php:25
+msgid "Llamado a la acción"
+msgstr ""
+
+#: patterns/llamado-conocernos.php:25
+msgid "Fila"
+msgstr ""
+
+#: patterns/llamado-conocernos.php:28
+msgid "¿Quieres conocernos?"
+msgstr ""
+
+#: patterns/llamado-conocernos.php:32
+msgid "Nos interesa conocer cómo trabajas para acompañarte en la elección de tus insumos y coordinar su suministro."
+msgstr ""
+
+#: patterns/llamado-conocernos.php:38
+#: patterns/quienes-somos.php:46
+msgid "Tomémonos un café"
+msgstr ""
+
+#: patterns/llamado-producto.php
+msgctxt "Pattern title"
+msgid "Llamado a la acción (tarjeta oscura)"
+msgstr ""
+
+#: patterns/llamado-producto.php
+msgctxt "Pattern description"
+msgid "Tarjeta oscura con un título con una parte resaltada y, al lado, un texto, dos botones (WhatsApp y distribuir) y una nota."
+msgstr ""
+
+#: patterns/llamado-producto.php:30
+msgid "¿Necesitas Grillo MÁS para"
+msgstr ""
+
+#: patterns/llamado-producto.php:30
+msgid "tu próxima cosecha?"
+msgstr ""
+
+#: patterns/llamado-producto.php:36
+msgid "Cuéntanos qué volumen necesitas y para cuándo. Coordinamos las entregas contigo y te acompañamos en el uso del producto."
+msgstr ""
+
+#: patterns/llamado-producto.php:45
+#: patterns/producto-estrella.php:58
+msgid "Hola, me interesa distribuir Grillo MÁS."
+msgstr ""
+
+#: patterns/llamado-producto.php:45
+#: patterns/producto-estrella.php:58
+msgid "Distribuir Grillo MÁS"
+msgstr ""
+
+#: patterns/mision-vision.php
+msgctxt "Pattern title"
+msgid "Misión, compromiso y visión (tarjetas oscuras)"
+msgstr ""
+
+#: patterns/mision-vision.php
+msgctxt "Pattern description"
+msgid "Franja gris con un antetítulo y un título a la izquierda, y tres tarjetas oscuras con un ícono, un título corto y un texto."
+msgstr ""
+
+#: patterns/mision-vision.php:24
+#: patterns/mision-vision.php:31
+msgid "Misión, compromiso y visión"
+msgstr ""
+
+#: patterns/mision-vision.php:27
+msgid "Lo que nos mueve"
+msgstr ""
+
+#: patterns/mision-vision.php:36
+#: patterns/mision-vision.php:42
+msgid "Misión"
+msgstr ""
+
+#: patterns/mision-vision.php:37
+#: patterns/mision-vision.php:51
+#: patterns/mision-vision.php:65
+#: build/blocks/badge/index.js:1
+#: build/editor/index.js:4
+msgid "Ícono"
+msgstr ""
+
+#: patterns/mision-vision.php:46
+msgid "Ofrecemos soluciones químicas, materias primas confiables y asesoramiento personalizado para mejorar los diferentes procesos de producción en diversas industrias."
+msgstr ""
+
+#: patterns/mision-vision.php:50
+#: patterns/mision-vision.php:56
+msgid "Compromiso"
+msgstr ""
+
+#: patterns/mision-vision.php:60
+msgid "Nuestro compromiso es ser reconocidos por nuestra excelencia, acompañamiento técnico y soluciones transformadoras en diversos sectores, respaldados por transparencia, calidad y confiabilidad."
+msgstr ""
+
+#: patterns/mision-vision.php:64
+#: patterns/mision-vision.php:70
+msgid "Visión"
+msgstr ""
+
+#: patterns/mision-vision.php:74
+msgid "Ser el referente líder en la comercialización de insumos acuícolas y productos químicos, impulsando la innovación y el crecimiento sostenible de las diferentes industrias que requieran de materias primas."
 msgstr ""
 
 #: patterns/nuestro-negocio.php
@@ -1049,6 +1797,52 @@ msgstr ""
 msgid "Nos movemos con agilidad para ayudarte, también cuando surge una urgencia, porque sabemos que siempre las hay."
 msgstr ""
 
+#: patterns/oficinas.php
+msgctxt "Pattern title"
+msgid "Oficinas (dos tarjetas con dirección)"
+msgstr ""
+
+#: patterns/oficinas.php
+msgctxt "Pattern description"
+msgid "Un encabezado a la izquierda con un texto corto a la derecha, y dos tarjetas con borde, cada una con un ícono de ubicación, el nombre de la oficina, un texto, la dirección y el teléfono."
+msgstr ""
+
+#: patterns/oficinas.php:22
+#: patterns/pie.php:70
+#: patterns/pie.php:72
+msgid "Oficinas"
+msgstr ""
+
+#: patterns/oficinas.php:27
+msgid "Dónde estamos"
+msgstr ""
+
+#: patterns/oficinas.php:38
+msgid "Atendemos a empresas en Latinoamérica desde nuestras dos oficinas."
+msgstr ""
+
+#: patterns/oficinas.php:44
+#: patterns/oficinas.php:64
+msgid "Oficina"
+msgstr ""
+
+#: patterns/oficinas.php:52
+msgid "A través de Grivalmar USA abastecemos a empresas de manufactura, procesamiento industrial, alimentos y otros sectores que necesitan productos químicos."
+msgstr ""
+
+#: patterns/oficinas.php:68
+msgid "Grivalmar Ecuador S.A.S."
+msgstr ""
+
+#: patterns/oficinas.php:72
+msgid "Calificada por el Ministerio del Interior para comercializar metabisulfito de sodio. Desde aquí vendemos Grillo MÁS, con disponibilidad inmediata en Ecuador."
+msgstr ""
+
+#: patterns/oficinas.php:80
+#: patterns/pie.php:91
+msgid "Edificio Los Arcos, Oficina 109"
+msgstr ""
+
 #: patterns/pie.php
 msgctxt "Pattern title"
 msgid "Pie de página"
@@ -1059,45 +1853,156 @@ msgctxt "Pattern description"
 msgid "Franja azul marino con la marca (logo, frase y redes), un mensaje con el botón de WhatsApp, las oficinas y la línea de derechos. La carga la parte de plantilla \"Pie de página\" (parts/footer.html)."
 msgstr ""
 
-#: patterns/pie.php:35
+#: patterns/pie.php:40
 msgid "Pie de página"
 msgstr ""
 
-#: patterns/pie.php:41
+#: patterns/pie.php:46
 msgid "Químicos y materias primas para que tu operación siga adelante."
 msgstr ""
 
-#: patterns/pie.php:44
+#: patterns/pie.php:49
 msgid "Redes"
 msgstr ""
 
-#: patterns/pie.php:55
+#: patterns/pie.php:60
 msgid "Sabemos que las necesidades de tu operación no siempre pueden esperar. Escríbenos cuando lo necesites: estamos pendientes para atender tus consultas, buscar alternativas y dar seguimiento."
 msgstr ""
 
-#: patterns/pie.php:60
+#: patterns/pie.php:65
 msgid "Escríbenos por WhatsApp"
 msgstr ""
 
-#: patterns/pie.php:65
-#: patterns/pie.php:67
-msgid "Oficinas"
-msgstr ""
-
-#: patterns/pie.php:72
+#: patterns/pie.php:77
 msgid "USA"
 msgstr ""
 
-#: patterns/pie.php:82
+#: patterns/pie.php:87
 msgid "Ecuador"
 msgstr ""
 
-#: patterns/pie.php:86
-msgid "Edificio Los Arcos, Oficina 109"
+#: patterns/pie.php:91
+msgid "Guayaquil, Ecuador"
 msgstr ""
 
-#: patterns/pie.php:86
-msgid "Guayaquil, Ecuador"
+#: patterns/pie.php:101
+msgid "Línea final"
+msgstr ""
+
+#: patterns/pie.php:104
+msgid "Enlaces legales"
+msgstr ""
+
+#: patterns/pie.php:110
+#: patterns/politica-cookies.php:160
+msgid "Configurar cookies"
+msgstr ""
+
+#: patterns/politica-cookies.php
+msgctxt "Pattern title"
+msgid "Política de cookies"
+msgstr ""
+
+#: patterns/politica-cookies.php
+msgctxt "Pattern description"
+msgid "Política de cookies: franja gris con el título, los tipos de cookies y las cookies del sitio en tarjetas, y una tarjeta oscura para cambiar la elección."
+msgstr ""
+
+#: patterns/politica-cookies.php:46
+#: patterns/politica-cookies.php:47
+msgid "Solo si las aceptas"
+msgstr ""
+
+#: patterns/politica-cookies.php:51
+msgid "Tu elección sobre las cookies"
+msgstr ""
+
+#: patterns/politica-cookies.php:51
+msgid "Recuerda qué tipos de cookies aceptaste, para no volver a preguntarte."
+msgstr ""
+
+#: patterns/politica-cookies.php:51
+msgid "6 meses"
+msgstr ""
+
+#: patterns/politica-cookies.php:52
+msgid "Recuerda si elegiste ver el sitio en español o en inglés."
+msgstr ""
+
+#: patterns/politica-cookies.php:52
+msgid "1 año"
+msgstr ""
+
+#: patterns/politica-cookies.php:53
+msgid "Sesión del panel"
+msgstr ""
+
+#: patterns/politica-cookies.php:53
+msgid "Solo para el equipo que administra el sitio: mantienen la sesión iniciada."
+msgstr ""
+
+#: patterns/politica-cookies.php:53
+msgid "La sesión o hasta 1 año"
+msgstr ""
+
+#: patterns/politica-cookies.php:59
+msgid "Privacidad"
+msgstr ""
+
+#: patterns/politica-cookies.php:67
+msgid "Las cookies son pequeños archivos de texto que un sitio guarda en tu navegador para recordar información entre una visita y otra. Aquí te contamos cuáles usamos, para qué sirven y cómo cambiar tu elección."
+msgstr ""
+
+#: patterns/politica-cookies.php:71
+msgid "Última actualización: 9 de diciembre de 2026."
+msgstr ""
+
+#: patterns/politica-cookies.php:85
+msgid "Hoy solo usamos las necesarias"
+msgstr ""
+
+#: patterns/politica-cookies.php:92
+msgid "No usamos cookies de análisis ni de marketing. Si un día las agregamos, solo se activarán si las aceptas."
+msgstr ""
+
+#: patterns/politica-cookies.php:112
+msgid "Cookies del sitio"
+msgstr ""
+
+#: patterns/politica-cookies.php:115
+msgid "En detalle"
+msgstr ""
+
+#: patterns/politica-cookies.php:119
+msgid "Cookies que guarda el sitio"
+msgstr ""
+
+#: patterns/politica-cookies.php:138
+msgid "Duración:"
+msgstr ""
+
+#: patterns/politica-cookies.php:138
+msgid "Nombre:"
+msgstr ""
+
+#: patterns/politica-cookies.php:144
+msgid "Cambiar tu elección"
+msgstr ""
+
+#: patterns/politica-cookies.php:149
+msgid "¿Quieres cambiar"
+msgstr ""
+
+#: patterns/politica-cookies.php:149
+msgid "tu elección?"
+msgstr ""
+
+#: patterns/politica-cookies.php:155
+msgid "Puedes cambiarla cuando quieras desde aquí o con \"Configurar cookies\", al pie de cada página. También puedes borrar o bloquear las cookies desde tu navegador; si bloqueas las necesarias, algunas partes del sitio podrían no funcionar bien."
+msgstr ""
+
+#: patterns/politica-cookies.php:165
+msgid "¿Preguntas sobre esta política? Escríbenos a <a href=\"mailto:info@grivalmar.com\">info@grivalmar.com</a>."
 msgstr ""
 
 #: patterns/producto-estrella.php
@@ -1143,10 +2048,6 @@ msgstr ""
 msgid "Solicitar ficha técnica"
 msgstr ""
 
-#: patterns/producto-estrella.php:58
-msgid "Distribuir Grillo MÁS"
-msgstr ""
-
 #: patterns/producto-estrella.php:77
 msgid "Como distribuidores oficiales, te entregamos Grillo MÁS original, con la documentación técnica del fabricante y el acompañamiento de nuestro equipo para aplicarlo en tu proceso."
 msgstr ""
@@ -1185,10 +2086,6 @@ msgstr ""
 msgid "Productos respaldados"
 msgstr ""
 
-#: patterns/productos-respaldados.php:26
-msgid "Tarjeta"
-msgstr ""
-
 #: patterns/productos-respaldados.php:28
 msgid "Productos respaldados por"
 msgstr ""
@@ -1215,15 +2112,6 @@ msgctxt "Pattern description"
 msgid "Tarjeta blanca con una foto y, al lado, antetítulo, título con acento, dos párrafos y un botón. Si va justo después del hero, sube sobre él."
 msgstr ""
 
-#: patterns/quienes-somos.php:21
-#: patterns/quienes-somos.php:29
-msgid "Quiénes somos"
-msgstr ""
-
-#: patterns/quienes-somos.php:23
-msgid "Foto"
-msgstr ""
-
 #: patterns/quienes-somos.php:33
 msgid "Experiencia, respaldo técnico y <span class=\"grivalmar-acento\">suministro que responde a tu proceso</span>"
 msgstr ""
@@ -1236,10 +2124,6 @@ msgstr ""
 msgid "Nos interesa conocer cómo trabajas para acompañarte en la elección de tus insumos y coordinar su suministro. Durante ese proceso, tienes contacto directo con un equipo que da seguimiento y busca soluciones contigo."
 msgstr ""
 
-#: patterns/quienes-somos.php:46
-msgid "Tomémonos un café"
-msgstr ""
-
 #: patterns/soluciones.php
 msgctxt "Pattern title"
 msgid "Soluciones (tarjetas con foto)"
@@ -1248,15 +2132,6 @@ msgstr ""
 #: patterns/soluciones.php
 msgctxt "Pattern description"
 msgid "Tres tarjetas con foto de fondo, título, texto y un enlace \"Ver soluciones\". En el teléfono se deslizan con el dedo."
-msgstr ""
-
-#: patterns/soluciones.php:26
-#: patterns/soluciones.php:27
-msgid "Soluciones"
-msgstr ""
-
-#: patterns/soluciones.php:27
-msgid "Tarjetas"
 msgstr ""
 
 #: patterns/soluciones.php:28
@@ -1274,11 +2149,6 @@ msgstr ""
 msgid "Ver soluciones"
 msgstr ""
 
-#: patterns/soluciones.php:44
-#: patterns/soluciones.php:48
-msgid "Nutrición animal"
-msgstr ""
-
 #: patterns/soluciones.php:52
 msgid "Materias primas para la formulación y producción de alimento, con calidad consistente entre lotes."
 msgstr ""
@@ -1292,6 +2162,44 @@ msgstr ""
 msgid "Insumos para tratamiento de agua, industria alimentaria y otros procesos productivos."
 msgstr ""
 
+#: patterns/valores-destacados.php
+msgctxt "Pattern title"
+msgid "Declaración destacada (tarjeta oscura con insignias)"
+msgstr ""
+
+#: patterns/valores-destacados.php
+msgctxt "Pattern description"
+msgid "Tarjeta oscura con un antetítulo, una frase destacada, una fila de insignias, una línea y un texto."
+msgstr ""
+
+#: patterns/valores-destacados.php:21
+msgid "Valores"
+msgstr ""
+
+#: patterns/valores-destacados.php:24
+msgid "No es una acción aislada"
+msgstr ""
+
+#: patterns/valores-destacados.php:28
+msgid "Es un reflejo de los valores que guían a Grivalmar y de nuestro deseo de contribuir al bienestar de las comunidades en las que operamos."
+msgstr ""
+
+#: patterns/valores-destacados.php:32
+msgid "Responsabilidad"
+msgstr ""
+
+#: patterns/valores-destacados.php:34
+msgid "Solidaridad"
+msgstr ""
+
+#: patterns/valores-destacados.php:36
+msgid "Bienestar de la comunidad"
+msgstr ""
+
+#: patterns/valores-destacados.php:44
+msgid "Seguiremos apoyando a la Fundación AMAS y a la Aldea de Niños Cristo Rey, porque queremos ser una empresa que no solo genera valor económico, sino también impacto social positivo."
+msgstr ""
+
 #: build/blocks/badge/index.js:1
 #: build/editor/index.js:4
 msgid "Sin ícono"
@@ -1300,11 +2208,6 @@ msgstr ""
 #: build/blocks/badge/index.js:1
 #: build/editor/index.js:4
 msgid "Mensaje (chat o WhatsApp)"
-msgstr ""
-
-#: build/blocks/badge/index.js:1
-#: build/editor/index.js:4
-msgid "Ícono"
 msgstr ""
 
 #: build/blocks/badge/index.js:1
@@ -1621,10 +2524,6 @@ msgid "Nota"
 msgstr ""
 
 #: build/blocks/hero/index.js:5
-msgid "Etiqueta"
-msgstr ""
-
-#: build/blocks/hero/index.js:5
 msgid "Dato"
 msgstr ""
 
@@ -1670,6 +2569,14 @@ msgstr ""
 
 #: build/blocks/hero/index.js:5
 msgid "Portada de un producto: logo e ilustración, insignias, título, texto, botón y una ficha con datos."
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Hero de página"
+msgstr ""
+
+#: build/blocks/hero/index.js:5
+msgid "Portada de una página interna con foto de fondo: antetítulo, título, texto y botones en una columna a la izquierda."
 msgstr ""
 
 #: build/blocks/imagen-responsive/index.js:5
@@ -1796,6 +2703,36 @@ msgstr ""
 
 #: build/editor/index.js:4
 msgid "Acento"
+msgstr ""
+
+#: build/editor/index.js:4
+msgid "Al hacer clic"
+msgstr ""
+
+#: build/editor/index.js:4
+msgid "Ampliar al hacer clic"
+msgstr ""
+
+#: build/editor/index.js:4
+msgid "Al tocar la imagen se agranda sobre la página; al cerrarla vuelve a su lugar. No usar si la imagen es un enlace."
+msgstr ""
+
+#: build/secciones/ampliar.js:1
+msgid "Imagen ampliada"
+msgstr ""
+
+#: build/secciones/ampliar.js:1
+msgid "Cerrar"
+msgstr ""
+
+#. translators: %s: texto alternativo de la imagen.
+#: build/secciones/ampliar.js:2
+#, js-format
+msgid "Ampliar imagen: %s"
+msgstr ""
+
+#: build/secciones/ampliar.js:2
+msgid "Ampliar imagen"
 msgstr ""
 
 #: build/blocks/badge/block.json
@@ -1931,7 +2868,7 @@ msgstr ""
 
 #: build/blocks/hero/block.json
 msgctxt "block description"
-msgid "Portada a ancho completo con foto de fondo por dispositivo y capa de color. Dos diseños: \"Portada\" (marca, título, texto y botones en dos columnas) y \"Producto\" (logo e ilustración del producto, contenido y ficha de datos)."
+msgid "Portada a ancho completo con foto de fondo por dispositivo y capa de color. Tres diseños: \"Portada\" (marca, título, texto y botones en dos columnas), \"Producto\" (logo e ilustración del producto, contenido y ficha de datos) y \"Página\" (antetítulo, título, texto y botones en una columna a la izquierda)."
 msgstr ""
 
 #: build/blocks/hero/block.json
@@ -2250,6 +3187,16 @@ msgctxt "Style variation name"
 msgid "Secundario"
 msgstr ""
 
+#: styles/blocks/columnas-foto-lateral.json
+msgctxt "Style variation name"
+msgid "Foto lateral"
+msgstr ""
+
+#: styles/blocks/columnas-foto-texto.json
+msgctxt "Style variation name"
+msgid "Foto y texto"
+msgstr ""
+
 #: styles/blocks/columnas-texto-formulario.json
 msgctxt "Style variation name"
 msgid "Texto y formulario"
@@ -2258,6 +3205,11 @@ msgstr ""
 #: styles/blocks/grupo-barra.json
 msgctxt "Style variation name"
 msgid "Barra"
+msgstr ""
+
+#: styles/blocks/grupo-cifras.json
+msgctxt "Style variation name"
+msgid "Cifras"
 msgstr ""
 
 #: styles/blocks/grupo-dato.json
@@ -2275,9 +3227,19 @@ msgctxt "Style variation name"
 msgid "Deslizable"
 msgstr ""
 
+#: styles/blocks/grupo-ejemplo.json
+msgctxt "Style variation name"
+msgid "Ejemplo"
+msgstr ""
+
 #: styles/blocks/grupo-encabezado.json
 msgctxt "Style variation name"
 msgid "Encabezado"
+msgstr ""
+
+#: styles/blocks/grupo-enlaces-raya.json
+msgctxt "Style variation name"
+msgid "Enlaces con raya"
 msgstr ""
 
 #: styles/blocks/grupo-filas.json
@@ -2288,6 +3250,11 @@ msgstr ""
 #: styles/blocks/grupo-frases.json
 msgctxt "Style variation name"
 msgid "Frases"
+msgstr ""
+
+#: styles/blocks/grupo-indice.json
+msgctxt "Style variation name"
+msgid "Índice"
 msgstr ""
 
 #: styles/blocks/grupo-llamado.json
@@ -2315,6 +3282,11 @@ msgctxt "Style variation name"
 msgid "Panel"
 msgstr ""
 
+#: styles/blocks/grupo-pasos.json
+msgctxt "Style variation name"
+msgid "Pasos"
+msgstr ""
+
 #: styles/blocks/grupo-perfiles.json
 msgctxt "Style variation name"
 msgid "Perfiles"
@@ -2325,9 +3297,24 @@ msgctxt "Style variation name"
 msgid "Pie"
 msgstr ""
 
+#: styles/blocks/grupo-tarjeta-borde.json
+msgctxt "Style variation name"
+msgid "Tarjeta con borde"
+msgstr ""
+
 #: styles/blocks/grupo-tarjeta-foto.json
 msgctxt "Style variation name"
 msgid "Tarjeta con foto"
+msgstr ""
+
+#: styles/blocks/grupo-tarjeta-icono.json
+msgctxt "Style variation name"
+msgid "Tarjeta con ícono"
+msgstr ""
+
+#: styles/blocks/grupo-tarjeta-llamado.json
+msgctxt "Style variation name"
+msgid "Tarjeta de llamado"
 msgstr ""
 
 #: styles/blocks/grupo-tarjeta-oscura.json
@@ -2338,6 +3325,26 @@ msgstr ""
 #: styles/blocks/grupo-tarjeta.json
 msgctxt "Style variation name"
 msgid "Tarjeta"
+msgstr ""
+
+#: styles/blocks/hero-foto-destacada.json
+msgctxt "Style variation name"
+msgid "Foto destacada"
+msgstr ""
+
+#: styles/blocks/icono-cuadro.json
+msgctxt "Style variation name"
+msgid "En cuadro"
+msgstr ""
+
+#: styles/blocks/imagen-redondeada.json
+msgctxt "Style variation name"
+msgid "Redondeada"
+msgstr ""
+
+#: styles/blocks/lista-checks.json
+msgctxt "Style variation name"
+msgid "Checks"
 msgstr ""
 
 #: styles/blocks/logo-blanco.json
@@ -2373,4 +3380,9 @@ msgstr ""
 #: styles/blocks/titulo-destacado.json
 msgctxt "Style variation name"
 msgid "Destacado"
+msgstr ""
+
+#: styles/blocks/titulo-largo.json
+msgctxt "Style variation name"
+msgid "Largo"
 msgstr ""

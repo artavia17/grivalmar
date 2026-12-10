@@ -1,0 +1,24 @@
+/**
+ * Grupo "Ejemplo" (styles/blocks/grupo-ejemplo.json, 09/12/2026): un recuadro
+ * azul claro con un ejemplo, como el de la etiqueta de Grillo MÁS. La
+ * variación trae el fondo (`ejemplo.fondo`: el azul de acento al 15 % sobre
+ * blanco; en el Figma #DCE8FD), el texto en `texto-secundario`, el radio y el
+ * relleno.
+ *
+ * El primer bloque, si es un Grupo, es la "caja del código": borde fino del
+ * azul de acento al 60 % (`ejemplo.borde`; en el Figma #73A2F8), radio
+ * `ejemplo.radioCodigo`, relleno y texto centrado, en el color del texto.
+ * Sus párrafos van pegados (renglón tras renglón).
+ */
+
+.wp-block-group.is-style-ejemplo > .wp-block-group:first-child {
+	padding: var(--wp--custom--ejemplo--relleno);
+	color: var(--wp--preset--color--texto);
+	text-align: center;
+	border: var(--wp--custom--ejemplo--borde);
+	border-radius: var(--wp--custom--ejemplo--radio-codigo);
+
+	> * + * {
+		margin-block-start: 0;
+	}
+}

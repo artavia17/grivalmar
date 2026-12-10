@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta con borde",
+	"slug": "tarjeta-borde",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|base",
+			"text": "var:preset|color|texto"
+		},
+		"border": {
+			"color": "var:preset|color|borde",
+			"style": "solid",
+			"width": "var(--wp--custom--separador--grosor)",
+			"radius": "var(--wp--custom--tarjeta-borde--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta-borde--relleno)",
+				"right": "var(--wp--custom--tarjeta-borde--relleno)",
+				"bottom": "var(--wp--custom--tarjeta-borde--relleno)",
+				"left": "var(--wp--custom--tarjeta-borde--relleno)"
+			},
+			"blockGap": "var(--wp--custom--tarjeta-borde--separacion)"
+		}
+	}
+}

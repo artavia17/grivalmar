@@ -22,7 +22,12 @@
  * que los agranda desde laptop (el tamaño elegido en el editor lleva
  * !important y no dejaría escalarlo).
  *
- * Los enlaces de las redes apuntan a "#" hasta tener los perfiles; el botón
+ * Al final, en una fila, los derechos y los enlaces "Política de cookies" y
+ * "Configurar cookies" (#configurar-cookies reabre el aviso de cookies:
+ * inc/cookies.php), del tamaño de los derechos (09/12/2026).
+ * Las redes van en un Grupo con el estilo "Enlaces con raya" (la raya corta
+ * que sigue al cursor, como en el menú). Sus enlaces apuntan a "#" hasta
+ * tener los perfiles; el botón
  * lleva al WhatsApp de Ecuador, como el de "Contacto".
  *
  * @package Grivalmar
@@ -41,8 +46,8 @@ $grivalmar_redes = array( 'LinkedIn', 'Facebook', 'Instagram' );
 <p class="has-texto-suave-color has-text-color"><?php echo esc_html__( 'Químicos y materias primas para que tu operación siga adelante.', 'grivalmar' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Redes', 'grivalmar' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group"><?php foreach ( $grivalmar_redes as $grivalmar_red ) : ?><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600"}},"fontSize":"small"} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Redes', 'grivalmar' ); ?>"},"className":"is-style-enlaces-raya","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group is-style-enlaces-raya"><?php foreach ( $grivalmar_redes as $grivalmar_red ) : ?><!-- wp:paragraph {"style":{"typography":{"fontWeight":"600"}},"fontSize":"small"} -->
 <p class="has-small-font-size" style="font-weight:600"><a href="#"><?php echo esc_html( $grivalmar_red ); ?></a></p>
 <!-- /wp:paragraph -->
 
@@ -93,5 +98,17 @@ $grivalmar_redes = array( 'LinkedIn', 'Facebook', 'Instagram' );
 <hr class="wp-block-separator alignwide has-alpha-channel-opacity is-style-wide"/>
 <!-- /wp:separator -->
 
-<!-- wp:grivalmar/derechos {"align":"wide","textColor":"texto-suave","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}}} /--></div>
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Línea final', 'grivalmar' ); ?>"},"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"},"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
+<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:grivalmar/derechos {"textColor":"texto-suave"} /-->
+
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Enlaces legales', 'grivalmar' ); ?>"},"className":"is-style-enlaces-raya","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group is-style-enlaces-raya"><!-- wp:paragraph {"textColor":"texto-suave"} -->
+<p class="has-texto-suave-color has-text-color"><a href="<?php echo esc_url( grivalmar_url_politica_cookies() ); ?>"><?php echo esc_html__( 'Política de cookies', 'grivalmar' ); ?></a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"textColor":"texto-suave"} -->
+<p class="has-texto-suave-color has-text-color"><a href="#configurar-cookies"><?php echo esc_html__( 'Configurar cookies', 'grivalmar' ); ?></a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta de llamado",
+	"slug": "tarjeta-llamado",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|contraste",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": "var(--wp--custom--tarjeta-llamado--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta-llamado--relleno-bloque)",
+				"right": "var(--wp--custom--tarjeta-llamado--relleno-lados)",
+				"bottom": "var(--wp--custom--tarjeta-llamado--relleno-bloque)",
+				"left": "var(--wp--custom--tarjeta-llamado--relleno-lados)"
+			},
+			"blockGap": "var(--wp--custom--tarjeta-llamado--separacion)"
+		}
+	}
+}

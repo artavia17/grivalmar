@@ -1,0 +1,200 @@
+/**
+ * Grupo "Tarjeta de llamado" (styles/blocks/grupo-tarjeta-llamado.json,
+ * 09/12/2026): caja oscura redondeada con un llamado a la acción alineado a
+ * la izquierda, como "¿Necesitas Grillo MÁS para tu próxima cosecha?" en la
+ * página Grillo MÁS. Adentro van unas Columnas: el título en la primera y,
+ * en la segunda, el texto, los botones y una nota.
+ *
+ * - Se separó de "Tarjeta oscura" porque esa centra el contenido y su acento
+ *   es celeste; esta lleva el acento amarillo de las secciones oscuras, como
+ *   el Figma. El fondo, el radio y el relleno son los de "Tarjeta oscura"
+ *   (`tarjetaLlamado.*` apunta a sus tokens).
+ * - Es un contexto oscuro, como `.is-contexto-oscuro` (assets/css/theme.css):
+ *   el acento pasa a `acento-oscuro` y "Texto suave" a su versión sobre
+ *   oscuro.
+ * - Mobile (elegido por el usuario: "apilada, a la izquierda"): las Columnas
+ *   se apilan (WordPress) y los botones van uno debajo del otro, a todo el
+ *   ancho, como en el hero.
+ * - Tablet parado (elegido por el usuario: "apilada, botones en fila"): las
+ *   Columnas se apilan también en 820 (WordPress las pone lado a lado desde
+ *   782 px, con `!important`), los textos miden como mucho
+ *   `tarjetaLlamado.medida` (= `mensaje.medidaTablet`, 50ch) y los botones
+ *   van lado a lado.
+ * - Tablet acostado y desde laptop (elegido por el usuario: "columna del
+ *   texto más ancha"): dos columnas en proporción `proporcionTitulo` 2 :
+ *   `proporcionTexto` 3 (con `flex-grow`), así los dos botones entran en fila,
+ *   como el Figma. Con columnas iguales, en español quedaban uno debajo del
+ *   otro en 1024 y 1180.
+ * - Laptop y escritorio (`--desktop`, 09/12/2026; el usuario eligió las
+ *   cuatro diferencias con el Figma que se le mostraron): columnas iguales
+ *   (`escritorio.proporcionTitulo` y `proporcionTexto`, 1 : 1, con la del
+ *   texto de al menos `escritorio.minimoTexto`, 30rem; los botones
+ *   ya entran en fila), título que corta "¿Necesitas Grillo MÁS / para tu
+ *   próxima cosecha?", como el Figma (ancho máximo `escritorio.medidaTitulo`,
+ *   12,8em, y renglones equilibrados), alineadas arriba (el título y el
+ *   párrafo empiezan a la misma altura), relleno de arriba y abajo
+ *   `escritorio.rellenoBloque` (`spacing-60`, 56 px; antes 80), a los
+ *   costados `escritorio.rellenoLados` (`spacing-70`, 80 px; antes 48; en el
+ *   Figma ~88) y título en
+ *   `escritorio.titulo` (= `mensaje.titulo`: 36 px en 1280, 41 en 1440, 48
+ *   desde ~1700) con renglones de `escritorio.alturaLinea` (1,1). Si el
+ *   editor le elige un tamaño al título, manda el del editor.
+ * - Variante en fila (09/12/2026, "¿Quieres conocernos?" en Quiénes somos):
+ *   en vez de Columnas, un Grupo con layout flexible (en fila, separados a
+ *   los extremos, centrados a lo alto, con salto de línea) con el texto (un
+ *   Grupo con el título y el párrafo) y los botones. El texto crece y no
+ *   baja de `tarjetaLlamado.fila.texto` (24rem): si no entran los dos, los
+ *   botones pasan abajo. En mobile los botones van a todo el ancho, como en
+ *   la variante con Columnas.
+ */
+
+.wp-block-group.is-style-tarjeta-llamado {
+	--wp--custom--color--acento: var(--wp--preset--color--acento-oscuro);
+	--wp--preset--color--texto-suave: var(--wp--preset--color--texto-suave-oscuro);
+}
+
+// Contenido suelto (sin Columnas ni fila: la declaración de
+// Responsabilidad social): los párrafos no pasan del ancho de lectura y el
+// título, de `tarjetaLlamado.medidaDeclaracion` (33em, en unidades del
+// propio título: renglones de ~62 caracteres, como el Figma).
+.wp-block-group.is-style-tarjeta-llamado > p:not(.is-style-eyebrow) {
+	max-inline-size: var(--wp--custom--lectura--medida);
+}
+
+.wp-block-group.is-style-tarjeta-llamado > h2 {
+	max-inline-size: var(--wp--custom--tarjeta-llamado--medida-declaracion);
+}
+
+// El título suelto es una declaración: `tarjetaLlamado.declaracion` (20 px
+// en el teléfono, 31 desde 1440, como el Figma), en vez de la escala de los
+// títulos de la tarjeta. Si el editor le elige un tamaño, manda el del
+// editor.
+.wp-block-group.is-style-tarjeta-llamado > h2:not([class*="-font-size"]) {
+	font-size: var(--wp--custom--tarjeta-llamado--declaracion);
+}
+
+// La nota (el párrafo después de los botones) va en `tarjetaLlamado.nota`
+// (`x-small`) y desde laptop en `escritorio.nota` (`small`, 16 px; en el
+// Figma ~15). Por eso en el pattern no tiene tamaño elegido.
+.wp-block-group.is-style-tarjeta-llamado .wp-block-buttons + p:not([class*="-font-size"]) {
+	font-size: var(--wp--custom--tarjeta-llamado--nota);
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-tarjeta-llamado .wp-block-buttons {
+		flex-direction: column;
+		align-items: stretch;
+
+		> .wp-block-button,
+		> .wp-block-button > .wp-block-button__link {
+			width: 100%;
+		}
+	}
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-style-tarjeta-llamado > .wp-block-columns {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+
+		> .wp-block-column > p {
+			max-inline-size: var(--wp--custom--tarjeta-llamado--medida);
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-group.is-style-tarjeta-llamado > .wp-block-columns {
+
+		> .wp-block-column:first-child {
+			flex-grow: var(--wp--custom--tarjeta-llamado--proporcion-titulo);
+		}
+
+		> .wp-block-column:last-child {
+			flex-grow: var(--wp--custom--tarjeta-llamado--proporcion-texto);
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-tarjeta-llamado {
+		padding-block: var(--wp--custom--tarjeta-llamado--escritorio--relleno-bloque);
+		padding-inline: var(--wp--custom--tarjeta-llamado--escritorio--relleno-lados);
+
+		.wp-block-buttons + p:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--tarjeta-llamado--escritorio--nota);
+		}
+
+		> .wp-block-columns {
+
+			> .wp-block-column {
+				align-self: flex-start;
+			}
+
+			> .wp-block-column:first-child {
+				flex-grow: var(--wp--custom--tarjeta-llamado--escritorio--proporcion-titulo);
+			}
+
+			// Nunca más angosta que lo que piden los dos botones en fila (en
+			// 1200, con columnas iguales, medía 464 y en español los botones
+			// necesitan 470). En 1200 el título va en 3
+			// renglones en español: "para tu próxima cosecha?" pide 447 px.
+			> .wp-block-column:last-child {
+				flex-grow: var(--wp--custom--tarjeta-llamado--escritorio--proporcion-texto);
+				min-inline-size: var(--wp--custom--tarjeta-llamado--escritorio--minimo-texto);
+			}
+		}
+
+		// Corta como el Figma: "¿Necesitas Grillo MÁS / para tu próxima
+		// cosecha?" ("¿Necesitas Grillo MÁS para" mide 13,1em y "para tu
+		// próxima cosecha?" 12,4em) y, en inglés, equilibrado: "Need Grillo
+		// MÁS for / your next harvest?". Solo en la variante con Columnas: en
+		// la variante en fila el título va en un renglón ("¿Tu industria no
+		// está en la lista?" en Soluciones).
+		> .wp-block-columns h2 {
+			max-inline-size: var(--wp--custom--tarjeta-llamado--escritorio--medida-titulo);
+			text-wrap: balance;
+		}
+
+		// Los títulos de las variantes con Columnas y en fila; el título
+		// suelto (la declaración) tiene su propia escala.
+		:is(.wp-block-columns, .wp-block-group) h2:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--tarjeta-llamado--escritorio--titulo);
+			line-height: var(--wp--custom--tarjeta-llamado--escritorio--altura-linea);
+		}
+	}
+}
+
+// Variante en fila: texto a la izquierda y botones a la derecha.
+.wp-block-group.is-style-tarjeta-llamado > .wp-block-group.is-layout-flex > .wp-block-group {
+	flex: 1 1 var(--wp--custom--tarjeta-llamado--fila--texto);
+	min-inline-size: 0;
+
+	> p {
+		max-inline-size: var(--wp--custom--lectura--medida);
+	}
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-style-tarjeta-llamado > .wp-block-group.is-layout-flex > .wp-block-buttons {
+		flex-basis: 100%;
+	}
+}
+
+// Separador dentro de la tarjeta: el color del texto al 16 %, como las
+// líneas de "Perfiles" sobre oscuro ("No es una acción aislada" en
+// Responsabilidad social; en el Figma #2B2F3B sobre #101423). Hereda el
+// color de la tarjeta (el navegador le pone gris a los <hr>).
+.wp-block-group.is-style-tarjeta-llamado .wp-block-separator {
+	color: inherit;
+	border-color: color-mix(in srgb, currentcolor 16%, transparent);
+}
+

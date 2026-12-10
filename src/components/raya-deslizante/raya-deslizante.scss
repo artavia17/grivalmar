@@ -1,0 +1,30 @@
+// Raya deslizante (index.js): una raya corta centrada bajo el enlace, del
+// color del enlace. Tamaño rayaCorta.ancho × rayaCorta.grosor (16 × 2 px), a
+// rayaCorta.separacion (spacing-10) del texto. Se posiciona respecto del
+// primer ancestro posicionado del contenedor (index.js mide desde ahí).
+.grivalmar-raya {
+	position: absolute;
+	top: 0;
+	left: calc(-1 * var(--wp--custom--raya-corta--ancho) / 2);
+	width: var(--wp--custom--raya-corta--ancho);
+	height: var(--wp--custom--raya-corta--grosor);
+	border-radius: var(--wp--custom--radio--pildora);
+	background-color: var(--grivalmar-raya-color, currentcolor);
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(var(--grivalmar-raya-x, 0rem), calc(var(--grivalmar-raya-y, 0rem) + var(--wp--custom--raya-corta--separacion)));
+	transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+	&.is-visible {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.grivalmar-raya.is-deslizando {
+		transition-property: opacity, transform, background-color;
+		transition-duration: var(--wp--custom--interaccion--duracion), var(--wp--custom--interaccion--recorrido), var(--wp--custom--interaccion--recorrido);
+		transition-timing-function: var(--wp--custom--interaccion--curva);
+	}
+}

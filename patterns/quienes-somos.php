@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"tagName":"section","metadata":{"name":"<?php echo esc_attr__( 'Quiénes somos', 'grivalmar' ); ?>"},"align":"wide","className":"is-style-tarjeta","layout":{"type":"default"}} -->
 <section class="wp-block-group alignwide is-style-tarjeta"><!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns"><!-- wp:column {"metadata":{"name":"<?php echo esc_attr__( 'Foto', 'grivalmar' ); ?>"}} -->
-<div class="wp-block-column"><!-- wp:grivalmar/imagen-responsive /--></div>
+<div class="wp-block-column"><!-- wp:grivalmar/imagen-responsive {"className":"is-ampliable"} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"metadata":{"name":"<?php echo esc_attr__( 'Texto', 'grivalmar' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}}} -->

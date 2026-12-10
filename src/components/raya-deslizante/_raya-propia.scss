@@ -1,0 +1,25 @@
+// Raya propia de cada enlace (mixin), para cuando no hay script o mientras
+// carga: la misma raya corta de index.js, fija bajo el centro del enlace,
+// que aparece con un fundido al pasar el cursor o con el foco. Donde el
+// script pone la raya deslizante (.tiene-raya), cada lugar la apaga.
+@mixin raya-propia {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		top: calc(100% + var(--wp--custom--raya-corta--separacion));
+		left: calc(50% - var(--wp--custom--raya-corta--ancho) / 2);
+		width: var(--wp--custom--raya-corta--ancho);
+		height: var(--wp--custom--raya-corta--grosor);
+		border-radius: var(--wp--custom--radio--pildora);
+		background-color: currentcolor;
+		opacity: 0;
+		transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+	}
+
+	&:hover::before,
+	&:focus-visible::before {
+		opacity: 1;
+	}
+}

@@ -12,7 +12,8 @@
  * el texto queda fijo: para otro idioma se crea la parte
  * "cabecera-acciones-{código}" (inc/idiomas/plantillas.php).
  *
- * El enlace de Contacto apunta a "#" hasta que exista la página.
+ * Contacto lleva a la página Contacto del idioma actual
+ * (grivalmar_url_contacto(), en inc/contacto.php).
  *
  * @package Grivalmar
  */
@@ -25,7 +26,7 @@
 	<!-- wp:buttons -->
 	<div class="wp-block-buttons">
 		<!-- wp:button {"className":"is-style-contraste"} -->
-		<div class="wp-block-button is-style-contraste"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Contacto', 'grivalmar' ); ?></a></div>
+		<div class="wp-block-button is-style-contraste"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto() ); ?>"><?php echo esc_html__( 'Contacto', 'grivalmar' ); ?></a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

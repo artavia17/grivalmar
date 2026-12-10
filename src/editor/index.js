@@ -9,3 +9,4 @@ import './idioma-panel';
 import './formato-acento';
 import './boton-icono';
 import './estilos-boton';
+import './ampliar';

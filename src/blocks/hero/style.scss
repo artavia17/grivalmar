@@ -4,8 +4,11 @@
 //   lateral global (--wp--style--root--padding-*).
 // - Las zonas internas están en orden fijo (templateLock "all"). Diseño
 //   "Portada": 1 Marca · 2 Título · 3 Texto · 4 Acciones; las reglas por
-//   posición de zona van con :not(.is-diseno-producto). Diseño "Producto"
-//   (1 Marca · 2 Contenido · 3 Ficha): al final del archivo.
+//   posición de zona van con .is-diseno-portada. Lo que comparte con el
+//   diseño "Página" (pantalla completa en mobile, tamaño del H1 en desktop)
+//   va con :not(.is-diseno-producto) (en mobile, la pantalla completa es
+//   solo de la portada). Diseños "Producto" (1 Marca ·
+//   2 Contenido · 3 Ficha) y "Página" (1 Contenido): al final del archivo.
 // - Breakpoints: (--tablet) y (--desktop) los reemplaza postcss.config.js
 //   con los valores de theme.json.
 
@@ -89,7 +92,10 @@
 		padding-block: var(--wp--preset--spacing--60);
 	}
 
-	section.wp-block-grivalmar-hero:not(.is-diseno-producto) {
+	// Solo la portada: el diseño "Página" mide lo que mide su contenido
+	// (pedido del usuario el 09/12/2026: a pantalla completa le sobraba
+	// mucho aire arriba y abajo).
+	section.wp-block-grivalmar-hero.is-diseno-portada {
 		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin));
 	}
 
@@ -117,7 +123,7 @@
 
 	// Párrafos de la zona Texto: un punto más chicos. Si el editor les elige
 	// otro tamaño, manda el del editor.
-	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido > :nth-child(3) p:not(.is-style-eyebrow) {
+	.wp-block-grivalmar-hero.is-diseno-portada .wp-block-grivalmar-hero__contenido > :nth-child(3) p:not(.is-style-eyebrow) {
 		font-size: var(--wp--preset--font-size--small);
 	}
 }
@@ -137,7 +143,7 @@
 
 @media not all and (--tablet) {
 
-	section.wp-block-grivalmar-hero:not(.is-diseno-producto):has(+ .wp-block-group.is-style-tarjeta) {
+	section.wp-block-grivalmar-hero.is-diseno-portada:has(+ .wp-block-group.is-style-tarjeta) {
 		min-height: calc(var(--wp--custom--hero--altura) - var(--grivalmar-barra-admin) + var(--wp--custom--tarjeta--superposicion));
 	}
 }
@@ -156,7 +162,7 @@
 		}
 	}
 
-	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero.is-diseno-portada .wp-block-grivalmar-hero__contenido {
 
 		> * {
 			max-width: var(--wp--style--global--content-size);
@@ -186,7 +192,7 @@
 // en la misma fila y llevan el mismo margen.
 @media (--tablet) and (not (--desktop)) {
 
-	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero.is-diseno-portada .wp-block-grivalmar-hero__contenido {
 		row-gap: 0;
 
 		> :nth-child(2) {
@@ -257,7 +263,7 @@
 
 @media (--tablet) and (orientation: landscape) {
 
-	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero.is-diseno-portada .wp-block-grivalmar-hero__contenido {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: var(--wp--preset--spacing--50);
 
@@ -288,7 +294,7 @@
 //   Texto (6)      | Acciones (6, abajo a la derecha)
 @media (--desktop) {
 
-	.wp-block-grivalmar-hero:not(.is-diseno-producto) .wp-block-grivalmar-hero__contenido {
+	.wp-block-grivalmar-hero.is-diseno-portada .wp-block-grivalmar-hero__contenido {
 		grid-template-columns: repeat(12, minmax(0, 1fr));
 		column-gap: var(--wp--preset--spacing--50);
 
@@ -352,7 +358,8 @@
 // todo el ancho apagándose hacia abajo (máscara `hero.producto.fundido`: la
 // imagen es estática, así que la máscara no da el salto que daba en Safari
 // con una foto animada), el contenido y la ficha, uno debajo del otro.
-// Tablet y escritorio: pendientes (por ahora, el mismo orden).
+// Tablet (elegido por el usuario el 09/12/2026: "contenido y ficha lado a
+// lado" parado y "como el Figma" acostado): ver la regla de abajo.
 // -------------------------------------------------------------------------
 
 .wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido {
@@ -410,10 +417,13 @@
 	// mismo alto arriba, así su texto no queda debajo de la insignia.
 	> :nth-child(3) {
 
+		// La insignia es inline-flex: como bloque (flex, del ancho de su
+		// texto), su margen negativo baja el dato completo.
 		> .wp-block-grivalmar-badge {
 			position: relative;
 			z-index: 1;
-			align-self: flex-start;
+			display: flex;
+			inline-size: fit-content;
 			margin-block-end: calc(-1 * var(--wp--custom--hero--producto--solape-insignia));
 		}
 
@@ -427,6 +437,248 @@
 
 		> .wp-block-group > * + * {
 			margin-block-start: var(--wp--preset--spacing--30);
+		}
+	}
+}
+
+// Diseño "Producto" desde tablet: arriba la Marca a lo ancho, con el logo y
+// la ilustración en la misma celda (el logo arriba a la izquierda, encima);
+// abajo, el Contenido y la Ficha lado a lado (`hero.producto.tablet.columnas`,
+// 3 : 2, como el Figma), subiendo sobre la cola apagada de la ilustración
+// (margen negativo de la Marca, en `cqi` del contenido: el alto de la
+// ilustración depende de su ancho). La ilustración va centrada (pedido del
+// usuario el 09/12/2026: contra el borde derecho se veía "torcida"): mide
+// `hero.producto.tablet.ilustracion` (70 %) con el iPad parado y
+// `hero.producto.horizontal.ilustracion` (78 %) acostado y desde laptop (en
+// el Figma va del 6 al 92 %, casi centrada).
+@media (--tablet) {
+
+	.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido {
+		container-type: inline-size;
+		grid-template-columns: var(--wp--custom--hero--producto--tablet--columnas);
+		column-gap: var(--wp--preset--spacing--70);
+
+		> * {
+			position: relative;
+			z-index: 1;
+		}
+
+		> :nth-child(1) {
+			z-index: 0;
+			display: grid;
+			grid-column: 1 / -1;
+			margin-block-end: calc(-1 * var(--wp--custom--hero--producto--tablet--solape));
+
+			> * {
+				grid-area: 1 / 1;
+				margin-block-start: 0;
+			}
+
+			> .wp-block-image {
+				z-index: 1;
+				align-self: start;
+				justify-self: start;
+			}
+
+			> .wp-block-grivalmar-imagen-responsive {
+				justify-self: center;
+				inline-size: var(--wp--custom--hero--producto--tablet--ilustracion);
+			}
+		}
+
+		> :nth-child(2) {
+			grid-column: 1;
+		}
+
+		> :nth-child(3) {
+			grid-column: 2;
+			align-self: start;
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido > :nth-child(1) {
+		margin-block-end: calc(-1 * var(--wp--custom--hero--producto--horizontal--solape));
+
+		> .wp-block-grivalmar-imagen-responsive {
+			inline-size: var(--wp--custom--hero--producto--horizontal--ilustracion);
+		}
+	}
+}
+
+// Diseño "Producto" en laptop y escritorio (09/12/2026, el usuario eligió las
+// cuatro diferencias con el Figma que se le mostraron):
+// - Menos aire arriba: de la barra al logo, `hero.producto.escritorio.aire`
+//   (spacing-60, 56 px, como el Figma; antes 120, el de la portada).
+// - Título como el Figma: `hero.producto.escritorio.titulo` (la escala de los
+//   otros títulos con tope de 2.75rem: 36 px en 1280, 40,5 en 1440, 44 desde
+//   ~1560; en el Figma ~44), cortado como el diseño (sin repartir renglones
+//   y con un ancho máximo en unidades del propio título,
+//   `hero.producto.escritorio.medidaTitulo`, 16.8em: "Metabisulfito de sodio
+//   para cuidar" mide 16,5em y con "tu", 17,2: "Metabisulfito de sodio para
+//   cuidar / tu camarón desde la cosecha" en cualquier ancho).
+// - Logo como el Figma: `hero.producto.escritorio.logo` (14,7 % del ancho del
+//   contenido: 174 px en 1280, 198 en 1440, 226 en 1920).
+// - Camarón más chico en laptop (1200 a 1439): `hero.producto.laptop.
+//   ilustracion` (62 %) y su solape (`laptop.solape`), así el título entra en
+//   la primera pantalla de una laptop de 800 px de alto. Desde 1440, el de
+//   tablet acostado (78 %).
+// Escritorio (09/12/2026, el usuario eligió las cuatro diferencias con el
+// Figma de 1920 que se le mostraron):
+// - Menos aire abajo: `hero.producto.escritorio.aireAbajo` (spacing-60; de la
+//   nota al borde, ~84 px; en el Figma ~79, antes 148).
+// - Párrafo como el Figma: `hero.producto.escritorio.parrafo` (la escala de
+//   los textos del sitio, 16 → 18; en el Figma ~17,6).
+// - Logo con tope: `hero.producto.escritorio.logo` no pasa de 12.625rem (202
+//   px, el del Figma; con el contenido de 1536 llegaba a 226).
+// - Contenido más arriba desde 1440 (`--amplio`): sube
+//   `hero.producto.amplio.solape` (20cqi) sobre la cola apagada; en 1920 las
+//   insignias quedan a ~680 px de la barra, como el Figma (antes 774).
+@media (--desktop) {
+
+	section.wp-block-grivalmar-hero.is-diseno-producto {
+		padding-block-start: var(--wp--custom--hero--producto--escritorio--aire);
+		padding-block-end: var(--wp--custom--hero--producto--escritorio--aire-abajo);
+	}
+
+	.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido {
+
+		h1 {
+			max-inline-size: var(--wp--custom--hero--producto--escritorio--medida-titulo);
+			text-wrap: wrap;
+		}
+
+		h1:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--hero--producto--escritorio--titulo);
+		}
+
+		> :nth-child(1) > .wp-block-image img {
+			inline-size: var(--wp--custom--hero--producto--escritorio--logo);
+		}
+
+		> :nth-child(2) > p:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--hero--producto--escritorio--parrafo);
+		}
+	}
+}
+
+@media (--amplio) {
+
+	.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido > :nth-child(1) {
+		margin-block-end: calc(-1 * var(--wp--custom--hero--producto--amplio--solape));
+	}
+}
+
+@media (--desktop) and (not (--amplio)) {
+
+	.wp-block-grivalmar-hero.is-diseno-producto .wp-block-grivalmar-hero__contenido > :nth-child(1) {
+		margin-block-end: calc(-1 * var(--wp--custom--hero--producto--laptop--solape));
+
+		> .wp-block-grivalmar-imagen-responsive {
+			inline-size: var(--wp--custom--hero--producto--laptop--ilustracion);
+		}
+	}
+}
+
+// Diseño "Página" (09/12/2026, página Quiénes somos; pedido del usuario:
+// "reutilizar el banner del home"). Una sola zona, Contenido (antetítulo,
+// H1, párrafo y botones), en una columna a la izquierda. Comparte con la
+// portada el fondo, la capa, la animación, los rellenos y el tamaño del H1
+// en desktop. En mobile no ocupa la pantalla completa: mide lo que mide su
+// contenido (crece con el ancho del
+// contenido; 60 px en 1440, como el Figma).
+// - El acento de los títulos es `hero.pagina.acento` (el celeste
+//   `acento-azul-oscuro`, #6FA0FF medido en el Figma), no el amarillo de la
+//   portada. El antetítulo lleva ese color desde el editor.
+// - Espacio entre bloques `hero.pagina.separacion` (`spacing-40`) y antes de
+//   los botones `separacionBotones` (`spacing-50`).
+// - Tablet: la columna mide como mucho el ancho de lectura del sitio
+//   (content-size, 760) y el párrafo `lectura.medida`. Desktop:
+//   `hero.pagina.medida` (dos tercios del contenido, como la columna del
+//   título de la portada): el título corta como el Figma ("Comercializamos
+//   químicos y / materias primas. Nos / involucramos para que tu /
+//   operación siga en marcha.").
+.wp-block-grivalmar-hero.is-diseno-pagina {
+	--wp--custom--color--acento: var(--wp--custom--hero--pagina--acento);
+
+	// En el teléfono el título reparte sus renglones parejos: con el corte
+	// normal quedaba "marcha." sola al final. Desde tablet ya lo hace la
+	// regla general y en desktop corta como el Figma.
+	h1 {
+		text-wrap: balance;
+	}
+
+	.wp-block-grivalmar-hero__contenido > :nth-child(1) {
+
+		> :not(:first-child) {
+			margin-block-start: var(--wp--custom--hero--pagina--separacion);
+		}
+
+		> .wp-block-buttons {
+			margin-block-start: var(--wp--custom--hero--pagina--separacion-botones);
+		}
+	}
+}
+
+@media (--tablet) {
+
+	.wp-block-grivalmar-hero.is-diseno-pagina .wp-block-grivalmar-hero__contenido > :nth-child(1) {
+		max-inline-size: var(--wp--style--global--content-size);
+
+		> p:not(.is-style-eyebrow) {
+			max-inline-size: var(--wp--custom--lectura--medida);
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-grivalmar-hero.is-diseno-pagina .wp-block-grivalmar-hero__contenido > :nth-child(1) {
+		max-inline-size: var(--wp--custom--hero--pagina--medida);
+	}
+
+	// Corta como el Figma (sin repartir los renglones), pero sin dejar una
+	// palabra sola al final: en Soluciones, en inglés, quedaba "running."
+	// sola (09/12/2026).
+	.wp-block-grivalmar-hero.is-diseno-pagina .wp-block-grivalmar-hero__contenido h1 {
+		text-wrap: pretty;
+	}
+}
+
+// En mobile, el aire de arriba (desde la barra) y de abajo es el de una
+// sección con fondo (`hero.pagina.rellenoMobile` = `seccion-fondo`, 56 px),
+// como "Cómo trabajamos" (pedido del usuario el 09/12/2026, con una captura
+// de esa franja; antes 32).
+@media not all and (--tablet) {
+
+	section.wp-block-grivalmar-hero.is-diseno-pagina {
+		padding-block: var(--wp--custom--hero--pagina--relleno-mobile);
+	}
+}
+
+// Hero de página con el estilo "Foto destacada" (styles/blocks/
+// hero-foto-destacada.json, 09/12/2026, Responsabilidad social; elegido por
+// el usuario: "más alto, texto abajo, como el Figma"). Desde tablet el hero
+// mide `hero.pagina.fotoDestacada.altura` (el 85 % del alto de la pantalla,
+// pero no más que el 75 % de su ancho, así en el iPad parado no queda una
+// franja altísima; menos la barra de administración), el texto va abajo y la
+// capa se oscurece hacia abajo: es
+// una máscara (`fotoDestacada.degradado`) sobre la capa, así arriba se ven
+// las caras y abajo se lee el texto. La opacidad de la capa (barra lateral)
+// sigue mandando: la máscara la multiplica. En el teléfono, como los otros
+// heroes de página.
+@media (--tablet) {
+
+	section.wp-block-grivalmar-hero.is-diseno-pagina.is-style-foto-destacada {
+		--grivalmar-altura: var(--wp--custom--hero--pagina--foto-destacada--altura);
+		--grivalmar-barra: var(--wp-admin--admin-bar--height, 0rem);
+		min-height: calc(var(--grivalmar-altura) - var(--grivalmar-barra));
+		justify-content: flex-end;
+
+		.wp-block-grivalmar-hero__capa {
+			mask-image: var(--wp--custom--hero--pagina--foto-destacada--degradado);
 		}
 	}
 }

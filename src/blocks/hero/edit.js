@@ -10,8 +10,9 @@
  * Contenido: zonas fijas que la grilla de style.scss ubica según el
  * dispositivo. Diseño "Portada": cuatro zonas (Marca, Título, Texto y
  * Acciones), ver PLANTILLA. Diseño "Producto": tres zonas (Marca, Contenido y
- * Ficha), ver PLANTILLA_PRODUCTO. El diseño se elige al insertar el bloque
- * (variaciones "Hero" y "Hero de producto", en index.js).
+ * Ficha), ver PLANTILLA_PRODUCTO. Diseño "Página": una zona (Contenido), ver
+ * PLANTILLA_PAGINA. El diseño se elige al insertar el bloque (variaciones
+ * "Hero", "Hero de producto" y "Hero de página", en index.js).
  */
 import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
@@ -288,22 +289,81 @@ const PLANTILLA_PRODUCTO = [
 	],
 ];
 
+/**
+ * Diseño "Página" (09/12/2026, página Quiénes somos): una sola zona,
+ * Contenido, con el antetítulo, el título (H1), un párrafo y los botones,
+ * en una columna a la izquierda. El antetítulo lleva el color del acento
+ * del diseño (celeste, como el Figma).
+ */
+const PLANTILLA_PAGINA = [
+	[
+		'core/group',
+		{
+			metadata: { name: __( 'Contenido', 'grivalmar' ) },
+			templateLock: false,
+			layout: { type: 'default' },
+		},
+		[
+			[
+				'core/paragraph',
+				{
+					className: 'is-style-eyebrow',
+					textColor: 'acento-azul-oscuro',
+					placeholder: __( 'Antetítulo', 'grivalmar' ),
+				},
+			],
+			[
+				'core/heading',
+				{
+					level: 1,
+					placeholder: __(
+						'Título principal de la página (único H1)',
+						'grivalmar'
+					),
+				},
+			],
+			[
+				'core/paragraph',
+				{
+					placeholder: __( 'Párrafo principal', 'grivalmar' ),
+				},
+			],
+			[
+				'core/buttons',
+				{},
+				[
+					[
+						'core/button',
+						{ className: 'is-style-primario has-icono-mensaje' },
+					],
+				],
+			],
+		],
+	],
+];
+
+const PLANTILLAS = {
+	portada: PLANTILLA,
+	producto: PLANTILLA_PRODUCTO,
+	pagina: PLANTILLA_PAGINA,
+};
+
 export default function Edit( { attributes, setAttributes, isSelected } ) {
-	const { capaColor, capaOpacidad, animacion, diseno } = attributes;
-	const esProducto = 'producto' === diseno;
+	const { capaColor, capaOpacidad, animacion } = attributes;
+	const diseno = PLANTILLAS[ attributes.diseno ]
+		? attributes.diseno
+		: 'portada';
 	const imagen = normalizarImagen( attributes.imagen );
 	const [ dispositivo, setDispositivo ] = useState( 'desktop' );
 	const [ paleta = [] ] = useSettings( 'color.palette' );
 
 	const blockProps = useBlockProps( {
-		className: `is-contexto-oscuro is-diseno-${
-			esProducto ? 'producto' : 'portada'
-		}`,
+		className: `is-contexto-oscuro is-diseno-${ diseno }`,
 	} );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'wp-block-grivalmar-hero__contenido' },
 		{
-			template: esProducto ? PLANTILLA_PRODUCTO : PLANTILLA,
+			template: PLANTILLAS[ diseno ],
 			templateLock: 'all',
 		}
 	);

@@ -22,6 +22,8 @@
 // configurar). Acá ese corte se lleva a (--menu), que es donde el menú
 // completo entra en la barra (theme.json → settings.custom.breakpoints.menu).
 
+@use "../components/raya-deslizante/raya-propia" as *;
+
 // -----------------------------------------------------------------------------
 // 1. Posición: la barra queda fija arriba, siempre
 // -----------------------------------------------------------------------------
@@ -77,6 +79,18 @@
 	.wp-block-post-content > .wp-block-grivalmar-hero:first-child .wp-block-grivalmar-hero__contenido {
 		margin-block-start: calc(var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto));
 	}
+}
+
+// Si la página empieza con una franja de color a todo el ancho (la página
+// Contacto y la 404, 09/12/2026), la franja sube debajo de la cabecera,
+// como el hero:
+// su fondo llega hasta arriba de la pantalla, detrás de la barra, y su
+// contenido no se mueve (un borde transparente del alto de la cabecera, que
+// el fondo pinta, ocupa el lugar que sube).
+.wp-site-blocks:not(.is-root-container) > main > .alignfull.has-background:first-child,
+.wp-site-blocks:not(.is-root-container) > main .wp-block-post-content > .alignfull.has-background:first-child {
+	margin-block-start: calc(-1 * (var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto)));
+	border-block-start: calc(var(--wp--custom--cabecera--separacion) + var(--wp--custom--cabecera--alto)) solid transparent;
 }
 
 // Los enlaces a una sección de la página (#…) no quedan tapados por la barra.
@@ -216,20 +230,24 @@ body {
 // Página actual: en naranja, en la barra y en el menú del teléfono, como el
 // Figma de "Grillo MÁS" (09/12/2026). El naranja del Figma (#FC3E00) tiene un
 // contraste de 3,6:1 con la barra blanca; el usuario eligió uno apenas más
-// oscuro (`naranja`, #DD3600: 4,6:1), con el token cabecera.enlaceActual. Sin
-// píldora: la píldora es solo para el cursor y el foco.
+// oscuro (`naranja`, #DD3600: 4,6:1), con el token cabecera.enlaceActual. En
+// seminegrita (cabecera.pesoActual, 600; el 09/12/2026 el usuario pidió
+// negrita y, al verla, eligió una más liviana). Sin subrayado fijo: el
+// subrayado es solo para el cursor y el foco.
 :is(.grivalmar-cabecera, .grivalmar-menu-movil) .wp-block-navigation-item__content[aria-current="page"] {
 	color: var(--wp--custom--cabecera--enlace-actual);
+	font-weight: var(--wp--custom--cabecera--peso-actual);
 }
 
 // Desde (--menu) el menú ocupa el centro de la barra. Al pasar el cursor,
-// detrás del enlace aparece con un fundido una píldora suave, con la misma
-// forma que la barra, Contacto y la insignia (elegido por el usuario el
-// 06/12/2026; antes era un subrayado y le pareció genérico). La píldora es
-// un ::before detrás del texto, así el texto no se mueve y el espacio entre
-// enlaces no cambia. Mide la mitad del espacio entre enlaces a cada lado y
-// spacing-20 arriba y abajo. También marca el foco (la página actual va en
-// naranja, sin píldora).
+// bajo el centro del enlace aparece con un fundido una raya corta del color
+// del enlace (09/12/2026, pedido del usuario: "una border bottom que lo
+// persiga al hover", en lugar de la píldora de fondo del 06/12/2026; al ver
+// la del ancho del texto, eligió la corta centrada). Mide rayaCorta.ancho ×
+// rayaCorta.grosor (16 × 2 px) y va a rayaCorta.separacion (spacing-10) del
+// texto. Con el script (src/components/raya-deslizante/), una sola raya se
+// desliza de enlace en enlace; sin él, cada enlace tiene la suya fija (un
+// ::before, mixin raya-propia), así el texto no se mueve.
 // En laptops angostas los enlaces entran justo. Para que respiren, entre
 // 1280 y 1440 px van un poco más chicos y más juntos, y crecen de a poco
 // hasta las medidas del Figma, que tienen desde 1440 (theme.json →
@@ -254,71 +272,13 @@ body {
 	}
 
 	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation-item__content {
-		position: relative;
-		isolation: isolate;
-
-		&::before {
-			content: "";
-			position: absolute;
-			z-index: -1;
-			inset-block: calc(-1 * var(--wp--preset--spacing--20));
-			inset-inline: calc(-1 * var(--wp--custom--cabecera--enlaces--separacion) / 2);
-			border-radius: var(--wp--custom--radio--pildora);
-			background-color: var(--wp--custom--interaccion--tinte-contorno);
-			opacity: 0;
-			transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
-		}
-
-		&:hover::before,
-		&:focus-visible::before {
-			opacity: 1;
-		}
+		// Raya propia de cada enlace (sin script).
+		@include raya-propia;
 	}
 
-	// Con el script de la píldora que se arrastra (más abajo), la píldora
-	// propia de cada enlace solo dibuja el anillo de foco, sin fondo.
-	.grivalmar-cabecera .is-style-barra.tiene-pildora > .grivalmar-cabecera__menu .wp-block-navigation-item__content::before {
-		background-color: transparent;
-	}
-}
-
-// Píldora que se arrastra (src/cabecera/index.js, pedido el 06/12/2026): una
-// sola píldora en la barra que se desliza al enlace que está bajo el cursor,
-// así va "arrastrándose" de uno a otro. El idioma no la usa. Al salir de la
-// barra se desvanece (o vuelve a la página actual, si hay). El script solo
-// pone la posición y el tamaño del texto (--grivalmar-pildora-x, -y, -ancho,
-// -alto);
-// el aire alrededor sale de acá: la mitad del espacio entre enlaces a los
-// costados y spacing-20 arriba y abajo, como la píldora de cada enlace.
-// Va detrás del texto (z-index -1 dentro de la barra, que es fija y forma su
-// propio contexto). Sin el script, queda la píldora de cada enlace.
-.grivalmar-cabecera__pildora {
-	--grivalmar-pildora-aire-x: calc(var(--wp--custom--cabecera--enlaces--separacion) / 2);
-	--grivalmar-pildora-aire-y: var(--wp--preset--spacing--20);
-	position: absolute;
-	z-index: -1;
-	top: 0;
-	left: 0;
-	width: calc(var(--grivalmar-pildora-ancho, 0rem) + 2 * var(--grivalmar-pildora-aire-x));
-	height: calc(var(--grivalmar-pildora-alto, 0rem) + 2 * var(--grivalmar-pildora-aire-y));
-	border-radius: var(--wp--custom--radio--pildora);
-	background-color: var(--wp--custom--interaccion--tinte-contorno);
-	opacity: 0;
-	pointer-events: none;
-	transform: translate(calc(var(--grivalmar-pildora-x, 0rem) - var(--grivalmar-pildora-aire-x)), calc(var(--grivalmar-pildora-y, 0rem) - var(--grivalmar-pildora-aire-y)));
-	transition: opacity var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
-
-	&.is-visible {
-		opacity: 1;
-	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-	.grivalmar-cabecera__pildora.is-deslizando {
-		transition-property: opacity, transform, width, height;
-		transition-duration: var(--wp--custom--interaccion--duracion), var(--wp--custom--interaccion--recorrido), var(--wp--custom--interaccion--recorrido), var(--wp--custom--interaccion--recorrido);
-		transition-timing-function: var(--wp--custom--interaccion--curva);
+	// Con la raya deslizante, la de cada enlace no se dibuja.
+	.grivalmar-cabecera .is-style-barra.tiene-raya > .grivalmar-cabecera__menu .wp-block-navigation-item__content::before {
+		content: none;
 	}
 }
 
@@ -407,8 +367,8 @@ body {
 	gap: var(--wp--preset--spacing--40);
 }
 
-// Idioma: en la barra, una raya animada al pasar el cursor (más abajo,
-// antes de la sección 7). En la tarjeta del menú el interruptor En / Es
+// Idioma: en la barra, la raya corta deslizante (más abajo, antes de la
+// sección 7). En la tarjeta del menú el interruptor En / Es
 // tiene su propio estilo (sección 6).
 .grivalmar-idiomas {
 	margin: 0;
@@ -770,33 +730,27 @@ body {
 // 7. Foco visible con el teclado
 // -----------------------------------------------------------------------------
 
-// Idioma en la barra: raya animada (06/12/2026, pedido del usuario: "nada
-// más", sin píldora). Al pasar el cursor, una raya fina del color del texto
-// entra por la izquierda bajo la letra; al quitarlo sigue de largo y sale
-// por la derecha, como el barrido de los botones (theme.css). Es un
-// degradado de un color en el fondo del enlace: en reposo anclado a la
-// derecha y en hover a la izquierda; solo se anima el ancho. Grosor:
-// interaccion.raya. Con "reducir movimiento" aparece sin animarse.
-// El idioma actual (aria-current, lo pone el bloque Selector de idioma)
-// lleva la raya fija (07/12/2026, elegido por el usuario: "no está marcando
-// el idioma actual").
-.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__acciones .grivalmar-idiomas a {
-	background-image: linear-gradient(currentcolor, currentcolor);
-	background-repeat: no-repeat;
-	background-position: 100% 100%;
-	background-size: 0% var(--wp--custom--interaccion--raya);
+// Idioma en la barra: la raya corta del menú, pero propia (09/12/2026,
+// pedido del usuario: "que sea aparte del nav"). Descansa bajo el idioma
+// actual (aria-current, lo pone el bloque Selector de idioma; desde el
+// 07/12/2026 el idioma actual va marcado) y, al pasar el cursor por el
+// otro, se desliza hasta él y vuelve al salir. Antes era una raya fina que
+// entraba por la izquierda (06/12/2026). Sin el script, la raya del idioma
+// actual queda fija y la del otro aparece al pasar el cursor.
+.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__acciones .grivalmar-idiomas {
+	position: relative;
 
-	&:hover,
-	&[aria-current] {
-		background-position: 0 100%;
-		background-size: 100% var(--wp--custom--interaccion--raya);
+	a {
+		// Raya propia de cada enlace (sin script).
+		@include raya-propia;
+
+		&[aria-current]::before {
+			opacity: 1;
+		}
 	}
-}
 
-@media (prefers-reduced-motion: no-preference) {
-
-	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__acciones .grivalmar-idiomas a {
-		transition: background-size var(--wp--custom--interaccion--recorrido) var(--wp--custom--interaccion--curva);
+	&.tiene-raya a::before {
+		content: none;
 	}
 }
 
@@ -817,22 +771,5 @@ body {
 // enlaces va por dentro de la fila.
 .grivalmar-menu-movil .grivalmar-menu-movil__menu .wp-block-navigation-item__content:focus-visible {
 	outline-offset: calc(-1 * var(--wp--custom--foco--ancho) - var(--wp--custom--foco--separacion));
-}
-
-// En la barra (desde --menu), el foco sigue la forma de la píldora del
-// cursor encima: el anillo se dibuja alrededor de la píldora y no del texto
-// (si no, queda un rectángulo dentro de una forma redondeada). El del enlace
-// queda transparente, no se quita: en el modo de alto contraste de Windows
-// los colores se reemplazan y ese anillo vuelve a verse.
-@media (--menu) {
-
-	.grivalmar-cabecera .is-style-barra > .grivalmar-cabecera__menu .wp-block-navigation-item__content:focus-visible {
-		outline-color: transparent;
-
-		&::before {
-			outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
-			outline-offset: var(--wp--custom--foco--separacion);
-		}
-	}
 }
 // stylelint-enable no-descending-specificity

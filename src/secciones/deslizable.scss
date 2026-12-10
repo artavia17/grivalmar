@@ -96,6 +96,16 @@
 		}
 	}
 
+	// Dentro de un Grupo con layout restringido (una franja a todo el ancho,
+	// como "Misión, compromiso y visión"), WordPress centra el bloque de ancho
+	// amplio con `margin: auto !important`, que anulaba el margen negativo:
+	// la primera tarjeta quedaba a 40 px del borde y no alineada con el menú.
+	.is-layout-constrained > .wp-block-group.is-style-deslizable.is-layout-grid.alignwide {
+		margin-inline:
+			calc(-1 * var(--wp--style--root--padding-left))
+			calc(-1 * var(--wp--style--root--padding-right)) !important;
+	}
+
 	@supports (animation-timeline: view()) {
 
 		@media (prefers-reduced-motion: no-preference) {
@@ -146,6 +156,15 @@
 // Alto y brillo completos en el centro (del 40 al 60 % del recorrido de la
 // tarjeta por la fila; quieta, cada tarjeta queda en el 50 %) y los mínimos
 // en los bordes.
+// Con tarjetas claras (blancas, "Tarjeta con borde"), las de los costados
+// no se oscurecen: `deslizable.brilloClaro` (1) en vez de
+// `deslizable.brillo` (0,6), que las dejaba grises (pedido del usuario el
+// 09/12/2026: primero "puede ser mucho más claro" y, con 0,94, "mejor que
+// no sea gris, sino blanco"). Siguen siendo más bajas (el recorte).
+.wp-block-group.is-style-deslizable:has(> .is-style-tarjeta-borde) {
+	--wp--custom--deslizable--brillo: var(--wp--custom--deslizable--brillo-claro);
+}
+
 @keyframes grivalmar-deslizable-profundidad {
 
 	0%,

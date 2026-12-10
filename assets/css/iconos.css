@@ -15,3 +15,18 @@ svg.grivalmar-icono-trazo,
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
+
+/*
+ * Ícono "En cuadro" (styles/blocks/icono-cuadro.json, 09/12/2026): el ícono
+ * dentro de un cuadrado de esquinas redondeadas con el azul de acento muy
+ * suave de fondo (icono.cuadro.fondo, 10 %), como en las acciones de
+ * Responsabilidad social. Relleno icono.cuadro.relleno y radio
+ * icono.cuadro.radio (0.75rem); el ícono toma el color del acento.
+ */
+.wp-block-icon.is-style-cuadro {
+	display: inline-flex;
+	padding: var(--wp--custom--icono--cuadro--relleno);
+	color: var(--wp--custom--color--acento);
+	background-color: var(--wp--custom--icono--cuadro--fondo);
+	border-radius: var(--wp--custom--icono--cuadro--radio);
+}

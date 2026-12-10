@@ -14,7 +14,10 @@
  * el destino y el aviso de envío en la barra lateral. La tarjeta del formulario usa el
  * estilo "Panel", las Columnas el estilo "Texto y formulario" (apiladas con
  * el iPad parado) y los datos el estilo "Datos de contacto" (enlaces sin
- * subrayado). La sección se llama #contacto, para enlazarla desde el menú.
+ * subrayado). La sección se llama #contacto, para enlazarla desde el menú,
+ * y la tarjeta del formulario #formulario (a donde llevan los botones que
+ * precargan el formulario: ?tipo=alianza-comercial, por ejemplo; ver
+ * grivalmar_url_contacto() en inc/contacto.php).
  * Relleno `seccion-fondo` arriba y abajo, como toda sección con fondo a todo
  * el ancho (ver "Ritmo entre secciones"), y sin margen arriba: va después de
  * la franja oscura de "Alianzas comerciales" y entre las dos no queda una
@@ -135,8 +138,8 @@ $grivalmar_campos     = array(
 <!-- /wp:column -->
 
 <!-- wp:column {"metadata":{"name":"<?php echo esc_attr__( 'Formulario', 'grivalmar' ); ?>"}} -->
-<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Panel', 'grivalmar' ); ?>"},"className":"is-style-panel","layout":{"type":"default"}} -->
-<div class="wp-block-group is-style-panel"><!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Encabezado', 'grivalmar' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
+<div class="wp-block-column"><!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Panel', 'grivalmar' ); ?>"},"anchor":"formulario","className":"is-style-panel","layout":{"type":"default"}} -->
+<div id="formulario" class="wp-block-group is-style-panel"><!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Encabezado', 'grivalmar' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'O déjanos tu mensaje', 'grivalmar' ); ?></h3>
 <!-- /wp:heading -->

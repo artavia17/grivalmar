@@ -159,6 +159,53 @@ function grivalmar_encolar_script_deslizable( $contenido, $bloque ) {
 add_filter( 'render_block_core/group', 'grivalmar_encolar_script_deslizable', 10, 2 );
 
 /**
+ * Script y CSS de "Ampliar al hacer clic" (src/secciones/ampliar.js y
+ * ampliar.scss): la imagen se agranda sobre la página y vuelve a su lugar
+ * al cerrarla. Se registran en init y se encolan solo cuando la página
+ * tiene una imagen con la clase is-ampliable (la opción de la barra lateral
+ * del bloque Imagen y de Imagen responsive, src/editor/ampliar.js).
+ */
+function grivalmar_registrar_ampliar() {
+	$ampliar = '/build/secciones/ampliar';
+	if ( ! file_exists( GRIVALMAR_DIR . $ampliar . '.asset.php' ) ) {
+		return; // Todavía no se corrió `npm run build`.
+	}
+	$asset = require GRIVALMAR_DIR . $ampliar . '.asset.php';
+
+	wp_register_script(
+		'grivalmar-ampliar',
+		GRIVALMAR_URI . $ampliar . '.js',
+		$asset['dependencies'],
+		$asset['version'],
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+	wp_set_script_translations( 'grivalmar-ampliar', 'grivalmar', GRIVALMAR_DIR . '/languages' );
+	wp_register_style( 'grivalmar-ampliar', GRIVALMAR_URI . $ampliar . '.css', array(), $asset['version'] );
+}
+add_action( 'init', 'grivalmar_registrar_ampliar' );
+
+/**
+ * Encola "Ampliar al hacer clic" al mostrar una imagen con esa opción.
+ *
+ * @param string $contenido HTML del bloque.
+ * @param array  $bloque    Bloque.
+ * @return string El mismo HTML.
+ */
+function grivalmar_encolar_ampliar( $contenido, $bloque ) {
+	$clases = isset( $bloque['attrs']['className'] ) ? $bloque['attrs']['className'] : '';
+	if ( preg_match( '/(^|\s)is-ampliable(\s|$)/', $clases ) ) {
+		wp_enqueue_script( 'grivalmar-ampliar' );
+		wp_enqueue_style( 'grivalmar-ampliar' );
+	}
+	return $contenido;
+}
+add_filter( 'render_block_core/image', 'grivalmar_encolar_ampliar', 10, 2 );
+add_filter( 'render_block_grivalmar/imagen-responsive', 'grivalmar_encolar_ampliar', 10, 2 );
+
+/**
  * Scripts del editor que no son bloques: paneles de SEO e Idioma, formato
  * Acento e ícono y estilos del bloque Botón (src/editor/index.js).
  *

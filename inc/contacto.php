@@ -218,6 +218,78 @@ function grivalmar_contacto_campo_normalizado( $atributos ) {
 }
 
 /**
+ * Valor inicial de un campo tomado de la dirección de la página (09/12/2026):
+ * ?<nombre del campo>=<valor>, por ejemplo /contacto/?tipo=alianza-comercial.
+ * Así un botón puede llevar al formulario con algo ya elegido o escrito
+ * (grivalmar_url_contacto()).
+ *
+ * - Lista: el valor se compara con cada opción por su versión "slug"
+ *   (sanitize_title: alianza-comercial = Alianza comercial); si no coincide
+ *   con ninguna, queda sin elegir.
+ * - Casilla: 1, si, sí, yes o true la marcan.
+ * - Texto: se limpia como lo que llega por el formulario y se corta al
+ *   largo máximo del campo.
+ * Solo rellena: el envío se valida igual que siempre.
+ *
+ * @param array $campo Campo normalizado (grivalmar_contacto_campo_normalizado).
+ * @return string Valor inicial, o cadena vacía.
+ */
+function grivalmar_contacto_valor_inicial( $campo ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Solo rellena el formulario; no guarda nada.
+	if ( empty( $campo['nombre'] ) || ! isset( $_GET[ $campo['nombre'] ] ) || ! is_string( $_GET[ $campo['nombre'] ] ) ) {
+		return '';
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Se limpia abajo, según el tipo.
+	$valor = wp_unslash( $_GET[ $campo['nombre'] ] );
+	$valor = 'textoLargo' === $campo['tipo'] ? sanitize_textarea_field( $valor ) : sanitize_text_field( $valor );
+
+	if ( 'lista' === $campo['tipo'] ) {
+		foreach ( $campo['opciones'] as $opcion ) {
+			if ( sanitize_title( $opcion ) === sanitize_title( $valor ) ) {
+				return $opcion;
+			}
+		}
+		return '';
+	}
+
+	if ( 'casilla' === $campo['tipo'] ) {
+		return in_array( strtolower( $valor ), array( '1', 'si', 'sí', 'yes', 'true' ), true ) ? '1' : '';
+	}
+
+	return $campo['maximo'] ? mb_substr( $valor, 0, $campo['maximo'] ) : $valor;
+}
+
+/**
+ * Dirección de la página Contacto (09/12/2026), en el idioma actual, con
+ * campos del formulario ya elegidos o escritos.
+ *
+ * La dirección es relativa a la raíz y sale de una cadena traducible
+ * ("Dirección de la página Contacto": /contacto/, en inglés /en/contact/).
+ * Con campos, agrega ?campo=valor y #formulario (el panel del formulario),
+ * así en el teléfono la página baja hasta él. Para una opción de lista se
+ * pasa su texto: se convierte en slug (sanitize_title), el mismo que compara
+ * grivalmar_contacto_valor_inicial().
+ *
+ * @param array $campos Nombre del campo => valor. Vacío: solo la página.
+ * @param array $listas Nombres de los campos que son listas.
+ * @return string Dirección (sin escapar).
+ */
+function grivalmar_url_contacto( $campos = array(), $listas = array( 'tipo' ) ) {
+	$url = _x( '/contacto/', 'Dirección de la página Contacto', 'grivalmar' );
+
+	if ( ! $campos ) {
+		return $url;
+	}
+
+	foreach ( $campos as $nombre => $valor ) {
+		$campos[ $nombre ] = rawurlencode( in_array( $nombre, $listas, true ) ? sanitize_title( $valor ) : $valor );
+	}
+
+	return add_query_arg( $campos, $url ) . '#formulario';
+}
+
+/**
  * Campos de un formulario, en orden, a partir de su bloque ya leído
  * (parse_blocks). Si dos campos tienen el mismo nombre, el segundo se
  * renombra (nombre-2), igual que en el render.

@@ -1,0 +1,87 @@
+/**
+ * Grupo "Tarjeta con borde" (styles/blocks/grupo-tarjeta-borde.json,
+ * 09/12/2026): tarjeta blanca con un borde fino, sin sombra, como las de las
+ * oficinas en Quiénes somos. La variación trae fondo `base`, texto `texto`,
+ * borde de 1 px `borde`, radio `tarjetaBorde.radio` (el de "Tarjeta con
+ * foto", 16 px), relleno `tarjetaBorde.relleno` (`spacing-40` + `spacing-30`:
+ * 28 px en mobile, 40 en desktop; en el Figma ~39) y `tarjetaBorde.separacion`
+ * (`spacing-40`) entre bloques.
+ *
+ * - Ícono (bloque Ícono) de `tarjetaBorde.icono` (1,5rem) y del color del
+ *   acento; título (H3) en `tarjetaBorde.titulo` (`large`: 20 → 24 px; en el
+ *   Figma ~24 en 1440); párrafos en `tarjetaBorde.texto` (`small`). Sin tamaño
+ *   elegido en el editor (si se elige uno, manda el del editor).
+ * - Enlaces (el teléfono) sin subrayado, del color del texto; se subrayan al
+ *   pasar el cursor o con el foco.
+ * - La grilla que las contiene (un Grupo con layout de grilla) pone una
+ *   tarjeta por fila en mobile (salvo que lleve el estilo "Deslizable": ahí
+ *   es el slider de Inicio); en el iPad parado, de a dos y la última a todo
+ *   el ancho si queda sola, con su propio alto y el texto a un ancho de
+ *   lectura; desde el iPad acostado, las columnas de WordPress.
+ * - Sobre una franja de color (dentro de un Grupo con fondo), la tarjeta va
+ *   sin borde: blanca sobre el gris alcanza, como en el Figma de las
+ *   acciones de Responsabilidad social (09/12/2026).
+ */
+
+.wp-block-group.is-style-tarjeta-borde {
+
+	> .wp-block-icon {
+		color: var(--wp--custom--color--acento);
+
+		svg {
+			inline-size: var(--wp--custom--tarjeta-borde--icono);
+			block-size: var(--wp--custom--tarjeta-borde--icono);
+		}
+	}
+
+	> h3:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--tarjeta-borde--titulo);
+	}
+
+	> p:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--tarjeta-borde--texto);
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-layout-grid:not(.is-style-deslizable):has(> .is-style-tarjeta-borde) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.has-background .wp-block-group.is-style-tarjeta-borde {
+	border-color: transparent;
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-layout-grid:has(> .is-style-tarjeta-borde) {
+		grid-auto-rows: auto;
+
+		> :last-child:nth-child(odd) > p {
+			max-inline-size: var(--wp--custom--lectura--medida);
+		}
+	}
+
+	// Tres o más tarjetas en una grilla común (no "Deslizable"): de a dos,
+	// como el slider de Inicio en esta pantalla (en tres columnas medían
+	// 237 px en 820; la Política de cookies, 09/12/2026).
+	.wp-block-group.is-layout-grid:not(.is-style-deslizable):has(> .is-style-tarjeta-borde:nth-child(3)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		> :last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+}

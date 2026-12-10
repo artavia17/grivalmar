@@ -10,8 +10,10 @@
  *   (src/cabecera/ → build/cabecera/index.js e index.css), y el CSS de los
  *   estilos de sección, como la Tarjeta (src/secciones/ →
  *   build/secciones/index.css), con el script de las pestañas "Vitrina"
- *   (build/secciones/vitrina.js) y el de los puntos del grupo "Deslizable"
- *   (build/secciones/deslizable.js). Están en src/ porque necesitan los
+ *   (build/secciones/vitrina.js), el de los puntos del grupo "Deslizable"
+ *   (build/secciones/deslizable.js) y el de "Ampliar al hacer clic"
+ *   (build/secciones/ampliar.js e ampliar.css), y el aviso de cookies
+ *   (src/cookies/ → build/cookies/index.js e index.css). Están en src/ porque necesitan los
  *   breakpoints de postcss.config.js.
  */
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
@@ -26,6 +28,8 @@ const entradasExtra = {
 		__dirname,
 		'src/secciones/deslizable.js'
 	),
+	'secciones/ampliar': path.resolve( __dirname, 'src/secciones/ampliar.js' ),
+	'cookies/index': path.resolve( __dirname, 'src/cookies/index.js' ),
 };
 
 module.exports = {

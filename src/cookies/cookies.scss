@@ -1,0 +1,226 @@
+// Aviso de cookies (inc/cookies.php, src/cookies/index.js), 09/12/2026.
+// Tarjeta blanca flotante abajo a la izquierda (a lo ancho en el teléfono),
+// con el radio de las tarjetas con foto y la sombra de la barra del menú.
+// Tokens: theme.json → settings.custom.cookies. El margen (cookies.margen)
+// es spacing-50, el mismo preset que el margen lateral del sitio: no se usa
+// --wp--style--root--padding-left porque WordPress lo define en body y los
+// tokens se definen antes, en :root (no resolvía y la tarjeta quedaba
+// arriba). Entra subiendo con un fundido (interaccion.recorrido); con
+// "reducir movimiento", sin animación.
+
+.grivalmar-cookies {
+	position: fixed;
+	z-index: var(--wp--custom--cookies--capa);
+	inset-inline: var(--wp--custom--cookies--margen);
+	inset-block-end: var(--wp--custom--cookies--margen);
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--custom--cookies--separacion);
+	box-sizing: border-box;
+	max-block-size: calc(100svh - 2 * var(--wp--custom--cookies--margen));
+	padding: var(--wp--custom--cookies--relleno);
+	overflow-y: auto;
+	color: var(--wp--preset--color--texto);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	background-color: var(--wp--preset--color--base);
+	border-radius: var(--wp--custom--cookies--radio);
+	box-shadow: var(--wp--custom--cookies--sombra);
+	opacity: 0;
+	transform: translateY(var(--wp--preset--spacing--40));
+
+	&[hidden] {
+		display: none;
+	}
+
+	&.is-visible {
+		opacity: 1;
+		transform: none;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.grivalmar-cookies {
+		transition:
+			opacity var(--wp--custom--interaccion--recorrido) var(--wp--custom--interaccion--curva),
+			transform var(--wp--custom--interaccion--recorrido) var(--wp--custom--interaccion--curva);
+	}
+}
+
+@media (--tablet) {
+
+	.grivalmar-cookies {
+		inset-inline-end: auto;
+		inline-size: var(--wp--custom--cookies--ancho);
+	}
+}
+
+.grivalmar-cookies__titulo {
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	color: var(--wp--preset--color--contraste);
+}
+
+.grivalmar-cookies__texto {
+	color: var(--wp--preset--color--texto-secundario);
+}
+
+// Botones: los del sitio (wp-element-button: tamaño, letra y radio), lado a
+// lado y del mismo ancho si entran; si no (en el teléfono, "Guardar mi
+// elección"), uno debajo del otro a todo el ancho, sin partir el texto.
+// "Aceptar todas" en el color de contraste y "Rechazar" / "Guardar mi
+// elección" con contorno: las dos opciones con el mismo peso.
+.grivalmar-cookies__botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--custom--cookies--separacion);
+
+	> [hidden] {
+		display: none;
+	}
+}
+
+.grivalmar-cookies .grivalmar-cookies__boton {
+	flex: 1 1 0;
+	min-inline-size: max-content;
+	color: var(--wp--preset--color--base);
+	cursor: pointer;
+	background-color: var(--wp--preset--color--contraste);
+	border-color: var(--wp--preset--color--contraste);
+}
+
+.grivalmar-cookies .grivalmar-cookies__boton--contorno {
+	color: var(--wp--preset--color--contraste);
+	background-color: transparent;
+}
+
+.grivalmar-cookies__configurar {
+	align-self: center;
+	padding: 0;
+	font: inherit;
+	font-weight: 600;
+	color: var(--wp--preset--color--contraste);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+	background: none;
+	border: 0;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// Categorías: nombre a la izquierda y el interruptor (o "Siempre activas")
+// a la derecha, con la descripción debajo; separadas por una línea.
+.grivalmar-cookies__preferencias {
+
+	&[hidden] {
+		display: none;
+	}
+
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+}
+
+.grivalmar-cookies__categoria {
+	padding-block: var(--wp--custom--cookies--separacion);
+	border-block-start: var(--wp--custom--separador--grosor) solid var(--wp--preset--color--borde);
+
+	&:last-child {
+		padding-block-end: 0;
+	}
+}
+
+.grivalmar-cookies__interruptor {
+	display: flex;
+	gap: var(--wp--preset--spacing--20);
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 600;
+	color: var(--wp--preset--color--contraste);
+	cursor: pointer;
+
+	&:has(input:disabled) {
+		cursor: default;
+	}
+}
+
+.grivalmar-cookies__siempre {
+	margin-inline-start: auto;
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 500;
+	color: var(--wp--preset--color--texto-suave);
+}
+
+.grivalmar-cookies__descripcion {
+	margin-block-start: var(--wp--preset--spacing--10);
+	font-size: var(--wp--preset--font-size--x-small);
+	color: var(--wp--preset--color--texto-secundario);
+}
+
+// Interruptor: la casilla dibujada como un riel con una perilla. Apagado,
+// gris (borde); encendido, el acento. La de "Necesarias" no se ve (dice
+// "Siempre activas").
+.grivalmar-cookies__interruptor input {
+	position: relative;
+	flex: none;
+	inline-size: var(--wp--custom--cookies--interruptor--ancho);
+	block-size: var(--wp--custom--cookies--interruptor--alto);
+	margin: 0;
+	appearance: none;
+	cursor: pointer;
+	background-color: var(--wp--preset--color--borde);
+	border-radius: var(--wp--custom--radio--pildora);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-block-start: calc((var(--wp--custom--cookies--interruptor--alto) - var(--wp--custom--cookies--interruptor--perilla)) / 2);
+		inset-inline-start: calc((var(--wp--custom--cookies--interruptor--alto) - var(--wp--custom--cookies--interruptor--perilla)) / 2);
+		inline-size: var(--wp--custom--cookies--interruptor--perilla);
+		block-size: var(--wp--custom--cookies--interruptor--perilla);
+		background-color: var(--wp--preset--color--base);
+		border-radius: 50%;
+		box-shadow: var(--wp--preset--shadow--suave);
+	}
+
+	&:checked {
+		background-color: var(--wp--custom--color--acento);
+
+		&::before {
+			transform: translateX(calc(var(--wp--custom--cookies--interruptor--ancho) - var(--wp--custom--cookies--interruptor--alto)));
+		}
+	}
+
+	&:disabled {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: var(--wp--custom--foco--separacion);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.grivalmar-cookies__interruptor input,
+	.grivalmar-cookies__interruptor input::before {
+		transition:
+			background-color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva),
+			transform var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+	}
+}

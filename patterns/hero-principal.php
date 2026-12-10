@@ -56,7 +56,7 @@ $grivalmar_badge = wp_json_encode(
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-secundario"} -->
-<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button"><?php echo esc_html__( 'Ser aliado comercial', 'grivalmar' ); ?></a></div>
+<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto( array( 'tipo' => __( 'Alianza comercial', 'grivalmar' ) ) ) ); ?>"><?php echo esc_html__( 'Ser aliado comercial', 'grivalmar' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->

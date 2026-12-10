@@ -29,12 +29,12 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Logos', 'grivalmar' ); ?>"},"className":"is-style-logos","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
-<div class="wp-block-group is-style-logos"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo', 'grivalmar' ); ?>"}} -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<div class="wp-block-group is-style-logos"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo', 'grivalmar' ); ?>"},"className":"is-ampliable"} -->
+<figure class="wp-block-image is-ampliable"><img alt=""/></figure>
 <!-- /wp:image -->
 
-<!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo', 'grivalmar' ); ?>"}} -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo', 'grivalmar' ); ?>"},"className":"is-ampliable"} -->
+<figure class="wp-block-image is-ampliable"><img alt=""/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 

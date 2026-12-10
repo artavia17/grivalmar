@@ -29,12 +29,17 @@ function grivalmar_iconos() {
 	return array(
 		'calendario-check' => __( 'Calendario con check', 'grivalmar' ),
 		'camion'           => __( 'Camión', 'grivalmar' ),
+		'check'            => __( 'Check', 'grivalmar' ),
 		'chevron-abajo'    => __( 'Flecha hacia abajo', 'grivalmar' ),
+		'corazon'          => __( 'Corazón', 'grivalmar' ),
+		'cubiertos'        => __( 'Cubiertos', 'grivalmar' ),
 		'documento'        => __( 'Documento', 'grivalmar' ),
 		'escudo-check'     => __( 'Escudo con check', 'grivalmar' ),
 		'flecha-derecha'   => __( 'Flecha a la derecha', 'grivalmar' ),
 		'matraz'           => __( 'Matraz', 'grivalmar' ),
 		'mensaje'          => __( 'Mensaje', 'grivalmar' ),
+		'regalo'           => __( 'Regalo', 'grivalmar' ),
+		'ubicacion'        => __( 'Ubicación', 'grivalmar' ),
 	);
 }
 

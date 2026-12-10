@@ -34,10 +34,25 @@
  * - Más aire entre texto y formulario: `textoFormulario.escritorio.separacion`
  *   (80 px en 1280, 84 en 1440, 96 en 1920; en el Figma ~97). Pisa el espacio
  *   entre columnas elegido en el editor.
+ * - En la página 404, el panel lleva un H2 ("Quizás buscabas"), del tamaño
+ *   del H3 del panel de Contacto.
+ * - En la página Contacto el título de la sección es el H1 de la página
+ *   (un solo H1 por página): va igual que el H2 de Inicio, en x-large y con
+ *   la misma escala de escritorio.
  * - El título del formulario (el H3 de la segunda columna) en
  *   `textoFormulario.escritorio.tituloFormulario` (24 en 1280 → 29 en 1920,
  *   como el Figma), salvo que el editor le elija un tamaño.
  */
+
+.wp-block-columns.is-style-texto-formulario > .wp-block-column:first-child > h1:not([class*="-font-size"]) {
+	font-size: var(--wp--preset--font-size--x-large);
+}
+
+// En la 404 el título del panel es un H2 (debajo del H1 de la página): va
+// del tamaño del H3 del panel de Contacto.
+.wp-block-columns.is-style-texto-formulario > .wp-block-column:last-child h2:not([class*="-font-size"]) {
+	font-size: var(--wp--preset--font-size--large);
+}
 
 @media (--tablet) and (not (--desktop)) and (orientation: portrait) {
 
@@ -65,11 +80,11 @@
 			// Renglones parejos: en 1920 cortaba "…Estamos para / ayudarte."
 			// (una palabra sola abajo); equilibrado, "…Estamos / para
 			// ayudarte.", como el Figma. (`pretty` no lo corregía en Chrome.)
-			> h2 {
+			> :is(h1, h2) {
 				text-wrap: balance;
 			}
 
-			> h2:not([class*="-font-size"]) {
+			> :is(h1, h2):not([class*="-font-size"]) {
 				font-size: var(--wp--custom--escritorio--titulo);
 			}
 
@@ -81,7 +96,7 @@
 		> .wp-block-column:last-child {
 			flex-grow: var(--wp--custom--texto-formulario--escritorio--proporcion-formulario);
 
-			h3:not([class*="-font-size"]) {
+			:is(h2, h3):not([class*="-font-size"]) {
 				font-size: var(--wp--custom--texto-formulario--escritorio--titulo-formulario);
 			}
 		}

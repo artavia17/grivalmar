@@ -1,0 +1,106 @@
+/**
+ * Grupo "Tarjeta con ícono" (styles/blocks/grupo-tarjeta-icono.json,
+ * 09/12/2026): tarjeta oscura con un ícono (bloque Imagen), un título corto
+ * (H3) y un texto, como Misión, Compromiso y Visión en Quiénes somos. La
+ * variación trae el fondo `contraste` (en el Figma #101423), texto `base`,
+ * radio `tarjetaIcono.radio` (el de "Tarjeta con foto", 16 px), relleno
+ * `tarjetaIcono.relleno` (`spacing-40` + `spacing-20`: 24 px en mobile, 32 en
+ * desktop; en el Figma ~33) y `tarjetaIcono.separacion` (`spacing-40`) entre
+ * bloques.
+ *
+ * - Es un contexto oscuro: "Texto suave" pasa a su versión sobre oscuro (en el
+ *   Figma el texto mide #D9DFEA) y el acento, al amarillo.
+ * - Ícono: el primer bloque Imagen ocupa un cuadro de `tarjetaIcono.icono`
+ *   (4rem, 64 px; en el Figma ~66) en todas las tarjetas, sin importar el ancho
+ *   que tenga en el editor; el dibujo se ajusta adentro sin recortarse.
+ * - Título (H3) después del ícono, como un antetítulo: `tarjetaIcono.titulo`
+ *   (`small`), 600, mayúsculas e interletrado `tarjetaIcono.interletrado`
+ *   (0,16em, el del estilo Antetítulo). Sin ícono (la tarjeta "Desde 2025" de
+ *   Responsabilidad social), el H3 es común (`large`) y puede llevar un
+ *   antetítulo arriba, que conserva su tamaño. Texto en `tarjetaIcono.texto`
+ *   (`small`) y desde laptop en `escritorio.texto` (16 → 18; en el Figma ~16,5
+ *   en 1440). Sin tamaño elegido en el editor (si se elige uno, manda el del
+ *   editor).
+ * - Grilla que las contiene (un Grupo con layout de grilla de 3 columnas): en
+ *   mobile, una debajo de la otra; si la grilla lleva el estilo "Deslizable"
+ *   (como en Quiénes somos: el usuario pidió el slider de Inicio el 09/12/2026,
+ *   después de haber elegido "una debajo de la otra"), es ese slider; con el
+ *   iPad parado, dos arriba y la última a todo el ancho si queda sola (elegido:
+ *   "dos arriba y una ancha abajo", como las tarjetas de Soluciones), con su
+ *   propio alto y el texto a un ancho de lectura; desde el iPad acostado, las
+ *   tres columnas de WordPress, como el Figma.
+ */
+
+.wp-block-group.is-style-tarjeta-icono {
+	--wp--custom--color--acento: var(--wp--preset--color--acento-oscuro);
+	--wp--preset--color--texto-suave: var(--wp--preset--color--texto-suave-oscuro);
+
+	// Cuadro fijo: los íconos de distinta proporción (el de Misión es más
+	// angosto) ocupan el mismo alto, así los títulos quedan alineados.
+	> .wp-block-image:first-child img {
+		inline-size: var(--wp--custom--tarjeta-icono--icono);
+		block-size: var(--wp--custom--tarjeta-icono--icono);
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	// El título como antetítulo solo si viene después del ícono (Misión,
+	// Compromiso, Visión). Sin ícono, es un H3 común ("Una fiesta anual…" en
+	// Responsabilidad social).
+	> .wp-block-image + h3 {
+		font-weight: 600;
+		letter-spacing: var(--wp--custom--tarjeta-icono--interletrado);
+		text-transform: uppercase;
+	}
+
+	> .wp-block-image + h3:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--tarjeta-icono--titulo);
+	}
+
+	> p:not(.is-style-eyebrow, [class*="-font-size"]) {
+		font-size: var(--wp--custom--tarjeta-icono--texto);
+	}
+}
+
+@media not all and (--tablet) {
+
+	.wp-block-group.is-layout-grid:not(.is-style-deslizable):has(> .is-style-tarjeta-icono) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (--tablet) and (not (--desktop)) and (orientation: portrait) {
+
+	// Unas Columnas con una tarjeta en una columna (la tarjeta "Desde 2025"
+	// de Responsabilidad social) se apilan: lado a lado, en 820 la tarjeta
+	// medía 248 px y el título iba en 4 renglones.
+	.wp-block-columns:has(> .wp-block-column > .is-style-tarjeta-icono) {
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+		}
+	}
+
+	.wp-block-group.is-layout-grid:has(> .is-style-tarjeta-icono) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: auto;
+
+		// La última, si queda sola, a todo el ancho y con su alto (no el de
+		// la fila de arriba), con el texto a un ancho cómodo de lectura.
+		> :last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+
+			> p {
+				max-inline-size: var(--wp--custom--lectura--medida);
+			}
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-tarjeta-icono > p:not(.is-style-eyebrow, [class*="-font-size"]) {
+		font-size: var(--wp--custom--tarjeta-icono--escritorio--texto);
+	}
+}

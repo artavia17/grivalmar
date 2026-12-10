@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Cifras",
+	"slug": "cifras",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|seccion",
+				"bottom": "var:preset|spacing|seccion"
+			}
+		},
+		"border": {
+			"bottom": {
+				"color": "var:preset|color|borde",
+				"style": "solid",
+				"width": "var(--wp--custom--separador--grosor)"
+			}
+		}
+	}
+}

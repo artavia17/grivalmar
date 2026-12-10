@@ -1,0 +1,102 @@
+// Ampliar al hacer clic (ampliar.js). Tokens: theme.json →
+// settings.custom.ampliar.
+
+.is-ampliable {
+	cursor: zoom-in;
+
+	&:focus-visible {
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: var(--wp--custom--foco--separacion);
+	}
+}
+
+// La capa: a pantalla completa, por encima de la cabecera. Su relleno es el
+// lugar que deja la imagen ampliada alrededor (ampliar.js lo lee):
+// `ampliar.margen` a los costados; arriba y abajo, también el lugar del
+// botón Cerrar, así no tapa la imagen.
+.grivalmar-ampliar {
+	position: fixed;
+	z-index: var(--wp--custom--ampliar--capa);
+	inset: 0;
+	padding-block: max(var(--wp--custom--ampliar--margen), calc(var(--wp--custom--toque--minimo) + 2 * var(--wp--custom--ampliar--separacion-boton)));
+	padding-inline: var(--wp--custom--ampliar--margen);
+	cursor: zoom-out;
+}
+
+.grivalmar-ampliar__velo {
+	position: absolute;
+	inset: 0;
+	background-color: var(--wp--custom--ampliar--velo);
+}
+
+// La imagen original, mientras está ampliada: oculta, con el degradado que
+// pueda tener encima (la copia lo trae).
+.is-ampliable.is-ampliada img,
+.is-ampliable.is-ampliada::after {
+	visibility: hidden;
+}
+
+// La copia: el marco se mueve y se agranda; la foto lo llena con el mismo
+// recorte que la original.
+.grivalmar-ampliar__marco {
+	position: fixed;
+	overflow: hidden;
+}
+
+.grivalmar-ampliar__foto {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: none;
+	block-size: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+.grivalmar-ampliar__fundido {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+// Botón Cerrar: círculo del tamaño de toque mínimo con una cruz hecha con
+// las líneas del ícono del menú (cabecera.icono).
+.grivalmar-ampliar__cerrar {
+	position: fixed;
+	top: var(--wp--custom--ampliar--separacion-boton);
+	right: var(--wp--custom--ampliar--separacion-boton);
+	display: grid;
+	place-items: center;
+	inline-size: var(--wp--custom--toque--minimo);
+	block-size: var(--wp--custom--toque--minimo);
+	padding: 0;
+	border: 0;
+	border-radius: var(--wp--custom--radio--pildora);
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--custom--ampliar--boton);
+	cursor: pointer;
+	transition: background-color var(--wp--custom--interaccion--duracion) var(--wp--custom--interaccion--curva);
+
+	&::before,
+	&::after {
+		content: "";
+		grid-area: 1 / 1;
+		inline-size: var(--wp--custom--cabecera--icono--ancho);
+		block-size: var(--wp--custom--cabecera--icono--grosor);
+		border-radius: var(--wp--custom--radio--pildora);
+		background-color: currentcolor;
+		transform: rotate(45deg);
+	}
+
+	&::after {
+		transform: rotate(-45deg);
+	}
+
+	&:hover {
+		background-color: var(--wp--custom--ampliar--boton-encima);
+	}
+
+	&:focus-visible {
+		outline: var(--wp--custom--foco--ancho) solid var(--wp--custom--color--acento);
+		outline-offset: var(--wp--custom--foco--separacion);
+	}
+}

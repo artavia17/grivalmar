@@ -40,10 +40,13 @@
  * - Pegado a una franja de color: si la página termina con una sección a
  *   todo el ancho con fondo (como "Contacto"), el pie no deja el espacio entre
  *   bloques de WordPress (16 a 24 px), que quedaba como una tira blanca entre
- *   las dos franjas. Si la página termina con texto, el espacio se mantiene.
+ *   las dos franjas (también en la 404, donde la franja va directo en el
+ *   <main> de la plantilla). Si la página termina con texto, el espacio se
+ *   mantiene.
  *   Solo en el sitio (no en el editor), como la cabecera con el hero.
  */
 
+.wp-site-blocks:not(.is-root-container) > main:has(> .alignfull.has-background:last-child) + footer,
 .wp-site-blocks:not(.is-root-container) > main:has(> .wp-block-post-content > .alignfull.has-background:last-child) + footer {
 	margin-block-start: 0;
 }
@@ -135,4 +138,11 @@
 		width: var(--wp--custom--pie--escritorio--logo);
 		height: auto;
 	}
+}
+
+// Los enlaces "Política de cookies" y "Configurar cookies", al lado de los
+// derechos, del mismo tamaño (09/12/2026). Al final del archivo: es más
+// específico que la regla de los párrafos de las columnas.
+.wp-block-group.is-style-pie .wp-block-grivalmar-derechos + .wp-block-group.is-style-enlaces-raya p:not([class*="-font-size"]) {
+	font-size: var(--wp--custom--pie--derechos);
 }

@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Tarjeta con ícono",
+	"slug": "tarjeta-icono",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|contraste",
+			"text": "var:preset|color|base"
+		},
+		"border": {
+			"radius": "var(--wp--custom--tarjeta-icono--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--tarjeta-icono--relleno)",
+				"right": "var(--wp--custom--tarjeta-icono--relleno)",
+				"bottom": "var(--wp--custom--tarjeta-icono--relleno)",
+				"left": "var(--wp--custom--tarjeta-icono--relleno)"
+			},
+			"blockGap": "var(--wp--custom--tarjeta-icono--separacion)"
+		}
+	}
+}

@@ -265,3 +265,53 @@ svg {
 .wp-block-separator:not(.is-style-dots) {
 	border-top-width: var(--wp--custom--separador--grosor);
 }
+
+/* ----------------------------------------------------------------------------
+ * Lista "Checks" (styles/blocks/lista-checks.json, 09/12/2026): cada punto
+ * lleva un check del color del acento en un círculo claro, como los
+ * beneficios de las industrias en Soluciones. Va acá (y no en
+ * src/secciones) porque la máscara usa una ruta relativa a este archivo.
+ * - Círculo de checks.circulo (1.125rem) con fondo checks.fondo (el azul de
+ *   acento al 12 %) y check de checks.icono (0.75rem), centrados en el
+ *   primer renglón; el texto a checks.separacion del círculo y
+ *   checks.entre entre los puntos. Sigue siendo una lista para los
+ *   lectores de pantalla.
+ * ------------------------------------------------------------------------- */
+
+.wp-block-list.is-style-checks {
+	list-style: none;
+}
+
+.wp-block-list.is-style-checks > li {
+	position: relative;
+	padding-inline-start: calc(var(--wp--custom--checks--circulo) + var(--wp--custom--checks--separacion));
+}
+
+.wp-block-list.is-style-checks > li + li {
+	margin-block-start: var(--wp--custom--checks--entre);
+}
+
+.wp-block-list.is-style-checks > li::before,
+.wp-block-list.is-style-checks > li::after {
+	content: "";
+	position: absolute;
+}
+
+.wp-block-list.is-style-checks > li::before {
+	inset-block-start: calc((1lh - var(--wp--custom--checks--circulo)) / 2);
+	inset-inline-start: 0;
+	inline-size: var(--wp--custom--checks--circulo);
+	block-size: var(--wp--custom--checks--circulo);
+	background-color: var(--wp--custom--checks--fondo);
+	border-radius: 50%;
+}
+
+.wp-block-list.is-style-checks > li::after {
+	inset-block-start: calc((1lh - var(--wp--custom--checks--icono)) / 2);
+	inset-inline-start: calc((var(--wp--custom--checks--circulo) - var(--wp--custom--checks--icono)) / 2);
+	inline-size: var(--wp--custom--checks--icono);
+	block-size: var(--wp--custom--checks--icono);
+	background-color: var(--wp--custom--color--acento);
+	-webkit-mask: url(../icons/check.svg) center / contain no-repeat;
+	mask: url(../icons/check.svg) center / contain no-repeat;
+}

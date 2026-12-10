@@ -1,8 +1,10 @@
 /**
  * Grupo "Encabezado" (styles/blocks/grupo-encabezado.json): el encabezado
- * centrado de una sección (antetítulo, título H2 y párrafo), como el de
- * "Cómo trabajamos". La variación solo trae el espacio entre bloques
- * (spacing-40), porque WordPress no registra una variación sin estilos.
+ * de una sección (antetítulo, título H2 y párrafo), centrado como el de
+ * "Cómo trabajamos" o a la izquierda como el de "Misión, compromiso y
+ * visión" (lo decide la alineación de cada bloque en el editor). La
+ * variación solo trae el espacio entre bloques (spacing-40), porque
+ * WordPress no registra una variación sin estilos.
  */
 
 // Laptop y desktop (07/12/2026, elegido por el usuario: "título como el
@@ -18,12 +20,27 @@
 // el equilibrado de los títulos del sitio (balance) cortaba "especificar,
 // abastecer / y dar seguimiento". Mobile y tablet no cambian. Si el editor le
 // elige un tamaño al título, manda el del editor.
+// Título alineado a la izquierda: renglones parejos en todas las pantallas
+// (en el iPad parado, "Oficinas en Estados Unidos y / Ecuador" dejaba la
+// última palabra sola). El centrado ya lo hace theme.css.
+.wp-block-group.is-style-encabezado > h2:not(.has-text-align-center) {
+	text-wrap: balance;
+}
+
 @media (--desktop) {
 
 	.wp-block-group.is-style-encabezado > h2:not([class*="-font-size"]) {
 		font-size: var(--wp--custom--encabezado--titulo);
 		line-height: var(--wp--custom--encabezado--altura-linea);
 		letter-spacing: var(--wp--custom--encabezado--interletrado);
+	}
+
+	// El ancho máximo (que fija los cortes de "Cómo trabajamos") y el
+	// centrado van solo si el título está centrado (en "Cómo trabajamos" y
+	// "Alianzas"). Alineado a la izquierda, como en "Misión, compromiso y
+	// visión" (09/12/2026), queda contra el borde izquierdo y sin ese ancho:
+	// con él, en 1920 dejaba "vision" sola en el segundo renglón.
+	.wp-block-group.is-style-encabezado > h2.has-text-align-center:not([class*="-font-size"]) {
 		max-inline-size: var(--wp--custom--encabezado--medida-titulo);
 		margin-inline: auto;
 		text-wrap: wrap;

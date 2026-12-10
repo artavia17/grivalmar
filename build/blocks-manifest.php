@@ -239,7 +239,7 @@ return array(
 		'title' => 'Hero',
 		'category' => 'grivalmar',
 		'icon' => 'cover-image',
-		'description' => 'Portada a ancho completo con foto de fondo por dispositivo y capa de color. Dos diseños: "Portada" (marca, título, texto y botones en dos columnas) y "Producto" (logo e ilustración del producto, contenido y ficha de datos).',
+		'description' => 'Portada a ancho completo con foto de fondo por dispositivo y capa de color. Tres diseños: "Portada" (marca, título, texto y botones en dos columnas), "Producto" (logo e ilustración del producto, contenido y ficha de datos) y "Página" (antetítulo, título, texto y botones en una columna a la izquierda).',
 		'keywords' => array(
 			'portada',
 			'banner',
@@ -253,7 +253,8 @@ return array(
 				'type' => 'string',
 				'enum' => array(
 					'portada',
-					'producto'
+					'producto',
+					'pagina'
 				),
 				'default' => 'portada'
 			),

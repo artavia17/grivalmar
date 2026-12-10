@@ -1,0 +1,16 @@
+/**
+ * Título "Largo" (styles/blocks/titulo-largo.json, 09/12/2026): más chico
+ * en el teléfono (`tituloLargo.tamano`, 22 → 32 px). Desde laptop,
+ * `tituloLargo.escritorio`: 28 px en 1280 y crece hasta 32 en 1920 (elegido
+ * por el usuario: con la escala del título del hero, 36 px en 1280, lo vio
+ * "muy grande": iba en 7 renglones). Un paso más chico que los títulos de las
+ * otras secciones, a propósito: es una frase larga. Si el editor le elige un
+ * tamaño, manda el del editor.
+ */
+
+@media (--desktop) {
+
+	.wp-block-heading.is-style-largo:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--titulo-largo--escritorio);
+	}
+}

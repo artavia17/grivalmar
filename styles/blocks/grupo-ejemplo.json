@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Ejemplo",
+	"slug": "ejemplo",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--ejemplo--fondo)",
+			"text": "var:preset|color|texto-secundario"
+		},
+		"border": {
+			"radius": "var(--wp--custom--ejemplo--radio)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--ejemplo--relleno)",
+				"right": "var(--wp--custom--ejemplo--relleno)",
+				"bottom": "var(--wp--custom--ejemplo--relleno)",
+				"left": "var(--wp--custom--ejemplo--relleno)"
+			},
+			"blockGap": "var:preset|spacing|40"
+		}
+	}
+}

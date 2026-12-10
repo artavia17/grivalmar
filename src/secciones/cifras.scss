@@ -1,0 +1,115 @@
+/**
+ * Grupo "Cifras" (styles/blocks/grupo-cifras.json, 09/12/2026): una fila de
+ * datos cortos ("+15 años", "2 oficinas"…), como la de "Quiénes somos". La
+ * sección va a todo el ancho con una línea abajo (`borde`, en la variación) y
+ * adentro un Grupo de ancho amplio con un Grupo por cifra: el primer párrafo
+ * es el valor y el siguiente, la descripción. Las cifras van separadas por
+ * líneas finas (`cifras.linea`, la de "Frases").
+ *
+ * - Valor en `cifras.valor` (`large`), peso 600, color `texto`; descripción
+ *   en `cifras.texto` (`small`), color `texto-suave`. Sin tamaño elegido en el
+ *   editor (si se elige uno, manda el del editor).
+ * - Mobile (elegido por el usuario el 09/12/2026: "lista: valor y texto en
+ *   una fila"): una cifra por renglón, separadas por líneas horizontales
+ *   (`cifras.linea`) con `cifras.separacion` de aire a cada lado; en cada
+ *   una, el valor a la izquierda y la descripción a la derecha
+ *   (`cifras.mobile.columnas`, 2 : 3), alineados por la primera línea de
+ *   texto. Historial: primero "grilla de 2 × 2" con líneas cruzadas; después
+ *   un slider como el de Soluciones ("me gusta más como estaba"); al volver a
+ *   la grilla, "no me encanta cómo se ve". No volver a ninguno de los dos.
+ * - iPad parado (elegido por el usuario: "lista, como el teléfono"): la
+ *   misma lista; con cuatro columnas de ~180 px las descripciones iban en 3
+ *   renglones.
+ * - iPad acostado y desde laptop: `cifras.columnas` (4) por fila, como el
+ *   Figma, con líneas verticales entre ellas.
+ * - Laptop y escritorio (09/12/2026, elegido por el usuario al compararlo
+ *   con el Figma de 1440): valores en `cifras.escritorio.valor` (24 px en
+ *   1280, 29 en 1440 —como el Figma— y 32 desde 1536; antes 24) y
+ *   `escritorio.separacion` (`spacing-40` + `spacing-20`, 32 px; en el Figma
+ *   ~33) de aire a cada lado de las líneas. Las descripciones siguen en 16
+ *   (en el Figma ~15).
+ */
+
+.wp-block-group.is-style-cifras > .wp-block-group {
+	display: grid;
+	gap: 0;
+
+	> * {
+		min-inline-size: 0;
+		margin-block: 0;
+	}
+
+	> * > p + p {
+		margin-block-start: var(--wp--custom--cifras--separacion-texto);
+	}
+
+	> * > p + p:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--cifras--texto);
+	}
+
+	> * > p:first-child:not([class*="-font-size"]) {
+		font-size: var(--wp--custom--cifras--valor);
+		font-weight: 600;
+		line-height: var(--wp--custom--cifras--altura-linea-valor);
+		color: var(--wp--preset--color--texto);
+	}
+}
+
+@media not all and (--tablet), (not (--desktop)) and (orientation: portrait) {
+
+	.wp-block-group.is-style-cifras > .wp-block-group {
+		grid-template-columns: minmax(0, 1fr);
+
+		> * {
+			display: grid;
+			grid-template-columns: var(--wp--custom--cifras--mobile--columnas);
+			column-gap: var(--wp--custom--cifras--separacion);
+			align-items: baseline;
+			padding-block: var(--wp--custom--cifras--separacion);
+
+			> p + p {
+				margin-block-start: 0;
+			}
+		}
+
+		> :first-child {
+			padding-block-start: 0;
+		}
+
+		> :last-child {
+			padding-block-end: 0;
+		}
+
+		> * + * {
+			border-block-start: var(--wp--custom--cifras--linea);
+		}
+	}
+}
+
+@media (--tablet) and (orientation: landscape), (--desktop) {
+
+	.wp-block-group.is-style-cifras > .wp-block-group {
+		grid-template-columns: repeat(var(--wp--custom--cifras--columnas), minmax(0, 1fr));
+		row-gap: var(--wp--custom--cifras--separacion);
+
+		> :not(:nth-child(4n)) {
+			padding-inline-end: var(--wp--custom--cifras--separacion);
+		}
+
+		> :not(:nth-child(4n + 1)) {
+			padding-inline-start: var(--wp--custom--cifras--separacion);
+			border-inline-start: var(--wp--custom--cifras--linea);
+		}
+	}
+}
+
+@media (--desktop) {
+
+	.wp-block-group.is-style-cifras > .wp-block-group {
+		--wp--custom--cifras--separacion: var(--wp--custom--cifras--escritorio--separacion);
+
+		> * > p:first-child:not([class*="-font-size"]) {
+			font-size: var(--wp--custom--cifras--escritorio--valor);
+		}
+	}
+}

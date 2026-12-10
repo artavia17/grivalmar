@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.8/theme.json",
+	"version": 3,
+	"title": "Redondeada",
+	"slug": "redondeada",
+	"blockTypes": [ "grivalmar/imagen-responsive" ],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--custom--dato--radio)"
+		},
+		"css": "& { overflow: hidden; } & img { display: block; border-radius: inherit; }"
+	}
+}

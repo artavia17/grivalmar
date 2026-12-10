@@ -12,6 +12,11 @@
  * pantalla). Los de texto tienen `maxlength`, y el correo, el teléfono y el
  * número, su formato (`pattern`). `data-tipo` le dice a view.js qué regla usar.
  *
+ * Valor inicial (09/12/2026): si la dirección trae ?<nombre>=<valor>, el campo
+ * aparece con eso elegido o escrito (grivalmar_contacto_valor_inicial(), en
+ * inc/contacto.php). Lo usan los botones que llevan a Contacto con el tipo de
+ * consulta ya elegido.
+ *
  * @package Grivalmar
  *
  * @var array $attributes Atributos del bloque.
@@ -30,9 +35,10 @@ if ( null === $grivalmar_campo ) {
 	return;
 }
 
-$grivalmar_clase = 'wp-block-grivalmar-formulario-contacto';
-$grivalmar_tipo  = $grivalmar_campo['tipo'];
-$grivalmar_id    = wp_unique_id( 'grivalmar-campo-' );
+$grivalmar_clase   = 'wp-block-grivalmar-formulario-contacto';
+$grivalmar_tipo    = $grivalmar_campo['tipo'];
+$grivalmar_id      = wp_unique_id( 'grivalmar-campo-' );
+$grivalmar_inicial = function_exists( 'grivalmar_contacto_valor_inicial' ) ? grivalmar_contacto_valor_inicial( $grivalmar_campo ) : '';
 
 $grivalmar_clases = $grivalmar_clase . '__campo';
 if ( $grivalmar_campo['completo'] ) {
@@ -74,7 +80,7 @@ if ( $grivalmar_campo['maximo'] ) {
 <div <?php echo get_block_wrapper_attributes( array( 'class' => $grivalmar_clases ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lo escapa WordPress. ?>>
 	<?php if ( 'casilla' === $grivalmar_tipo ) : ?>
 		<label class="<?php echo esc_attr( $grivalmar_clase . '__casilla' ); ?>" for="<?php echo esc_attr( $grivalmar_id ); ?>">
-			<input type="checkbox" value="1" <?php echo $grivalmar_comunes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?>>
+			<input type="checkbox" value="1" <?php checked( '1', $grivalmar_inicial ); ?> <?php echo $grivalmar_comunes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?>>
 			<span class="<?php echo esc_attr( $grivalmar_clase . '__etiqueta' ); ?>"><?php echo $grivalmar_etiqueta; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?></span>
 		</label>
 	<?php else : ?>
@@ -86,16 +92,19 @@ if ( $grivalmar_campo['maximo'] ) {
 						<option value=""><?php echo esc_html( '—' ); ?></option>
 					<?php endif; ?>
 					<?php foreach ( $grivalmar_campo['opciones'] as $grivalmar_opcion ) : ?>
-						<option value="<?php echo esc_attr( $grivalmar_opcion ); ?>"><?php echo esc_html( $grivalmar_opcion ); ?></option>
+						<option value="<?php echo esc_attr( $grivalmar_opcion ); ?>"<?php selected( $grivalmar_opcion, $grivalmar_inicial ); ?>><?php echo esc_html( $grivalmar_opcion ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</span>
 		<?php elseif ( 'textoLargo' === $grivalmar_tipo ) : ?>
-			<textarea rows="5" <?php echo $grivalmar_comunes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?>></textarea>
+			<textarea rows="5" <?php echo $grivalmar_comunes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?>><?php echo esc_textarea( $grivalmar_inicial ); ?></textarea>
 		<?php else : ?>
 			<input
 				type="<?php echo esc_attr( isset( $grivalmar_html_tipo[ $grivalmar_tipo ] ) ? $grivalmar_html_tipo[ $grivalmar_tipo ] : 'text' ); ?>"
 				<?php echo $grivalmar_comunes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escapado al armarlo. ?>
+				<?php if ( '' !== $grivalmar_inicial ) : ?>
+					value="<?php echo esc_attr( $grivalmar_inicial ); ?>"
+				<?php endif; ?>
 				<?php if ( isset( $grivalmar_formatos[ $grivalmar_tipo ] ) ) : ?>
 					pattern="<?php echo esc_attr( $grivalmar_formatos[ $grivalmar_tipo ][0] ); ?>"
 					inputmode="<?php echo esc_attr( $grivalmar_formatos[ $grivalmar_tipo ][1] ); ?>"

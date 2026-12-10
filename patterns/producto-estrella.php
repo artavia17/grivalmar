@@ -30,11 +30,11 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:tab-panels -->
 <div class="wp-block-tab-panels"><!-- wp:tab-panel {"label":"<?php echo esc_attr__( 'Producto estrella', 'grivalmar' ); ?>"} -->
-<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:grivalmar/imagen-responsive {"align":"wide"} /-->
+<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:grivalmar/imagen-responsive {"align":"wide","className":"is-ampliable"} /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Contenido', 'grivalmar' ); ?>"},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"}} -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<div class="wp-block-group"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"},"className":"is-ampliable"} -->
+<figure class="wp-block-image is-ampliable"><img alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->
@@ -51,22 +51,22 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"is-style-claro"} -->
-<div class="wp-block-button is-style-claro"><a class="wp-block-button__link wp-element-button"><?php echo esc_html__( 'Solicitar ficha técnica', 'grivalmar' ); ?></a></div>
+<div class="wp-block-button is-style-claro"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto( array( 'tipo' => __( 'Requerimiento de producto', 'grivalmar' ), 'mensaje' => __( 'Hola, quisiera recibir la ficha técnica de Grillo MÁS.', 'grivalmar' ) ) ) ); ?>"><?php echo esc_html__( 'Solicitar ficha técnica', 'grivalmar' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-secundario"} -->
-<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button"><?php echo esc_html__( 'Distribuir Grillo MÁS', 'grivalmar' ); ?></a></div>
+<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto( array( 'tipo' => __( 'Alianza comercial', 'grivalmar' ), 'mensaje' => __( 'Hola, me interesa distribuir Grillo MÁS.', 'grivalmar' ) ) ) ); ?>"><?php echo esc_html__( 'Distribuir Grillo MÁS', 'grivalmar' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>
 <!-- /wp:tab-panel -->
 
 <!-- wp:tab-panel {"label":"<?php echo esc_attr__( 'Distribuidor oficial', 'grivalmar' ); ?>"} -->
-<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:grivalmar/imagen-responsive {"align":"wide"} /-->
+<section role="tabpanel" tabindex="0" class="wp-block-tab-panel"><!-- wp:grivalmar/imagen-responsive {"align":"wide","className":"is-ampliable"} /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr__( 'Contenido', 'grivalmar' ); ?>"},"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"}} -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<div class="wp-block-group"><!-- wp:image {"metadata":{"name":"<?php echo esc_attr__( 'Logo del producto', 'grivalmar' ); ?>"},"className":"is-ampliable"} -->
+<figure class="wp-block-image is-ampliable"><img alt=""/></figure>
 <!-- /wp:image -->
 
 <!-- wp:heading -->
@@ -87,7 +87,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-secundario"} -->
-<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button"><?php echo esc_html__( 'Ser aliado comercial', 'grivalmar' ); ?></a></div>
+<div class="wp-block-button is-style-secundario"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( grivalmar_url_contacto( array( 'tipo' => __( 'Alianza comercial', 'grivalmar' ) ) ) ); ?>"><?php echo esc_html__( 'Ser aliado comercial', 'grivalmar' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></section>

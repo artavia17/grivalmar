@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-enlace-flecha"} -->
-<p class="is-style-enlace-flecha"><a href="#"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
+<p class="is-style-enlace-flecha"><a href="<?php echo esc_url( _x( '/soluciones/', 'Dirección de la página Soluciones', 'grivalmar' ) . '#acuicultura' ); ?>"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
 <!-- /wp:paragraph --></article>
 <!-- /wp:group -->
 
@@ -53,7 +53,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-enlace-flecha"} -->
-<p class="is-style-enlace-flecha"><a href="#"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
+<p class="is-style-enlace-flecha"><a href="<?php echo esc_url( _x( '/soluciones/', 'Dirección de la página Soluciones', 'grivalmar' ) . '#nutricion-animal' ); ?>"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
 <!-- /wp:paragraph --></article>
 <!-- /wp:group -->
 
@@ -69,7 +69,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"is-style-enlace-flecha"} -->
-<p class="is-style-enlace-flecha"><a href="#"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
+<p class="is-style-enlace-flecha"><a href="<?php echo esc_url( _x( '/soluciones/', 'Dirección de la página Soluciones', 'grivalmar' ) . '#alimentos-procesos-industriales' ); ?>"><?php echo esc_html__( 'Ver soluciones', 'grivalmar' ); ?></a></p>
 <!-- /wp:paragraph --></article>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>

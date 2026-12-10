@@ -1,0 +1,22 @@
+// Grupo "Enlaces con raya" (styles/blocks/grupo-enlaces-raya.json,
+// 09/12/2026): los enlaces del grupo van sin subrayado y, al pasar el
+// cursor, una raya corta del color del enlace se desliza de uno a otro,
+// como en el menú de la cabecera (pedido del usuario para las redes del
+// pie). La raya deslizante la pone src/cabecera/index.js, que se carga en
+// todas las páginas (src/components/raya-deslizante/); sin el script, cada
+// enlace tiene su propia raya fija (mixin raya-propia).
+@use "../components/raya-deslizante/raya-propia" as *;
+
+.wp-block-group.is-style-enlaces-raya {
+	position: relative;
+
+	a {
+		text-decoration: none;
+
+		@include raya-propia;
+	}
+
+	&.tiene-raya a::before {
+		content: none;
+	}
+}

@@ -17,16 +17,17 @@
  *    No toca el estado del menú de WordPress: solo agrega y quita esa clase.
  *    Con "reducir movimiento" no se anima.
  *
- * 3. Píldora que se arrastra en la barra. Una sola píldora (un <span> que se
- *    agrega a la barra) se desliza al enlace que está bajo el cursor o tiene
- *    el foco. Al salir de la barra, o al pasar por el logo, el idioma o
- *    Contacto, se desvanece. La página actual no lleva píldora: se marca en
- *    naranja (cabecera.scss), como el Figma (09/12/2026).
- *    El idioma no tiene píldora (pedido del usuario). Solo con mouse o trackpad (hover: hover). El script pone la
- *    posición y el tamaño del texto; la forma, el color y los tiempos están
- *    en cabecera.scss y theme.json. Sin el script, cada enlace tiene su
- *    propia píldora fija.
+ * 3. Raya deslizante (src/components/raya-deslizante/, 09/12/2026): una
+ *    raya corta centrada que sigue al cursor de enlace en enlace, en tres
+ *    lugares, cada uno con la suya:
+ *    - el menú de la barra: se va al salir de la barra o al pasar por el
+ *      logo, el idioma o Contacto. La página actual no lleva raya fija: va
+ *      en naranja y en seminegrita (cabecera.scss);
+ *    - EN | ES en la barra: descansa bajo el idioma actual y vuelve a él;
+ *    - los Grupos con el estilo "Enlaces con raya" (las redes del pie). Van
+ *      acá porque este script se carga en todas las páginas.
  */
+import rayaDeslizante from '../components/raya-deslizante';
 import './cabecera.scss';
 
 const CABECERA = '.grivalmar-cabecera';
@@ -112,127 +113,41 @@ document.querySelectorAll( CABECERA ).forEach( ( cabecera ) => {
 	} );
 } );
 
-// 3. Píldora que se arrastra en la barra.
+// 3. Raya deslizante.
 const BARRA = '.grivalmar-cabecera > .is-style-barra';
-const conMouse = window.matchMedia( '(hover: hover)' );
-
-/**
- * Mueve la píldora al elemento, o la oculta si no hay elemento.
- *
- * @param {Object}       estado   Estado de la barra.
- * @param {Element|null} elemento Enlace.
- */
-function moverPildora( estado, elemento ) {
-	const { barra, pildora } = estado;
-
-	if ( ! elemento ) {
-		pildora.classList.remove( 'is-visible' );
-		estado.ocultaDesde = Date.now();
-		return;
-	}
-
-	const caja = barra.getBoundingClientRect();
-	const texto = elemento.getBoundingClientRect();
-
-	// Si estaba oculta (y ya terminó de desvanecerse), aparece en su lugar
-	// sin deslizarse desde donde quedó la vez anterior.
-	const visible = pildora.classList.contains( 'is-visible' );
-	const desvanecida = Date.now() - estado.ocultaDesde > estado.duracion;
-
-	if ( ! visible && desvanecida ) {
-		pildora.classList.remove( 'is-deslizando' );
-	}
-
-	pildora.style.setProperty(
-		'--grivalmar-pildora-x',
-		`${ texto.left - caja.left - barra.clientLeft }px`
-	);
-	pildora.style.setProperty(
-		'--grivalmar-pildora-y',
-		`${ texto.top - caja.top - barra.clientTop }px`
-	);
-	pildora.style.setProperty(
-		'--grivalmar-pildora-ancho',
-		`${ texto.width }px`
-	);
-	pildora.style.setProperty(
-		'--grivalmar-pildora-alto',
-		`${ texto.height }px`
-	);
-
-	if ( ! visible && desvanecida ) {
-		// Se fija la posición antes de volver a activar el deslizamiento.
-		pildora.getBoundingClientRect();
-	}
-
-	pildora.classList.add( 'is-visible', 'is-deslizando' );
-}
 
 document.querySelectorAll( BARRA ).forEach( ( barra ) => {
-	const enlaces = [
-		...barra.querySelectorAll(
-			':scope > .grivalmar-cabecera__menu .wp-block-navigation-item__content'
-		),
-	].filter( ( enlace ) => ! enlace.closest( TARJETA ) );
-	const destinos = enlaces;
-
-	if ( ! destinos.length ) {
-		return;
-	}
-
-	const pildora = document.createElement( 'span' );
-	pildora.className = 'grivalmar-cabecera__pildora';
-	pildora.setAttribute( 'aria-hidden', 'true' );
-	barra.append( pildora );
-	barra.classList.add( 'tiene-pildora' );
-
-	const estado = {
+	rayaDeslizante(
 		barra,
-		pildora,
-		enlaces,
-		ocultaDesde: 0,
-		duracion: duracionSalida( barra ),
-	};
-
-	destinos.forEach( ( destino ) => {
-		destino.addEventListener( 'pointerenter', () => {
-			if ( conMouse.matches ) {
-				moverPildora( estado, destino );
-			}
-		} );
-		destino.addEventListener( 'focus', () => {
-			if ( destino.matches( ':focus-visible' ) ) {
-				moverPildora( estado, destino );
-			}
-		} );
-		destino.addEventListener( 'blur', ( evento ) => {
-			if ( ! destinos.includes( evento.relatedTarget ) ) {
-				moverPildora( estado, null );
-			}
-		} );
-	} );
-
-	// Fuera de los enlaces: al salir de la barra o al pasar por el logo, el
-	// idioma o Contacto.
-	barra.addEventListener( 'pointerleave', () =>
-		moverPildora( estado, null )
+		[
+			...barra.querySelectorAll(
+				':scope > .grivalmar-cabecera__menu .wp-block-navigation-item__content'
+			),
+		].filter( ( enlace ) => ! enlace.closest( TARJETA ) ),
+		{
+			salidas: [
+				...barra.querySelectorAll(
+					':scope > .grivalmar-cabecera__logo, :scope > .grivalmar-cabecera__acciones'
+				),
+			],
+		}
 	);
+
 	barra
 		.querySelectorAll(
-			':scope > .grivalmar-cabecera__logo, :scope > .grivalmar-cabecera__acciones'
+			':scope > .grivalmar-cabecera__acciones .grivalmar-idiomas'
 		)
-		.forEach( ( elemento ) =>
-			elemento.addEventListener( 'pointerenter', () =>
-				moverPildora( estado, null )
-			)
+		.forEach( ( idiomas ) =>
+			rayaDeslizante( idiomas, [ ...idiomas.querySelectorAll( 'a' ) ], {
+				reposo: () => idiomas.querySelector( 'a[aria-current]' ),
+			} )
 		);
-
-	// Si cambia el tamaño de la ventana, la píldora se recoloca (o se va).
-	window.addEventListener( 'resize', () => {
-		pildora.classList.remove( 'is-deslizando', 'is-visible' );
-		estado.ocultaDesde = 0;
-		moverPildora( estado, null );
-	} );
-
-	moverPildora( estado, null );
 } );
+
+document
+	.querySelectorAll( '.wp-block-group.is-style-enlaces-raya' )
+	.forEach( ( grupo ) =>
+		rayaDeslizante( grupo, [ ...grupo.querySelectorAll( 'a' ) ], {
+			reposo: () => grupo.querySelector( 'a[aria-current]' ),
+		} )
+	);
